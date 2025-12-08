@@ -14,3 +14,7 @@ public:
 	bool IsColliding(ColisionBox other);
 };
 
+class ColisionBox
+{
+};
+

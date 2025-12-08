@@ -14,3 +14,7 @@ public:
 	Fond(string fileName, Vector2u windowSize);
 };
 
+class Fond
+{
+};
+

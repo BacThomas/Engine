@@ -11,3 +11,7 @@ public:
 	void Update();
 };
 
+class ColisionBoxHandler
+{
+};
+
