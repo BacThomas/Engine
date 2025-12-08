@@ -12,6 +12,7 @@ private:
 	Vector2<float>position;
 	Vector2<float>scale;
 	float rotation;
+	
 
 public:
 	virtual void Update() = 0;
