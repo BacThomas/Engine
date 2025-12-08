@@ -15,6 +15,7 @@ private:
 
 public:
 	virtual void Update() = 0;
+	void Start();
 	
 	Entite(string entitiName);
 
