@@ -10,8 +10,3 @@ public:
 	void Add(ColisionBox* colisionBox);
 	void Update();
 };
-
-class ColisionBoxHandler
-{
-};
-

@@ -19,8 +19,3 @@ public:
 	Entite(string entitiName);
 
 };
-
-class Entite
-{
-};
-

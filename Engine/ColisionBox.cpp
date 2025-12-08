@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "ColisionBox.h"
 
 ColisionBox::ColisionBox(FloatRect colision) {
