@@ -138,6 +138,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Audio.h" />
     <ClInclude Include="ColisionBox.h" />
     <ClInclude Include="ColisionBoxHandler.h" />
     <ClInclude Include="Component.h" />
@@ -150,6 +151,7 @@
     <ClInclude Include="SceneModule.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Audio.cpp" />
     <ClCompile Include="ColisionBox.cpp" />
     <ClCompile Include="ColisionBoxHandler.cpp" />
     <ClCompile Include="Component.cpp" />
