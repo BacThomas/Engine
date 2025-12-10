@@ -1,31 +1,33 @@
 #include "pch.h"
 #include "Audio.h"
+#include <iostream>
 
-
-Audio::Audio(string audioName) {
-	name = audioName;
-
+bool Audio::load(const std::string& name, const std::string& filename) {
+    sf::SoundBuffer buffer;
+    if (!buffer.loadFromFile(filename)) {
+        std::cerr << "Erreur: impossible de charger le son " << filename << std::endl;
+        return false;
+    }
+    buffers[name] = buffer;
+    return true;
 }
 
-/*
-//exemple de music jouer
-//sf::Music music("sound.ogg");
-//MyMusic   myMusic(std::move(music));
+void Audio::play(const std::string& name) {
+    auto it = buffers.find(name);
+    if (it == buffers.end()) {
+        std::cerr << "Erreur: son \"" << name << "\" non trouvé dans AudioManager" << std::endl;
+        return;
+    }
 
-// start playback
-sound.play();
+    sf::Sound* sound = new sf::Sound(it->second);
+    sound->play();
 
-// advance to 2 seconds
-sound.setPlayingOffset(sf::seconds(2.f));
+    activeSounds.push_back(*sound);
+}
 
-// pause playback
-sound.pause();
-
-// resume playback
-sound.play();
-
-// stop playback and rewind
-sound.stop();
-
-
-*/
+void Audio::update() {
+    activeSounds.erase(
+        std::remove_if(activeSounds.begin(), activeSounds.end(),
+            [](const sf::Sound& s) { return s.getStatus() == sf::Sound::Status::Stopped; }),
+        activeSounds.end());
+}
