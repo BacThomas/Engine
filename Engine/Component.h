@@ -5,8 +5,6 @@
 class GameObject{};
 class Component
 {
-protected:
-	Entite* owner;
 public:
 	GameObject* owner;
 	void SetOwner(GameObject* Component);
