@@ -1,10 +1,17 @@
-// Engine.cpp : Définit les fonctions de la bibliothèque statique.
-//
-
 #include "pch.h"
-#include "framework.h"
+#include "Engine.h"
 
-// TODO: Il s'agit d'un exemple de fonction de bibliothèque
-void fnEngine()
-{
+void Engine::Start() {
+	window = new sf::RenderWindow(sf::VideoMode({ 200,200 }), "window");
+	scene = new Scene();
+
+	scene->Start();
+}
+void Engine::Run() {
+	{
+		while (window->isOpen()) {
+			scene->Update();
+			scene->Render(window);
+		}
+	}
 }
