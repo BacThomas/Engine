@@ -12,12 +12,7 @@ public:
 		return instance;
 	}
 	void Start();
-	void Run(){
-		while (true) {
-			scene->Update();
-			scene->Render(window);
-		}
-	}
+	void Run();
 	static Engine* instance;
 private:
 

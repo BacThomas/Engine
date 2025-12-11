@@ -12,7 +12,9 @@ void Scene::Update() {
 	}
 }
 void Scene::Render(sf::RenderWindow* window) {
-
+	for (GameObject* gameObject : gameObjects) {
+		gameObject->Update();
+	}
 }
 void Scene::Destroy() {
 	for (GameObject* gameObject : gameObjects) {

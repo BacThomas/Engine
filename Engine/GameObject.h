@@ -2,7 +2,7 @@
 #include "string"
 #include"vector"
 #include "Component.h"
-
+class Component;
 class Transform {
 public:
 	float position_x;
@@ -17,9 +17,9 @@ class GameObject
 {
 private:
 	std::vector<Component*> components;
-	Transform transform;
 
 public:
+	Transform transform;
 	void Start();
 	void Update();
 	void Render(sf::RenderWindow* window);
@@ -31,7 +31,7 @@ public:
 		if(component != nullptr)
 		{
 			components.push_back(component);
-			return T*;
+			return component;
 		}
 		return nullptr;
 	}

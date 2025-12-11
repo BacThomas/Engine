@@ -1,3 +1,28 @@
 #include "pch.h"
 #include "GameObject.h"
 
+void GameObject::Start() {
+	for (Component* component : components)
+	{
+		component->Start();
+	}
+}
+void GameObject::Update() {
+	for (Component* component : components)
+	{
+		component->Update();
+	}
+}
+void GameObject::Render(sf::RenderWindow* window) {
+	for(Component* component: components)
+	{
+		component->Render(window);
+	}
+}
+void GameObject::Destroy() {
+	for (Component* component : components)
+	{
+		component->Destroy();
+	}
+}
+

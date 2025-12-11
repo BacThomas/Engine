@@ -1,9 +1,10 @@
 #include "pch.h"
 #include "Engine.h"
+#include "Level1.h"
 
 void Engine::Start() {
 	window = new sf::RenderWindow(sf::VideoMode({ 200,200 }), "window");
-	scene = new Scene();
+	scene = new Level1();
 
 	scene->Start();
 }

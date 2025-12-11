@@ -9,5 +9,12 @@ void SpriteRender::LoadTexture(std::string path) {
 
 	sprite = sf::Sprite(tex);
 }
-
 SpriteRender::SpriteRender() :sprite(tex) {};
+void SpriteRender::Render(sf::RenderWindow* window) {
+	window->draw(sprite);
+}
+
+void SpriteRender::Update() {
+	owner->transform.position_x;
+}
+
