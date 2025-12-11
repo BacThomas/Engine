@@ -5,13 +5,14 @@
 class Component;
 class Transform {
 public:
-	float position_x;
-	float position_y;
+	float position_x = 0;
+	float position_y = 0;
 
-	float scale_x;
-	float scale_y;
+	float scale_x = 0;
+	float scale_y = 0;
 
-	float rotation;
+	float rotation = 0;
+
 };
 class GameObject
 {
@@ -28,7 +29,7 @@ public:
 	T* CreateComponent() {
 		T* component = new T();
 		component->SetOwner(this);
-		if(component != nullptr)
+		if (component != nullptr)
 		{
 			components.push_back(component);
 			return component;

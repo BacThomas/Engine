@@ -8,7 +8,8 @@ public:
 	void Update();
 	void Render(sf::RenderWindow* window);
 	void Destroy();
-private:
+
+protected:
 	std::vector<GameObject*> gameObjects;
 };
 

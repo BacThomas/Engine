@@ -7,7 +7,7 @@ class Component
 {
 public:
 	GameObject* owner;
-	void SetOwner(GameObject* Component);
+	void SetOwner(GameObject* _owner);
 	virtual void Start() {};
 	virtual void Update() {};
 	virtual void Render(sf::RenderWindow* window) {};
