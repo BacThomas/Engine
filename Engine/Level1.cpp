@@ -8,7 +8,7 @@ Level1::Level1() {
 	gameObjects.push_back(player);
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>();
 	sprite->SetOwner(player);
-	sprite->LoadTexture("Asset/image/water.jpg");
+	sprite->LoadTexture("Asset/image/Player.png");
 
 	Player* input = player->CreateComponent<Player>();
 	input->SetOwner(player);

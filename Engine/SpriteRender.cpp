@@ -7,7 +7,7 @@ void SpriteRender::LoadTexture(std::string path) {
 		std::cout << "error loading" << std::endl;
 	}
 
-	sprite = sf::Sprite(tex);
+	sprite.setTexture(tex,true);
 }
 SpriteRender::SpriteRender() :sprite(tex) {};
 

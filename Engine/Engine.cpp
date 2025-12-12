@@ -7,7 +7,6 @@ Engine* Engine::instance = nullptr;
 
 void Engine::Start() {
 	window = new sf::RenderWindow(sf::VideoMode({ 800,800 }), "window");
-	window->setFramerateLimit(60);
 	scene = new Level1();
 	scene->Start();
 }
