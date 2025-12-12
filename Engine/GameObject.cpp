@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "GameObject.h"
+#include <iostream>
 
 void GameObject::Start() {
 	for (Component* component : components)
@@ -8,7 +9,7 @@ void GameObject::Start() {
 	}
 }
 void GameObject::Update() {
-	for (Component* component : components)
+	for (Component* &component : components)
 	{
 		component->Update();
 	}
@@ -25,4 +26,5 @@ void GameObject::Destroy() {
 		component->Destroy();
 	}
 }
+
 

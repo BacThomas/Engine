@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Player.h"
+#include <iostream>
 
 void Player::Update() {
     while (const std::optional event = window->pollEvent())
@@ -11,6 +12,7 @@ void Player::Update() {
         else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
         {
             if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
+                //std::cout << "problemo" << std::endl;
                 window->close();
         }
     }

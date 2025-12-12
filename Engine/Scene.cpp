@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Scene.h"
+#include <iostream>
 
 void Scene::Start() {
 	for (GameObject* gameObject : gameObjects) {
@@ -7,13 +8,14 @@ void Scene::Start() {
 	}
 }
 void Scene::Update() {
-	for (GameObject* gameObject : gameObjects) {
+	for (GameObject* &gameObject : gameObjects) {
+		std::cout << "gut" << std::endl;
 		gameObject->Update();
 	}
 }
 void Scene::Render(sf::RenderWindow* window) {
-	for (GameObject* gameObject : gameObjects) {
-		gameObject->Update();
+	for (GameObject* &gameObject : gameObjects) {
+		gameObject->Render(window);
 	}
 }
 void Scene::Destroy() {
@@ -21,3 +23,4 @@ void Scene::Destroy() {
 		gameObject->Destroy();
 	}
 }
+
