@@ -9,7 +9,7 @@ void GameObject::Start() {
 	}
 }
 void GameObject::Update() {
-	for (Component* &component : components)
+	for (Component* component : components)
 	{
 		component->Update();
 	}

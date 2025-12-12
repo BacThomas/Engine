@@ -12,7 +12,6 @@ void SpriteRender::LoadTexture(std::string path) {
 SpriteRender::SpriteRender() :sprite(tex) {};
 
 void SpriteRender::Render(sf::RenderWindow* window) {
-	std::cout << "no problemo" << std::endl;
 	window->draw(sprite);
 }
 

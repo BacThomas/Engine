@@ -3,21 +3,16 @@
 #include <iostream>
 
 void Player::Update() {
-    while (const std::optional event = window->pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-        {
-            window->close();
-        }
-        else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
-        {
-            if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
-                //std::cout << "problemo" << std::endl;
-                window->close();
-        }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Up)) {
+        owner->transform.position_y += 0.01;
     }
-}
-
-void Player::SetWindow(sf::RenderWindow* _window) {
-    window = _window;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Down)) {
+        owner->transform.position_y -= 0.01;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Right)) {
+        owner->transform.position_x += 0.01;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Left)) {
+        owner->transform.position_y -= 0.01;
+    }
 }

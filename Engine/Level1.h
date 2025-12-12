@@ -4,7 +4,6 @@
 class Level1 : public Scene
 {
 public:
-	sf::RenderWindow* window;
-	Level1(sf::RenderWindow* _window);
+	Level1();
 };
 

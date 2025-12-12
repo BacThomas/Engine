@@ -7,7 +7,8 @@ Engine* Engine::instance = nullptr;
 
 void Engine::Start() {
 	window = new sf::RenderWindow(sf::VideoMode({ 800,800 }), "window");
-	scene = new Level1(window);
+	window->setFramerateLimit(60);
+	scene = new Level1();
 	scene->Start();
 }
 void Engine::Run() {
@@ -20,7 +21,6 @@ void Engine::Run() {
 					window->close();
 				}
 			}
-			std::cout << "no problemo 1" << std::endl;
 			window->clear();
 			scene->Update();
 			scene->Render(window);

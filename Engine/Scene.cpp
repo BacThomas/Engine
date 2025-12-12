@@ -9,12 +9,11 @@ void Scene::Start() {
 }
 void Scene::Update() {
 	for (GameObject* &gameObject : gameObjects) {
-		std::cout << "gut" << std::endl;
 		gameObject->Update();
 	}
 }
 void Scene::Render(sf::RenderWindow* window) {
-	for (GameObject* &gameObject : gameObjects) {
+	for (GameObject* gameObject : gameObjects) {
 		gameObject->Render(window);
 	}
 }
