@@ -15,4 +15,7 @@ void Player::Update() {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Left)) {
         owner->transform.position_x -= 0.01;
     }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Space)) {
+        
+    }
 }

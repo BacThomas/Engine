@@ -3,8 +3,9 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "Component.h"
 
-class Audio {
+class Audio : public Component{
 private:
     std::map<std::string, sf::SoundBuffer> buffers;
     std::vector<sf::Sound> activeSounds;
