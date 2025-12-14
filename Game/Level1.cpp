@@ -1,7 +1,6 @@
-#include "pch.h"
 #include "Level1.h"
 #include "SpriteRender.h"
-#include "Player.h"
+#include "InputPlayer.h"
 #include "Audio.h"
 
 Level1::Level1() {
@@ -13,12 +12,12 @@ Level1::Level1() {
 	sprite->SetOwner(player);
 	sprite->LoadTexture("Asset/image/Player.png");
 
-	Player* input = player->CreateComponent<Player>();
+	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	input->SetOwner(player);
 
 	Audio* bruit = player->CreateComponent<Audio>();
 	bruit->SetOwner(player);
-
+	bruit->load("explosion", "Asset/son/explosion.wav");
 
 
 }

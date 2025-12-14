@@ -1,13 +1,13 @@
 #include "pch.h"
 #include "Engine.h"
-#include "Level1.h"
 #include <iostream>
 
 Engine* Engine::instance = nullptr;
-
+void Engine::Init(Scene* _scene, sf::RenderWindow* _window) {
+	scene = _scene;
+	window = _window;
+}
 void Engine::Start() {
-	window = new sf::RenderWindow(sf::VideoMode({ 800,800 }), "window");
-	scene = new Level1();
 	scene->Start();
 }
 void Engine::Run() {

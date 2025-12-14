@@ -1,7 +1,8 @@
 #pragma once
 #include "Component.h"
 
-class Player : public Component {
+class InputPlayer : public Component {
 public:
 	void Update()override;
 };
+
