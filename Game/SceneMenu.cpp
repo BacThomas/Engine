@@ -2,22 +2,25 @@
 #include "Bouton.h"
 #include "Text.h"
 SceneMenu::SceneMenu() {
-	GameObject* Bouton2 = new GameObject();
-	Bouton* Square2 = Bouton2->CreateComponent<Bouton>();
-	Square2->SetOwner(Bouton2);
-	Bouton2->transform.position_x = 400.f;
-	Bouton2->transform.position_y = 400.f;
-	Square2->Init();
+	GameObject* bouton2 = new GameObject();
+	Bouton* square2 = bouton2->CreateComponent<Bouton>();
+	square2->SetOwner(bouton2);
+	bouton2->SetPosition(400, 400);
+	square2->Init(40, 20);
 	GameObject* bouton1 = new GameObject();
 	Bouton* square1 = bouton1->CreateComponent<Bouton>();
 	square1->SetOwner(bouton1);
-	bouton1->transform.position_x = 400.f;
-	bouton1->transform.position_y = 450.f;
-	square1->Init();
-	gameObjects.push_back(Bouton2);
+	bouton1->SetPosition(400, 450);
+	square1->Init(40, 20);
+	gameObjects.push_back(bouton2);
 	gameObjects.push_back(bouton1);
 
-	Text* text = Bouton2->CreateComponent<Text>();
-	text->SetOwner(Bouton2);
-	text->Init("play");
+	Text* text2 = bouton2->CreateComponent<Text>();
+	text2->SetOwner(bouton2);
+	text2->LoadFont("Asset/font/light-arial.ttf");
+	text2->Init("play", -15, -18);
+	Text* text1 = bouton1->CreateComponent<Text>();
+	text1->SetOwner(bouton1);
+	text1->LoadFont("Asset/font/light-arial.ttf");
+	text1->Init("quit", -15, -18);
 }

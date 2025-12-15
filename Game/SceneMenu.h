@@ -7,8 +7,4 @@ class SceneMenu: public Scene
 public:
 	SceneMenu();
 	
-
-    
-
-
 };
