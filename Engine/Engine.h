@@ -15,6 +15,8 @@ public:
 	void Start();
 	void Run();
 	static Engine* instance;
+
+	sf::RenderWindow* GetWindow() { return window; }
 private:
 
 	Scene* scene;

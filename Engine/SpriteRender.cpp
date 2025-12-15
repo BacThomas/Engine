@@ -8,6 +8,7 @@ void SpriteRender::LoadTexture(std::string path) {
 	}
 
 	sprite.setTexture(tex,true);
+	sprite.setOrigin({ (float)sprite.getTextureRect().size.x / 2,(float)sprite.getTextureRect().size.y / 2 });
 }
 SpriteRender::SpriteRender() :sprite(tex) {};
 
@@ -16,8 +17,8 @@ void SpriteRender::Render(sf::RenderWindow* window) {
 }
 
 void SpriteRender::Update() {
-	sprite.setPosition({ owner->transform.position_x, owner->transform.position_y });
-	sprite.setScale({ owner->transform.scale_x,owner->transform.scale_y });
-	sprite.setRotation(sf::degrees(owner->transform.rotation));
+	sprite.setPosition(owner->GetPosition());
+	sprite.setScale(owner->GetScale());
+	sprite.setRotation(sf::degrees(owner->GetRotation()));
 }
 

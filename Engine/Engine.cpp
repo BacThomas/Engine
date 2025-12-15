@@ -12,7 +12,11 @@ void Engine::Start() {
 }
 void Engine::Run() {
 	{
+		float deltaTime;
+		sf::Clock clock;
 		while (window->isOpen()) {
+			deltaTime = clock.getElapsedTime().asSeconds();
+			clock.restart();
 			while (const std::optional event = window->pollEvent())
 			{
 				if (event->is<sf::Event::Closed>())

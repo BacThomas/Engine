@@ -5,8 +5,7 @@
 
 Level1::Level1() {
 	GameObject* player = new GameObject();
-	player->transform.scale_x = 0.25;
-	player->transform.scale_y = 0.25;
+	player->SetScale(0.25, 0.25);
 	gameObjects.push_back(player);
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>();
 	sprite->SetOwner(player);
@@ -18,8 +17,6 @@ Level1::Level1() {
 	Audio* bruit = player->CreateComponent<Audio>();
 	bruit->SetOwner(player);
 	bruit->load("explosion", "Asset/son/explosion.wav");
-
-
 }
 
 

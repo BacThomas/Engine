@@ -1,7 +1,8 @@
 #pragma once
-#include "string"
-#include"vector"
+#include <string>
+#include<vector>
 #include "Component.h"
+#include "SFML/System/Vector2.hpp"
 class Component;
 class Transform {
 public:
@@ -18,9 +19,15 @@ class GameObject
 {
 private:
 	std::vector<Component*> components;
+	Transform transform;
 
 public:
-	Transform transform;
+	void SetPosition(float x, float y) { transform.position_x = x; transform.position_y = y; };
+	void SetScale(float x, float y) { transform.scale_x = x; transform.scale_y = y; };
+	void SetRotation(float angle) { transform.rotation = angle; };
+	sf::Vector2f GetPosition() { return { transform.position_x,transform.position_y }; };
+	sf::Vector2f GetScale() { return { transform.scale_x,transform.scale_y }; };
+	float GetRotation() { return transform.rotation; };
 	void Start();
 	void Update();
 	void Render(sf::RenderWindow* window);
