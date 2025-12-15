@@ -11,6 +11,7 @@ public:
 
 		return instance;
 	}
+	void Init(Scene* _scene, sf::RenderWindow* _window);
 	void Start();
 	void Run();
 	static Engine* instance;

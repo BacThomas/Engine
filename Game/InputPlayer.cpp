@@ -1,8 +1,8 @@
-#include "pch.h"
-#include "Player.h"
+#include "InputPlayer.h"
+#include "Audio.h"
 #include <iostream>
 
-void Player::Update() {
+void InputPlayer::Update() {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Up)) {
         owner->transform.position_y -= 0.01;
     }
@@ -16,6 +16,7 @@ void Player::Update() {
         owner->transform.position_x -= 0.01;
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Space)) {
-        
+        Audio* bruit = owner->GetComponent<Audio>();
+        bruit->play("explosion");
     }
 }
