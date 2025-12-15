@@ -131,9 +131,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Bouton.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputPlayer.cpp" />
     <ClCompile Include="Level1.cpp" />
+    <ClCompile Include="Pause.cpp" />
+    <ClCompile Include="SceneMenu.cpp" />
+    <ClCompile Include="Text.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Engine\Engine.vcxproj">
@@ -141,8 +145,15 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Bouton.h" />
     <ClInclude Include="InputPlayer.h" />
     <ClInclude Include="Level1.h" />
+    <ClInclude Include="Pause.h" />
+    <ClInclude Include="SceneMenu.h" />
+    <ClInclude Include="Text.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

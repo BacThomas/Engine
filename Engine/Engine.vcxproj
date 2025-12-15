@@ -154,7 +154,6 @@
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Scene.h" />
-    <ClInclude Include="SceneMenu.h" />
     <ClInclude Include="SpriteRender.h" />
   </ItemGroup>
   <ItemGroup>
@@ -171,7 +170,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Scene.cpp" />
-    <ClCompile Include="SceneMenu.cpp" />
     <ClCompile Include="SpriteRender.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
