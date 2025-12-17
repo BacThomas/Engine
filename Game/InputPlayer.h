@@ -3,6 +3,6 @@
 
 class InputPlayer : public Component {
 public:
-	void Update(float deltaTime)override;
+	void Update(TimeModule* timeModule)override;
 };
 

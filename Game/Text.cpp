@@ -1,8 +1,8 @@
 #include "Text.h"
 
-void Text::Render(sf::RenderWindow* window)
+void Text::Render(WindowModule* window)
 {
-	window->draw(text);
+	window->GetWindow()->draw(text);
 }
 
 void Text::LoadFont(std::string path)

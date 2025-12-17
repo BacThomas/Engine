@@ -1,12 +1,14 @@
 #pragma once
 #include "GameObject.h"
 #include <vector>
+#include "TimeModule.h"
+#include "WindowModule.h"
 class Scene
 {
 public:
 	void Start();
-	void Update(float deltaTime);
-	void Render(sf::RenderWindow* window);
+	void Update(TimeModule* deltaTime);
+	void Render(WindowModule* window);
 	void Destroy();
 
 protected:

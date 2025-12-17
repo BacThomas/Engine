@@ -1,5 +1,6 @@
 #pragma once
 #include "Scene.h"
+#include "InputModule.h"
 #include "SFML/Graphics.hpp"
 class Engine {
 	/*moteur de jeu 2D
@@ -26,6 +27,7 @@ private:
 
 	Scene* scene;
 	sf::RenderWindow* window;
+	InputModule* input = nullptr;
 	Engine() { }
 };
 

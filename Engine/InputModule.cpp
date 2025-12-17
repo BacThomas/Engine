@@ -37,6 +37,10 @@ void InputModule::Update() {
 			mouseUp[mouseButtonR->button] = true;
 		}
 	}
+
+	const sf::Vector2f previous_mouse_position = sf::Vector2f(mousePosition);
+	mousePosition = window->mapPixelToCoords(sf::Mouse::getPosition(*window));
+	mouseDelta = mousePosition - previous_mouse_position;
 }
 
 bool InputModule::GetMouseButtonDown(sf::Mouse::Button _button) {

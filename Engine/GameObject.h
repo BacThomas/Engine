@@ -3,6 +3,8 @@
 #include<vector>
 #include "Component.h"
 #include "SFML/System/Vector2.hpp"
+#include "TimeModule.h"
+#include "WindowModule.h"
 class Component;
 class Transform {
 public:
@@ -29,8 +31,8 @@ public:
 	sf::Vector2f GetScale() { return { transform.scale_x,transform.scale_y }; };
 	float GetRotation() { return transform.rotation; };
 	void Start();
-	void Update(float deltaTime);
-	void Render(sf::RenderWindow* window);
+	void Update(TimeModule* timeModule);
+	void Render(WindowModule* window);
 	void Destroy();
 	template<typename T>
 	T* CreateComponent() {

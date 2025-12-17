@@ -25,7 +25,7 @@ void Audio::play(const std::string& name) {
     activeSounds.push_back(*sound);
 }
 
-void Audio::Update(float deltaTime) {
+void Audio::Update(TimeModule* timeModule) {
     activeSounds.erase(
         std::remove_if(activeSounds.begin(), activeSounds.end(),
             [](const sf::Sound& s) { return s.getStatus() == sf::Sound::Status::Stopped; }),

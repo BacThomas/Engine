@@ -8,7 +8,7 @@ public:
 	sf::Sprite sprite;
 	void LoadTexture(std::string path);
 	SpriteRender();
-	void Render(sf::RenderWindow* window) override;
-	void Update(float deltaTime) override;
+	void Render(WindowModule* windowModule) override;
+	void Update(TimeModule* timeModule) override;
 };
 

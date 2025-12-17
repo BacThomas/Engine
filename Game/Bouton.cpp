@@ -1,8 +1,7 @@
 #include "Bouton.h"
 
-void Bouton::Render(sf::RenderWindow* window)
-{
-	window->draw(square);
+void Bouton::Render(WindowModule* windowModule) {
+	windowModule->GetWindow()->draw(square);
 }
 
 void Bouton::Init(float size_x, float size_y)
