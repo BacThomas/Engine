@@ -8,9 +8,9 @@ void InputModule::Start()
 
 void InputModule::Update() {
 	events.clear();
-	while (const std::optional event = window->pollEvent())
+	while (auto event = window->pollEvent())
 	{
-		events.push_back(event);
+		events.push_back(*event);
 
 		if (event->is<sf::Event::Closed>())
 		{
