@@ -16,7 +16,7 @@ void SpriteRender::Render(sf::RenderWindow* window) {
 	window->draw(sprite);
 }
 
-void SpriteRender::Update() {
+void SpriteRender::Update(float deltaTime) {
 	sprite.setPosition(owner->GetPosition());
 	sprite.setScale(owner->GetScale());
 	sprite.setRotation(sf::degrees(owner->GetRotation()));

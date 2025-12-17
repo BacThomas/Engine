@@ -2,7 +2,7 @@
 #include "Audio.h"
 #include "Engine.h"
 
-void InputPlayer::Update() {
+void InputPlayer::Update(float deltaTime) {
     sf::RenderWindow* window = Engine::GetInstance()->GetWindow();
     sf::Vector2f mousePos = window->mapPixelToCoords(sf::Mouse::getPosition(*window));
     owner->SetPosition(mousePos.x, mousePos.y);

@@ -17,15 +17,9 @@ void Engine::Run() {
 		while (window->isOpen()) {
 			deltaTime = clock.getElapsedTime().asSeconds();
 			clock.restart();
-			while (const std::optional event = window->pollEvent())
-			{
-				if (event->is<sf::Event::Closed>())
-				{
-					window->close();
-				}
-			}
+			
 			window->clear();
-			scene->Update();
+			scene->Update(deltaTime);
 			scene->Render(window);
 			window->display();
 		}

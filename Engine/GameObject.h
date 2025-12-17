@@ -29,7 +29,7 @@ public:
 	sf::Vector2f GetScale() { return { transform.scale_x,transform.scale_y }; };
 	float GetRotation() { return transform.rotation; };
 	void Start();
-	void Update();
+	void Update(float deltaTime);
 	void Render(sf::RenderWindow* window);
 	void Destroy();
 	template<typename T>

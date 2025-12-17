@@ -7,9 +7,9 @@ void Scene::Start() {
 		gameObject->Start();
 	}
 }
-void Scene::Update() {
+void Scene::Update(float deltaTime) {
 	for (GameObject* &gameObject : gameObjects) {
-		gameObject->Update();
+		gameObject->Update(deltaTime);
 	}
 }
 void Scene::Render(sf::RenderWindow* window) {

@@ -5,7 +5,7 @@ class Scene
 {
 public:
 	void Start();
-	void Update();
+	void Update(float deltaTime);
 	void Render(sf::RenderWindow* window);
 	void Destroy();
 
