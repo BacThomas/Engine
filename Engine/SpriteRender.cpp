@@ -10,7 +10,10 @@ void SpriteRender::LoadTexture(std::string path) {
 	sprite.setTexture(tex,true);
 	sprite.setOrigin({ (float)sprite.getTextureRect().size.x / 2,(float)sprite.getTextureRect().size.y / 2 });
 }
-SpriteRender::SpriteRender() :sprite(tex) {};
+SpriteRender::SpriteRender() :sprite(tex) {
+	tex.setRepeated(true);
+
+};
 
 void SpriteRender::Render(sf::RenderWindow* window) {
 	window->draw(sprite);
