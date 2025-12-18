@@ -1,5 +1,6 @@
 #pragma once
 #include "Component.h"
+#include "InputModule.h"
 class Bouton : public Component
 {
 public:

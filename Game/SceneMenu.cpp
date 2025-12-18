@@ -1,15 +1,19 @@
 #include "SceneMenu.h"
 #include "Bouton.h"
 #include "Text.h"
+#include "InputBoutonPlay.h"
+#include "InputBoutonQuit.h"
 SceneMenu::SceneMenu() {
 	GameObject* bouton2 = new GameObject();
 	Bouton* square2 = bouton2->CreateComponent<Bouton>();
 	bouton2->SetPosition(400, 400);
 	square2->Init(40, 20);
+	InputBoutonPlay* input2 = bouton2->CreateComponent<InputBoutonPlay>();
 	GameObject* bouton1 = new GameObject();
 	Bouton* square1 = bouton1->CreateComponent<Bouton>();
 	bouton1->SetPosition(400, 450);
 	square1->Init(40, 20);
+	InputBoutonQuit* input1 = bouton1->CreateComponent<InputBoutonQuit>();
 	gameObjects.push_back(bouton2);
 	gameObjects.push_back(bouton1);
 

@@ -1,4 +1,6 @@
 #include "Bouton.h"
+#include "Engine.h"
+#include <iostream>
 
 void Bouton::Render(WindowModule* windowModule) {
 	windowModule->GetWindow()->draw(square);
@@ -16,3 +18,5 @@ void Bouton::Start()
 	square.setOrigin(square.getGeometricCenter());
 	square.setPosition(owner->GetPosition());
 }
+
+

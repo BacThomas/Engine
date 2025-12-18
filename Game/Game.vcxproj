@@ -133,6 +133,8 @@
   <ItemGroup>
     <ClCompile Include="Bouton.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="InputBoutonPlay.cpp" />
+    <ClCompile Include="InputBoutonQuit.cpp" />
     <ClCompile Include="InputPlayer.cpp" />
     <ClCompile Include="Level1.cpp" />
     <ClCompile Include="Pause.cpp" />
@@ -146,6 +148,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bouton.h" />
+    <ClInclude Include="InputBoutonPlay.h" />
+    <ClInclude Include="InputBoutonQuit.h" />
     <ClInclude Include="InputPlayer.h" />
     <ClInclude Include="Level1.h" />
     <ClInclude Include="Pause.h" />
