@@ -1,35 +1,35 @@
 #pragma once
+#include "Module.h"
 #include <map>
 #include <SFML/Graphics.hpp>
 
-class InputModule
+class InputModule : public Module
 {
 public:
-	void Start();
-	void Update();
+	void Start() override;
+	void Update() override;
 
-	static sf::Vector2i GetMousePosition() { return mousePosition; }
-	static sf::Vector2i GetMouseDelta() { return mouseDelta; }
+	sf::Vector2f GetMousePosition() { return mousePosition; }
+	sf::Vector2f GetMouseDelta() { return mouseDelta; }
 
+	bool GetMouseButtonDown(sf::Mouse::Button _button);
+	bool GetKeyDown(sf::Keyboard::Scancode _key);
 
-	static bool GetMouseButtonDown(sf::Mouse::Button _button);
-	static bool GetKeyDown(sf::Keyboard::Scancode _key);
+	bool GetMouseButtonUp(sf::Mouse::Button _button);
+	bool GetKeyUp(sf::Keyboard::Scancode _key);
 
-	static bool GetMouseButtonUp(sf::Mouse::Button _button);
-	static bool GetKeyUp(sf::Keyboard::Scancode _key);
-
-	static const std::vector<sf::Event>& GetEvents() { return events; }
+	const std::vector<sf::Event>& GetEvents() { return events; }
 private:
 	sf::RenderWindow* window = nullptr;
 
-	static sf::Vector2i mousePosition;
-	static sf::Vector2i mouseDelta;
+	sf::Vector2f mousePosition;
+	sf::Vector2f mouseDelta;
 
-	static std::map<sf::Keyboard::Scancode, bool> keyDown;
-	static std::map<sf::Keyboard::Scancode, bool> keyUp;
-	static std::map<sf::Mouse::Button, bool> mouseDown; 
-	static std::map<sf::Mouse::Button, bool> mouseUp;
+	std::map<sf::Keyboard::Scancode, bool> keyDown;
+	std::map<sf::Keyboard::Scancode, bool> keyUp;
+	std::map<sf::Mouse::Button, bool> mouseDown; 
+	std::map<sf::Mouse::Button, bool> mouseUp;
 
-	static std::vector<sf::Event> events;
+	std::vector<sf::Event> events;
 };
 

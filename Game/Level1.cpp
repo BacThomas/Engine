@@ -12,10 +12,8 @@ Level1::Level1() {
 	sprite->LoadTexture("Asset/image/Player.png");
 
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
-	input->SetOwner(player);
 
 	Audio* bruit = player->CreateComponent<Audio>();
-	bruit->SetOwner(player);
 	bruit->load("explosion", "Asset/son/explosion.wav");
 }
 

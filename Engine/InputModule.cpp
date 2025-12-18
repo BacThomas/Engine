@@ -3,7 +3,8 @@
 #include "InputModule.h"
 void InputModule::Start()
 {
-	window = Engine::GetInstance()->GetWindow();
+	WindowModule* windowModule = moduleManager->GetModule<WindowModule>();
+	window = windowModule->GetWindow();
 }
 
 void InputModule::Update() {
@@ -14,7 +15,7 @@ void InputModule::Update() {
 
 		if (event->is<sf::Event::Closed>())
 		{
-			window->close();
+			Engine::GetInstance()->Quit();
 		}
 		else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
 		{
@@ -37,6 +38,10 @@ void InputModule::Update() {
 			mouseUp[mouseButtonR->button] = true;
 		}
 	}
+
+	const sf::Vector2f previous_mouse_position = sf::Vector2f(mousePosition);
+	mousePosition = window->mapPixelToCoords(sf::Mouse::getPosition(*window));
+	mouseDelta = mousePosition - previous_mouse_position;
 }
 
 bool InputModule::GetMouseButtonDown(sf::Mouse::Button _button) {

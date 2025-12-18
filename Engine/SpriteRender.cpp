@@ -15,11 +15,11 @@ SpriteRender::SpriteRender() :sprite(tex) {
 
 };
 
-void SpriteRender::Render(sf::RenderWindow* window) {
-	window->draw(sprite);
+void SpriteRender::Render(WindowModule* windowModule) {
+	windowModule->GetWindow()->draw(sprite);
 }
 
-void SpriteRender::Update(float deltaTime) {
+void SpriteRender::Update(TimeModule* timeModule) {
 	sprite.setPosition(owner->GetPosition());
 	sprite.setScale(owner->GetScale());
 	sprite.setRotation(sf::degrees(owner->GetRotation()));

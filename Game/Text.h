@@ -1,5 +1,6 @@
 #pragma once
-
+#include"SFML/Graphics.hpp"
+#include "WindowModule.h"
 #include "Component.h"
 #include <iostream>
 class Text : public Component
@@ -7,7 +8,7 @@ class Text : public Component
 	sf::Font font;
 	sf::Text text;
 public:
-	void Render(sf::RenderWindow* window) override;
+	void Render(WindowModule* window) override;
 
 	void LoadFont(std::string path);
 	Text() :text(font) {};

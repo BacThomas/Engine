@@ -8,16 +8,16 @@ void GameObject::Start() {
 		component->Start();
 	}
 }
-void GameObject::Update(float deltaTime) {
+void GameObject::Update(TimeModule* timeModule) {
 	for (Component* component : components)
 	{
-		component->Update(deltaTime);
+		component->Update(timeModule);
 	}
 }
-void GameObject::Render(sf::RenderWindow* window) {
+void GameObject::Render(WindowModule* windowModule) {
 	for(Component* component: components)
 	{
-		component->Render(window);
+		component->Render(windowModule);
 	}
 }
 void GameObject::Destroy() {

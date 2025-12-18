@@ -7,14 +7,14 @@ void Scene::Start() {
 		gameObject->Start();
 	}
 }
-void Scene::Update(float deltaTime) {
+void Scene::Update(TimeModule* timeModule) {
 	for (GameObject* &gameObject : gameObjects) {
-		gameObject->Update(deltaTime);
+		gameObject->Update(timeModule);
 	}
 }
-void Scene::Render(sf::RenderWindow* window) {
+void Scene::Render(WindowModule* windowModule) {
 	for (GameObject* gameObject : gameObjects) {
-		gameObject->Render(window);
+		gameObject->Render(windowModule);
 	}
 }
 void Scene::Destroy() {
