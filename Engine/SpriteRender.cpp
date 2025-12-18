@@ -10,10 +10,7 @@ void SpriteRender::LoadTexture(std::string path) {
 	sprite.setTexture(tex,true);
 	sprite.setOrigin({ (float)sprite.getTextureRect().size.x / 2,(float)sprite.getTextureRect().size.y / 2 });
 }
-SpriteRender::SpriteRender() :sprite(tex) {
-	tex.setRepeated(true);
-
-};
+SpriteRender::SpriteRender() :sprite(tex) {};
 
 void SpriteRender::Render(WindowModule* windowModule) {
 	windowModule->GetWindow()->draw(sprite);
@@ -25,3 +22,7 @@ void SpriteRender::Update(TimeModule* timeModule) {
 	sprite.setRotation(sf::degrees(owner->GetRotation()));
 }
 
+void SpriteRender::Repeated() {
+	tex.setRepeated(true);
+	sprite.setTexture(tex, true);
+}

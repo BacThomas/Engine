@@ -10,5 +10,6 @@ public:
 	SpriteRender();
 	void Render(WindowModule* windowModule) override;
 	void Update(TimeModule* timeModule) override;
+	void Repeated();
 };
 

@@ -6,9 +6,10 @@ SceneMenu::SceneMenu() {
 	GameObject* Background = new GameObject();
 	SpriteRender* Texturebackgroud = Background->CreateComponent< SpriteRender>();
 	Texturebackgroud->LoadTexture("Asset/image/water.jpg");
-	Background->SetPosition(400, 400);
-	Background->SetScale(1,1);
-	Texturebackgroud->tex.setRepeated(true);
+	Background->SetPosition(226, 226);
+
+	Texturebackgroud->Repeated();
+	Texturebackgroud->sprite.setTextureRect(sf::IntRect({ (int) Background->GetPosition().x,(int) Background->GetPosition().y }, { 800, 800 }));
 	GameObject* bouton2 = new GameObject();
 	Bouton* square2 = bouton2->CreateComponent<Bouton>();
 	bouton2->SetPosition(400, 400);
