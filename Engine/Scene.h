@@ -10,8 +10,12 @@ public:
 	void Update(TimeModule* deltaTime);
 	void Render(WindowModule* window);
 	void Destroy();
+	std::string GetName() { return name; }
+	void SetName(std::string _name) { name = _name; }
 
 protected:
 	std::vector<GameObject*> gameObjects;
+private:
+	std::string name;
 };
 

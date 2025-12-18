@@ -17,17 +17,17 @@ public:
 
 		return instance;
 	}
-	void Init(Scene* _scene, sf::RenderWindow* _window);	//ajoutez votre scene et votre fenetre
+	void Init();	//ajoutez votre scene et votre fenetre
 	void Start();	
 	void Run();
+	void Quit() { shouldQuit = true; }
+	ModuleManager* GetModuleManager() { return moduleManager; }
 	static Engine* instance;
 
-	sf::RenderWindow* GetWindow() { return window; }
 private:
 
-	Scene* scene;
-	sf::RenderWindow* window;
-	InputModule* input = nullptr;
+	ModuleManager* moduleManager = new ModuleManager;
+	bool shouldQuit = false;
 	Engine() { }
 };
 

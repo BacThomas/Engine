@@ -1,10 +1,14 @@
 #include "pch.h"
 #include "SceneModule.h"
 
+void SceneModule::Awake()
+{
+	timeModule = moduleManager->GetModule<TimeModule>();
+	windowModule = moduleManager->GetModule<WindowModule>();
+}
+
 void SceneModule::Start()
 {
-	/*timeModule = moduleManager->GetModule<TimeModule>();
-	windowModule = moduleManager->GetModule<WindowModule>();*/
 	for (Scene* scene : scenes) {
 		scene->Start();
 	}
@@ -12,16 +16,12 @@ void SceneModule::Start()
 
 void SceneModule::Update()
 {
-	for (Scene* scene : scenes) {
-		scene->Update(timeModule);
-	}
+	mainScene->Update(timeModule);
 }
 
 void SceneModule::Render()
 {
-	for (Scene* scene : scenes) {
-		scene->Render(windowModule);
-	}
+	mainScene->Render(windowModule);
 }
 
 void SceneModule::Destroy()

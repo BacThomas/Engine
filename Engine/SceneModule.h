@@ -7,7 +7,7 @@
 class SceneModule :public Module
 {
 public:
-
+	void Awake()override;
 	void Start()override;
 	void Update()override;
 	void Render()override;
@@ -26,7 +26,7 @@ public:
 	template<typename T>
 	T* GetScene() {
 		for (Scene* scene : scenes) {
-			T* result = dynamic_cast<T*>(scene);
+			T* result = static_cast<T*>(scene);
 			if (result != nullptr) {
 				return result;
 			}

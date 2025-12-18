@@ -3,7 +3,8 @@
 #include "InputModule.h"
 void InputModule::Start()
 {
-	window = Engine::GetInstance()->GetWindow();
+	WindowModule* windowModule = moduleManager->GetModule<WindowModule>();
+	window = windowModule->GetWindow();
 }
 
 void InputModule::Update() {
@@ -14,7 +15,7 @@ void InputModule::Update() {
 
 		if (event->is<sf::Event::Closed>())
 		{
-			window->close();
+			Engine::GetInstance()->Quit();
 		}
 		else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
 		{

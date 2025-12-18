@@ -1,6 +1,8 @@
 #pragma once
 #include"SFML/Graphics.hpp"
 #include "GameObject.h"
+#include "TimeModule.h"
+#include "WindowModule.h"
 
 
 class GameObject;

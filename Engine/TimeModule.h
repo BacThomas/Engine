@@ -1,13 +1,15 @@
 #pragma once
 #include "Module.h"
-#include "SFML/System/Clock.hpp"
+#include "SFML/System.hpp"
 class TimeModule : public Module
 {
 public:
+	void Update() override;
 	sf::Clock GetClock() { return clock; }
-	float GetDeltaTime() { return clock.getElapsedTime().asSeconds(); }
-	void RestartClock() { clock.restart(); }
+	float GetDeltaTime() { return deltaTime; }
+	
 private:
 	sf::Clock clock;
+	float deltaTime;
 };
 
