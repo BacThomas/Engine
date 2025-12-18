@@ -10,8 +10,8 @@ int main()
     engine->Init();
     ModuleManager* moduleManger = engine->GetModuleManager();
     WindowModule* windowModule = moduleManger->GetModule<WindowModule>();
-    windowModule->SetWindowName("window");
     windowModule->SetWindowSize({ 800,800 });
+    windowModule->SetWindowName("window");
 
     SceneModule* sceneModule = moduleManger->GetModule<SceneModule>();
 
