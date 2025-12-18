@@ -22,3 +22,7 @@ void SpriteRender::Update(TimeModule* timeModule) {
 	sprite.setRotation(sf::degrees(owner->GetRotation()));
 }
 
+void SpriteRender::Repeated() {
+	tex.setRepeated(true);
+	sprite.setTexture(tex, true);
+}
