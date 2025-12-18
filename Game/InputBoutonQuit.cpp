@@ -10,6 +10,6 @@ void InputBoutonQuit::Start()
 void InputBoutonQuit::Update(TimeModule* timeModule)
 {
 	if (input->GetMouseButtonDown(sf::Mouse::Button::Left) && bouton->square.getGlobalBounds().contains(input->GetMousePosition())) {
-		std::cout << "quit";
+		Engine::GetInstance()->Quit();
 	}
 }

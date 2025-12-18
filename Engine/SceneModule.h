@@ -13,8 +13,9 @@ public:
 	void Render()override;
 	void Destroy()override;
 	template<typename T>
-	void AddScene() {
+	void AddScene(std::string name) {
 		T* NewScene = new T();
+		NewScene->SetName(name);
 		if (NewScene != nullptr) {
 			scenes.push_back(NewScene);
 		}
@@ -23,15 +24,16 @@ public:
 		mainScene = scene;
 		
 	}
-	template<typename T>
-	T* GetScene() {
+	Scene* GetScene(std::string name) {
 		for (Scene* scene : scenes) {
-			T* result = static_cast<T*>(scene);
-			if (result != nullptr) {
-				return result;
+			if (scene->GetName() == name) {
+				return scene;
 			}
 		}
 		return nullptr;
+	}
+	std::vector<Scene*> GetScenes() {
+		return scenes;
 	}
 private:
 	WindowModule* windowModule = nullptr;

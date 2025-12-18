@@ -1,5 +1,7 @@
 #include "InputBoutonPlay.h"
+#include "SceneModule.h"
 #include "Engine.h"
+#include "Level1.h"
 #include <iostream>
 
 void InputBoutonPlay::Start()
@@ -10,6 +12,7 @@ void InputBoutonPlay::Start()
 void InputBoutonPlay::Update(TimeModule* timeModule)
 {
 	if (input->GetMouseButtonDown(sf::Mouse::Button::Left) && bouton->square.getGlobalBounds().contains(input->GetMousePosition())) {
-		std::cout << "play";
+		SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
+		sceneModule->SetMain(sceneModule->GetScene("Level1"));
 	}
 }

@@ -5,7 +5,6 @@
 #include "SceneMenu.h"
 int main()
 {
-    SceneMenu* level1 = new SceneMenu();
     Engine* engine = Engine::GetInstance();
     engine->Init();
     ModuleManager* moduleManger = engine->GetModuleManager();
@@ -15,10 +14,10 @@ int main()
 
     SceneModule* sceneModule = moduleManger->GetModule<SceneModule>();
 
-    sceneModule->AddScene<SceneMenu>();
-    sceneModule->AddScene<Level1>();
+    sceneModule->AddScene<SceneMenu>("SceneMenu");
+    sceneModule->AddScene<Level1>("Level1");
 
-    sceneModule->SetMain(sceneModule->GetScene<SceneMenu>());
+    sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
     engine->Run();
     return 0;
