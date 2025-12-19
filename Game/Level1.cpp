@@ -41,7 +41,8 @@ Level1::Level1() {
 	bruit->load("explosion", "Asset/son/explosion.wav");
 
 	GameObject* box = new GameObject();
-	ColisionBoxbox->CreateComponent<ColisionBox*>()
+	ColisionBox* colision = box->CreateComponent<ColisionBox>();
+	colision->Init({ 20,20 });
 }
 
 

@@ -12,7 +12,7 @@ public:
 	virtual void Render() {};
 	virtual void Display() {};
 	virtual void Destroy() {};
-	ModuleManager* getModuleManager() {
+	ModuleManager* GetModuleManager() {
 		return moduleManager;
 	}
 protected:
