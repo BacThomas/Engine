@@ -1,17 +1,17 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include "Component.h"
 
-using namespace std;
-using namespace sf;
 
-class ColisionBox
+class ColisionBox : public Component
 {
-private:
-	FloatRect rect;
+protected:
+	sf::FloatRect rect;
 public:
-	ColisionBox(FloatRect colision);
-	void Update(Vector2f pos);
+	void Init(sf::Vector2f size);
+	void Update(TimeModule* timeModule) override;
 	bool IsColliding(ColisionBox other);
+	virtual void Collide() {};
 };
 
 

@@ -8,12 +8,21 @@ void SpriteRender::LoadTexture(std::string path) {
 	}
 
 	sprite.setTexture(tex,true);
-	sprite.setOrigin({ (float)sprite.getTextureRect().size.x / 2,(float)sprite.getTextureRect().size.y / 2 });
 }
-SpriteRender::SpriteRender() :sprite(tex) {};
+SpriteRender::SpriteRender() :sprite(tex) { }
+SpriteRender::SpriteRender(std::string path) : sprite(tex)
+{
+	LoadTexture(path);
+}
+SpriteRender::SpriteRender(std::string path, sf::IntRect textureRect):sprite(tex) {
+	LoadTexture(path);
+	SetTextureRect(textureRect);
+};
 
 void SpriteRender::Render(WindowModule* windowModule) {
+	
 	windowModule->GetWindow()->draw(sprite);
+	windowModule->GetWindow()->draw(border);
 }
 
 void SpriteRender::Update(TimeModule* timeModule) {
@@ -25,4 +34,10 @@ void SpriteRender::Update(TimeModule* timeModule) {
 void SpriteRender::Repeated() {
 	tex.setRepeated(true);
 	sprite.setTexture(tex, true);
+}
+
+void SpriteRender::SetTextureRect(sf::IntRect textureRect)
+{
+	sprite.setTextureRect(textureRect);
+	sprite.setOrigin({ (float)textureRect.size.x / 2,(float)textureRect.size.y / 2 });
 }

@@ -34,16 +34,13 @@ public:
 	void Update(TimeModule* timeModule);
 	void Render(WindowModule* window);
 	void Destroy();
-	template<typename T>
-	T* CreateComponent() {
-		T* component = new T();
+	template<typename T, typename... Param>
+	T* CreateComponent(Param... parameters)
+	{
+		T* component = new T(parameters...);
 		component->SetOwner(this);
-		if (component != nullptr)
-		{
-			components.push_back(component);
-			return component;
-		}
-		return nullptr;
+		components.push_back(component);
+		return component;
 	}
 
 	template<typename T>

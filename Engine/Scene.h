@@ -11,6 +11,7 @@ public:
 	void Render(WindowModule* window);
 	void Destroy();
 	std::string GetName() { return name; }
+	std::vector<GameObject*> GetGameObjects() { return gameObjects; }
 	void SetName(std::string _name) { name = _name; }
 
 protected:

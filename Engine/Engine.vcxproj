@@ -147,7 +147,7 @@
   <ItemGroup>
     <ClInclude Include="Audio.h" />
     <ClInclude Include="ColisionBox.h" />
-    <ClInclude Include="ColisionBoxHandler.h" />
+    <ClInclude Include="ColisionModule.h" />
     <ClInclude Include="Component.h" />
     <ClInclude Include="Engine.h" />
     <ClInclude Include="framework.h" />
@@ -165,7 +165,7 @@
   <ItemGroup>
     <ClCompile Include="Audio.cpp" />
     <ClCompile Include="ColisionBox.cpp" />
-    <ClCompile Include="ColisionBoxHandler.cpp" />
+    <ClCompile Include="ColisionModule.cpp" />
     <ClCompile Include="Component.cpp" />
     <ClCompile Include="Engine.cpp" />
     <ClCompile Include="GameObject.cpp" />
