@@ -35,6 +35,9 @@ public:
 	std::vector<Scene*> GetScenes() {
 		return scenes;
 	}
+	Scene* getMainScene() {
+		return mainScene;
+	}
 private:
 	WindowModule* windowModule = nullptr;
 	TimeModule* timeModule = nullptr;

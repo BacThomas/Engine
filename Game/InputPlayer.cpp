@@ -1,6 +1,6 @@
 #include "InputPlayer.h"
 #include "Engine.h"
-
+#include "SceneModule.h"
 void InputPlayer::Start()
 {
     input = Engine::GetInstance()->GetModuleManager()->GetModule<InputModule>();
@@ -8,4 +8,8 @@ void InputPlayer::Start()
 
 void InputPlayer::Update(TimeModule* timeModule) {
     owner->SetPosition(input->GetMousePosition().x, input->GetMousePosition().y);
+    if (input->GetKeyDown(sf::Keyboard::Scancode::Escape)) {
+        SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
+        sceneModule->SetMain(sceneModule->GetScene("Pause"));
+    }
 }

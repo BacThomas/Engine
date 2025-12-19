@@ -139,6 +139,7 @@
     <ClCompile Include="Level1.cpp" />
     <ClCompile Include="Pause.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
+    <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="Text.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -154,6 +155,7 @@
     <ClInclude Include="Level1.h" />
     <ClInclude Include="Pause.h" />
     <ClInclude Include="SceneMenu.h" />
+    <ClInclude Include="Spawner.h" />
     <ClInclude Include="Text.h" />
   </ItemGroup>
   <ItemGroup>

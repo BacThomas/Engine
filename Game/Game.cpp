@@ -3,6 +3,7 @@
 #include "SceneModule.h"
 #include "level1.h"
 #include "SceneMenu.h"
+#include "Pause.h"
 int main()
 {
     Engine* engine = Engine::GetInstance();
@@ -16,7 +17,7 @@ int main()
 
     sceneModule->AddScene<SceneMenu>("SceneMenu");
     sceneModule->AddScene<Level1>("Level1");
-
+    sceneModule->AddScene <Pause>("Pause");
     sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
     engine->Run();

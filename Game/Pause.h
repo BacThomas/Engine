@@ -1,8 +1,12 @@
 #pragma once
+#include <iostream>
+#include "Scene.h"
 
-#include "Component.h"
-
-class Pause: public Component
+class Pause: public Scene
 {
+public:
+
+	Pause();
+
 };
 
