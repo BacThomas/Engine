@@ -12,6 +12,9 @@ public:
 	virtual void Render() {};
 	virtual void Display() {};
 	virtual void Destroy() {};
+	ModuleManager* getModuleManager() {
+		return moduleManager;
+	}
 protected:
 	ModuleManager* moduleManager;
 };
