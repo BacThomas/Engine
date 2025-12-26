@@ -20,6 +20,8 @@ void Scene::Render(WindowModule* windowModule) {
 void Scene::Destroy() {
 	for (GameObject* gameObject : gameObjects) {
 		gameObject->Destroy();
+		delete gameObject;
 	}
+	gameObjects.clear();
 }
 

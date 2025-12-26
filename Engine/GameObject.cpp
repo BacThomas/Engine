@@ -24,7 +24,9 @@ void GameObject::Destroy() {
 	for (Component* component : components)
 	{
 		component->Destroy();
+		delete component;
 	}
+	components.clear();
 }
 
 

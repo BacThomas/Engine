@@ -28,5 +28,7 @@ void SceneModule::Destroy()
 {
 	for (Scene* scene : scenes) {
 		scene->Destroy();
+		delete scene;
 	}
+	scenes.clear();
 }

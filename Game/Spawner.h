@@ -4,8 +4,8 @@
 class Spawner: public Component
 {
 public:
-	
-	Spawner();
+	float countdown = 0;
+	float countdownmax = 10;
 	void Update(TimeModule* timemodule)override;
 };
 

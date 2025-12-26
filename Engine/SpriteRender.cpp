@@ -22,7 +22,6 @@ SpriteRender::SpriteRender(std::string path, sf::IntRect textureRect):sprite(tex
 void SpriteRender::Render(WindowModule* windowModule) {
 	
 	windowModule->GetWindow()->draw(sprite);
-	windowModule->GetWindow()->draw(border);
 }
 
 void SpriteRender::Update(TimeModule* timeModule) {
