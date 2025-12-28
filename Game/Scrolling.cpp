@@ -2,5 +2,5 @@
 
 void Scrolling::Update(TimeModule* timeModule)
 {
-	owner->SetPosition(0, owner->GetPosition().y + speed * timeModule->GetDeltaTime() * parallax);
+	owner->SetPosition(owner->GetPosition().x, owner->GetPosition().y + speed * timeModule->GetDeltaTime() * parallax);
 }

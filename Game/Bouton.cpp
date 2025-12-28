@@ -19,4 +19,9 @@ void Bouton::Start()
 	square.setPosition(owner->GetPosition());
 }
 
+void Bouton::Update(TimeModule* timeModule)
+{
+	square.setPosition(owner->GetPosition());
+}
+
 

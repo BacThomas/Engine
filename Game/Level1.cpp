@@ -11,7 +11,7 @@ Level1::Level1() {
 	gameObjects.push_back(Background);
 	SpriteRender* Texturebackgroud = Background->CreateComponent< SpriteRender>();
 	Texturebackgroud->LoadTexture("Asset/image/chemin.png");
-	Background->SetPosition(50, -2000);
+	Background->SetPosition(0, -2000);
 	Background->SetScale(8.4, 6);
 	Scrolling* scrolling = Background->CreateComponent<Scrolling>();
 

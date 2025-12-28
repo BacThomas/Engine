@@ -8,6 +8,7 @@ public:
 	void Render(WindowModule* window) override;
 	void Init(float size_x, float size_y);
 	void Start()override;
+	void Update(TimeModule* timeModule)override;
 private:
 	float size_x, size_y;
 };

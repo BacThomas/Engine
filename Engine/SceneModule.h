@@ -40,7 +40,7 @@ private:
 	WindowModule* windowModule = nullptr;
 	TimeModule* timeModule = nullptr;
 
-	Scene* mainScene;
+	Scene* mainScene = nullptr;
 	std::vector<Scene*>scenes;
 };
 

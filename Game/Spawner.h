@@ -7,5 +7,6 @@ public:
 	float countdown = 0;
 	float countdownmax = 10;
 	void Update(TimeModule* timemodule)override;
+	void Spawn();
 };
 

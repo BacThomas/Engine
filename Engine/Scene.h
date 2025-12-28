@@ -13,10 +13,13 @@ public:
 	std::string GetName() { return name; }
 	std::vector<GameObject*> GetGameObjects() { return gameObjects; }
 	void SetName(std::string _name) { name = _name; }
-	void AddGameObject(GameObject* gameObject) { gameObjects.push_back(gameObject); }
+	void AddGameObject(GameObject* gameObject);
 
 protected:
+	std::vector<GameObject*> pendingObjects;
 	std::vector<GameObject*> gameObjects;
+
+	void FlushPending();
 private:
 	std::string name;
 };
