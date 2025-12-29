@@ -133,6 +133,7 @@
   <ItemGroup>
     <ClCompile Include="Bouton.cpp" />
     <ClCompile Include="ColisionBoxPlayer.cpp" />
+    <ClCompile Include="DestructeurCloud.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputBoutonPlay.cpp" />
     <ClCompile Include="InputBoutonQuit.cpp" />
@@ -152,6 +153,7 @@
   <ItemGroup>
     <ClInclude Include="Bouton.h" />
     <ClInclude Include="ColisionBoxPlayer.h" />
+    <ClInclude Include="DestructeurCloud.h" />
     <ClInclude Include="InputBoutonPlay.h" />
     <ClInclude Include="InputBoutonQuit.h" />
     <ClInclude Include="InputPlayer.h" />

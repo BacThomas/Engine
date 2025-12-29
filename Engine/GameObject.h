@@ -22,8 +22,10 @@ class GameObject
 private:
 	std::vector<Component*> components;
 	Transform transform;
+	
 
 public:
+	bool destroyed = false;
 	void SetPosition(float x, float y) { transform.position_x = x; transform.position_y = y; };
 	void SetScale(float x, float y) { transform.scale_x = x; transform.scale_y = y; };
 	void SetRotation(float angle) { transform.rotation = angle; };

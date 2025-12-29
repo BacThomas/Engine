@@ -33,14 +33,14 @@ Level1::Level1() {
 
 	gameObjects.push_back(player);
 	
-	GameObject* effet = new GameObject();
+	/*GameObject* effet = new GameObject();
 	gameObjects.push_back(effet);
 	SpriteRender* textureEffet = effet->CreateComponent< SpriteRender>();
 	textureEffet->LoadTexture("Asset/image/nuage.png");
 	effet->SetPosition(400, 0);
 	effet->SetScale(0.8, 0.4);
 	Scrolling* scrollingEffet = effet->CreateComponent<Scrolling>();
-	scrollingEffet->parallax = 1.5;
+	scrollingEffet->parallax = 1.5;*/
 
 	GameObject* spawnerCloud = new GameObject();
 	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>();

@@ -6,6 +6,7 @@
 #include "Bouton.h"
 #include "Engine.h"
 #include "time.h"
+#include "DestructeurCloud.h"
 #include <iostream>
 
 void Spawner::Update(TimeModule* timeModule) {
@@ -16,9 +17,7 @@ void Spawner::Update(TimeModule* timeModule) {
 		countdown = 0;
 		Spawn();
 	}
-	else {
-		std::cout << countdown << std::endl;
-	}
+	
 }
 
 void Spawner::Spawn()
@@ -34,9 +33,10 @@ void Spawner::Spawn()
 		textureEffet->LoadTexture("Asset/image/nuage.png");
 		pos_x = rand()%900 - 300;
 		effet->SetPosition(pos_x, -300);
-		effet->SetScale(0.8, 0.4);
+		effet->SetScale((rand() % 3 + 6)/10.f, (rand() % 3 + 4) / 10.f);
 		Scrolling* scrollingEffet = effet->CreateComponent<Scrolling>();
 		scrollingEffet->parallax = 1.5;
+		DestructeurCloud* destructeur = effet->CreateComponent<DestructeurCloud>();
 		mainScene->AddGameObject(effet);
 	}
 	else {

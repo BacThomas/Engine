@@ -14,9 +14,11 @@ public:
 	std::vector<GameObject*> GetGameObjects() { return gameObjects; }
 	void SetName(std::string _name) { name = _name; }
 	void AddGameObject(GameObject* gameObject);
+	void DestroyObject(GameObject* gameObject);
 
 protected:
 	std::vector<GameObject*> pendingObjects;
+	std::vector<GameObject*> pendingDestroy;
 	std::vector<GameObject*> gameObjects;
 
 	void FlushPending();
