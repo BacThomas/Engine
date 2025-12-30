@@ -1,0 +1,23 @@
+#pragma once
+#include "GameObject.h"
+class Entity : public GameObject
+{
+protected:
+	float healthMax;
+	float health;
+	float damage;
+	float speed;
+	float bulletSpeed;
+public:
+	float GetHealth() { return health; }
+	float GetDamage() { return damage; }
+	float GetSpeed() { return speed; }
+	float GetBulletSpeed() { return bulletSpeed; }
+	void Heal(float heal) { health += heal; if (health > healthMax)health = healthMax; }
+	void TakeDammage(float dmg) { health -= dmg; }
+	void SetDamage(float _damage) { damage = _damage; }
+	void SetSpeed(float _speed) { speed = _speed; }
+	void SetBulletSpeed(float _bulletSpeed) { bulletSpeed = _bulletSpeed; }
+
+};
+

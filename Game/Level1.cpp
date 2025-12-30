@@ -1,7 +1,9 @@
 #include "Level1.h"
+#include "Entity.h"
 #include "SpriteRender.h"
 #include "InputPlayer.h"
 #include "ColisionBoxPlayer.h"
+#include "PlayerShoot.h"
 #include "Audio.h"
 #include "Scrolling.h"
 #include "Spawner.h"
@@ -24,13 +26,13 @@ Level1::Level1() {
 	Background2->SetPosition(400, 400);
 	Background2->SetScale(2.3, 2.4);*/
 
-	GameObject* player = new GameObject();
+	Entity* player = new Entity();
 	player->SetScale(0.25, 0.25);
 	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 20,20 });
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
-	SpriteRender* sprite = player->CreateComponent<SpriteRender>("Asset/image/Player.png", sf::IntRect({ 55,20 }, { 405,420 }));
-
+	SpriteRender* sprite = player->CreateComponent<SpriteRender>("Asset/image/balle.png", sf::IntRect({ 305,54 }, { 20,56 }));
+	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	gameObjects.push_back(player);
 	
 	/*GameObject* effet = new GameObject();

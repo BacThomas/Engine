@@ -1,0 +1,23 @@
+#include "PlayerShoot.h"
+#include "Bullet.h"
+#include "SpriteRender.h"
+#include "Engine.h"
+#include "SceneModule.h"
+#include "BulletMovement.h"
+void PlayerShoot::Update(TimeModule* timeModule)
+{
+	shootCoolDown += timeModule->GetDeltaTime();
+	if (shootCoolDown > shootCooldownMax) {
+		shootCoolDown = 0;
+		Shoot();
+	}
+}
+void PlayerShoot::Shoot() {
+	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
+	Bullet* bullet = new Bullet();
+	Entity* it = static_cast<Entity*>(owner);
+	bullet->SetOwnerBullet(it);
+	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>("Asset/image/balle.png",sf::IntRect({305,54},{20,56}));
+	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
+	mainScene->AddGameObject(bullet);
+}

@@ -132,14 +132,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Bouton.cpp" />
+    <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="BulletMovement.cpp" />
     <ClCompile Include="ColisionBoxPlayer.cpp" />
     <ClCompile Include="DestructeurCloud.cpp" />
+    <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputBoutonPlay.cpp" />
     <ClCompile Include="InputBoutonQuit.cpp" />
     <ClCompile Include="InputPlayer.cpp" />
     <ClCompile Include="Level1.cpp" />
     <ClCompile Include="Pause.cpp" />
+    <ClCompile Include="PlayerShoot.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
     <ClCompile Include="Scrolling.cpp" />
     <ClCompile Include="Spawner.cpp" />
@@ -152,13 +156,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bouton.h" />
+    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="BulletMovement.h" />
     <ClInclude Include="ColisionBoxPlayer.h" />
     <ClInclude Include="DestructeurCloud.h" />
+    <ClInclude Include="Entity.h" />
     <ClInclude Include="InputBoutonPlay.h" />
     <ClInclude Include="InputBoutonQuit.h" />
     <ClInclude Include="InputPlayer.h" />
     <ClInclude Include="Level1.h" />
     <ClInclude Include="Pause.h" />
+    <ClInclude Include="PlayerShoot.h" />
     <ClInclude Include="SceneMenu.h" />
     <ClInclude Include="Scrolling.h" />
     <ClInclude Include="Spawner.h" />
