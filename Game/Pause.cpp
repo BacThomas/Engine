@@ -17,8 +17,9 @@ Pause::Pause() {
 	bouton1->SetPosition(400, 450);
 	square1->Init(80, 40);
 	InputBoutonQuit* input1 = bouton1->CreateComponent<InputBoutonQuit>();
-	gameObjects.push_back(bouton2);
-	gameObjects.push_back(bouton1);
+	AddCalque();
+	gameObjects[0].push_back(bouton2);
+	gameObjects[0].push_back(bouton1);
 
 	Text* text2 = bouton2->CreateComponent<Text>();
 	text2->LoadFont("Asset/font/light-arial.ttf");

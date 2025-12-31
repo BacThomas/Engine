@@ -17,7 +17,12 @@ SpriteRender::SpriteRender(std::string path) : sprite(tex)
 SpriteRender::SpriteRender(std::string path, sf::IntRect textureRect):sprite(tex) {
 	LoadTexture(path);
 	SetTextureRect(textureRect);
-};
+}
+SpriteRender::SpriteRender(sf::Texture* texture, sf::IntRect textureRect):sprite(tex)
+{
+	tex = *texture;
+	SetTextureRect(textureRect);
+}
 
 void SpriteRender::Render(WindowModule* windowModule) {
 	

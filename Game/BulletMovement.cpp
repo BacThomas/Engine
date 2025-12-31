@@ -1,5 +1,7 @@
 #include "BulletMovement.h"
 #include "Bullet.h"
+#include "SceneModule.h"
+#include "Engine.h"
 
 void BulletMovement::Start()
 {
@@ -10,5 +12,9 @@ void BulletMovement::Start()
 void BulletMovement::Update(TimeModule* timeModule)
 {
 	Bullet* it = static_cast<Bullet*>(owner);
-	owner->SetPosition(owner->GetPosition().x, owner->GetPosition().y + it->GetOwnerBullet()->GetBulletSpeed() * timeModule->GetDeltaTime());
+	owner->SetPosition(owner->GetPosition().x, owner->GetPosition().y - it->GetOwnerBullet()->GetBulletSpeed() * timeModule->GetDeltaTime());
+	if (owner->GetPosition().y < -50) {
+		Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
+		mainScene->DestroyObject(owner,1);
+	}
 }

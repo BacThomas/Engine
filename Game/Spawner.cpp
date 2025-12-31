@@ -37,7 +37,7 @@ void Spawner::Spawn()
 		Scrolling* scrollingEffet = effet->CreateComponent<Scrolling>();
 		scrollingEffet->parallax = 1.5;
 		DestructeurCloud* destructeur = effet->CreateComponent<DestructeurCloud>();
-		mainScene->AddGameObject(effet);
+		mainScene->AddGameObject(effet,2);
 	}
 	else {
 		std::cout << "probleme mainScene" << std::endl;

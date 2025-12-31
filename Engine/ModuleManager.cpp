@@ -5,6 +5,7 @@
 #include "WindowModule.h"
 #include "TimeModule.h"
 #include "ColisionModule.h"
+#include "RessourceModule.h"
 
 
 void ModuleManager::CreateDefaultModule()
@@ -14,6 +15,7 @@ void ModuleManager::CreateDefaultModule()
 	CreateModule<WindowModule>();
 	CreateModule<TimeModule>();
 	CreateModule<ColisionModule>();
+	CreateModule<RessourceModule>();
 }
 void ModuleManager::Awake() {
 	for (Module* module : modules) {

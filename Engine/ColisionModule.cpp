@@ -9,15 +9,19 @@ void ColisionModule::Awake()
 
 void ColisionModule::Update()
 {
-	std::vector<GameObject*> gameObjects = sceneModule->GetMainScene()->GetGameObjects();
-	for (int i = 0; i < gameObjects.size(); i++) {
-		for (int j = 0; j < gameObjects.size(); j++) {
-			if (i != j) {
-				ColisionBox* colisionBoxi = gameObjects[i]->GetComponent<ColisionBox>();
-				ColisionBox* colisionBoxj = gameObjects[j]->GetComponent< ColisionBox>();
-				if (colisionBoxi != nullptr && colisionBoxj != nullptr) {
-					if (colisionBoxi->IsColliding(*colisionBoxj)) {
-						colisionBoxi->Collide();
+	std::vector<std::vector<GameObject*>> gameObjects = sceneModule->GetMainScene()->GetGameObjects();
+	for (std::vector<GameObject*> calquei : gameObjects) {
+		for (int i = 0; i < calquei.size(); i++) {
+			for (std::vector<GameObject*> calquej : gameObjects) {
+				for (int j = 0; j < calquej.size(); j++) {
+					if (i != j) {
+						ColisionBox* colisionBoxi = calquei[i]->GetComponent<ColisionBox>();
+						ColisionBox* colisionBoxj = calquej[j]->GetComponent< ColisionBox>();
+						if (colisionBoxi != nullptr && colisionBoxj != nullptr) {
+							if (colisionBoxi->IsColliding(*colisionBoxj)) {
+								colisionBoxi->Collide();
+							}
+						}
 					}
 				}
 			}

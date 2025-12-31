@@ -11,15 +11,17 @@ public:
 	void Render(WindowModule* window);
 	void Destroy();
 	std::string GetName() { return name; }
-	std::vector<GameObject*> GetGameObjects() { return gameObjects; }
+	std::vector<std::vector<GameObject*>> GetGameObjects() { return gameObjects; }
 	void SetName(std::string _name) { name = _name; }
-	void AddGameObject(GameObject* gameObject);
-	void DestroyObject(GameObject* gameObject);
+	void AddGameObject(GameObject* gameObject, int calque);
+	void DestroyObject(GameObject* gameObject, int calque);
+	void AddCalque();
 
 protected:
-	std::vector<GameObject*> pendingObjects;
-	std::vector<GameObject*> pendingDestroy;
-	std::vector<GameObject*> gameObjects;
+	std::vector<std::vector<GameObject*>> pendingObjects;
+	std::vector<std::vector<GameObject*>> pendingDestroy;
+	//std::vector<GameObject*> gameObjects;
+	std::vector<std::vector<GameObject*>> gameObjects;
 
 	void FlushPending();
 private:

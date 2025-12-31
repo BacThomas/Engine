@@ -4,6 +4,7 @@
 #include "Engine.h"
 #include "SceneModule.h"
 #include "BulletMovement.h"
+#include "RessourceModule.h"
 void PlayerShoot::Update(TimeModule* timeModule)
 {
 	shootCoolDown += timeModule->GetDeltaTime();
@@ -13,11 +14,12 @@ void PlayerShoot::Update(TimeModule* timeModule)
 	}
 }
 void PlayerShoot::Shoot() {
+	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	Bullet* bullet = new Bullet();
 	Entity* it = static_cast<Entity*>(owner);
 	bullet->SetOwnerBullet(it);
-	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>("Asset/image/balle.png",sf::IntRect({305,54},{20,56}));
+	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({305,54}, {20,56}));
 	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
-	mainScene->AddGameObject(bullet);
+	mainScene->AddGameObject(bullet,1);
 }

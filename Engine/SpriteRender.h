@@ -10,6 +10,7 @@ public:
 	SpriteRender();
 	SpriteRender(std::string path);
 	SpriteRender(std::string path, sf::IntRect textureRect);
+	SpriteRender(sf::Texture* texture, sf::IntRect textureRect);
 	void LoadTexture(std::string path);
 	void Repeated();
 	void SetTextureRect(sf::IntRect textureRect);

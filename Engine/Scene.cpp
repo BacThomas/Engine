@@ -3,66 +3,86 @@
 #include <iostream>
 
 void Scene::Start() {
-	for (GameObject* gameObject : gameObjects) {
-		gameObject->Start();
+	for (std::vector<GameObject*> calque : gameObjects) {
+		for (GameObject* gameObject : calque) {
+			gameObject->Start();
+		}
 	}
 }
 void Scene::Update(TimeModule* timeModule) {
-	for (GameObject* gameObject : gameObjects) {
-		if(!gameObject->destroyed)
-		{
+	for (std::vector<GameObject*> calque : gameObjects) {
+		std::cout << "( ";
+		for (GameObject* gameObject : calque) {
+			if(!gameObject->destroyed)
 			gameObject->Update(timeModule);
 		}
+		std::cout << " )";
 	}
 	std::cout << std::endl;
 	FlushPending();
 }
 void Scene::Render(WindowModule* windowModule) {
-	for (GameObject* gameObject : gameObjects) {
-		gameObject->Render(windowModule);
+	for (std::vector<GameObject*> calque : gameObjects) {
+		for (GameObject* gameObject : calque) {
+			gameObject->Render(windowModule);
+		}
 	}
 }
 void Scene::Destroy() {
-	for (GameObject* gameObject : gameObjects) {
-		gameObject->Destroy();
-		delete gameObject;
+	for (std::vector<GameObject*> calque : gameObjects) {
+		for (GameObject* gameObject : calque) {
+			gameObject->Destroy();
+			delete gameObject;
+		}
 	}
 	gameObjects.clear();
 }
-void Scene::AddGameObject(GameObject* gameObject)
+void Scene::AddGameObject(GameObject* gameObject, int calque)
 {
-	pendingObjects.push_back(gameObject);
+	pendingObjects[calque].push_back(gameObject);
 }
 
-void Scene::DestroyObject(GameObject* gameObject)
+void Scene::DestroyObject(GameObject* gameObject, int calque)
 {
 	if (gameObject->destroyed) {
 		return;
 	}
 	gameObject->destroyed = true;
-	pendingDestroy.push_back(gameObject);
+	pendingDestroy[calque].push_back(gameObject);
+}
+
+void Scene::AddCalque()
+{
+	std::vector<GameObject*> calque;
+	gameObjects.push_back(calque);
+	pendingObjects.push_back(calque);
+	pendingDestroy.push_back(calque);
 }
 
 void Scene::FlushPending()
 {
-	for (GameObject* object : pendingObjects) {
-		gameObjects.push_back(object);
-		object->Start();
-	}
-	pendingObjects.clear();
-	for (GameObject* obj : pendingDestroy)
-	{
-		obj->Destroy();
-
-		auto it = std::find(gameObjects.begin(), gameObjects.end(), obj);
-		if (it != gameObjects.end())
+	for (int i = 0; i < gameObjects.size(); i++) {
+		for(GameObject* object : pendingObjects[i])
 		{
-			gameObjects.erase(it);
+			gameObjects[i].push_back(object);
+			object->Start();
 		}
-
-		delete obj;
+		pendingObjects[i].clear();
 	}
+	for (int i = 0; i < gameObjects.size(); i++) {
 
-	pendingDestroy.clear();
+		for (GameObject* obj : pendingDestroy[i])
+		{
+			obj->Destroy();
+			auto it = std::find(gameObjects[i].begin(), gameObjects[i].end(), obj);
+			if (it != gameObjects[i].end())
+			{
+				gameObjects[i].erase(it);
+			}
+
+			delete obj;
+		}
+		pendingDestroy[i].clear();	
+	}
 }
 
