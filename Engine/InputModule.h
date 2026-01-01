@@ -5,6 +5,8 @@
 
 class InputModule : public Module
 {
+	/*Module de base de Engine
+	recupere tout les input fait par l'utilisateur avec le clavier et la souris*/
 public:
 	void Start() override;
 	void Update() override;

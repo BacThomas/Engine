@@ -6,6 +6,7 @@
 
 class RessourceModule : public Module
 {
+	/*module qui enregistre une seule fois les chose a charger comme les textures et les fonts (prochainement les buffers)*/
 private:
 	std::map<std::string, sf::Texture*>textures;
 	std::map<std::string, sf::Font*>fonts;

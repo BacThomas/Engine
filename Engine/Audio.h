@@ -6,6 +6,8 @@
 #include "Component.h"
 
 class Audio : public Component{
+    /*Definie pour l'instant comme un component
+    peut faire jouer des sons (recuperer du projet guerre_eclaire de Thomas) | Probleme : poeut faire des coups de lag à verifier*/
 private:
     std::map<std::string, sf::SoundBuffer> buffers;
     std::vector<sf::Sound> activeSounds;

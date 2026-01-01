@@ -3,6 +3,7 @@
 class ModuleManager;
 class Module
 {
+	/*Un module gere une specificite du moteur comme les scenes le temps la fenetre de jeu*/
 public:
 	void SetModuleManager(ModuleManager* _moduleManager) { moduleManager = _moduleManager; }
 	virtual void Awake() {};

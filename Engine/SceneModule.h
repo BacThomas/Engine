@@ -6,6 +6,7 @@
 #include "TimeModule.h"
 class SceneModule :public Module
 {
+	/*gere les scenes et affiche et update uniqument la mainScene*/
 public:
 	void Awake()override;
 	void Start()override;

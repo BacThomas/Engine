@@ -8,6 +8,8 @@
 class GameObject;
 class Component
 {
+	/*Donne une carecteristique logique au GameObject
+	faite herite à une classe pour pouvoir faire des choses override les methodes virtuels*/
 public:
 	GameObject* owner;
 	void SetOwner(GameObject* _owner);

@@ -3,10 +3,13 @@
 #include "string"
 class SpriteRender : public Component
 {
+	/*Component de base dans le Engine
+	permet d'afficher une texture
+	ka texture peut etre creer ici avec son chemin relatif ou
+	utiliser avec le ressourceModule*/
 public:
 	sf::Texture tex;
 	sf::Sprite sprite;
-	sf::RectangleShape border;
 	SpriteRender();
 	SpriteRender(std::string path);
 	SpriteRender(std::string path, sf::IntRect textureRect);

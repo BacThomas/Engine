@@ -9,6 +9,8 @@ void ColisionModule::Awake()
 
 void ColisionModule::Update()
 {
+	/*Prends une colisionBox et regarde toute les autre colisionBox pour voir s'ils se touchent
+	Amelioration possible : faire une list avec que les colisionBox pour qu'on est a chercher dans tout les GameObject*/
 	std::vector<std::vector<GameObject*>> gameObjects = sceneModule->GetMainScene()->GetGameObjects();
 	for (std::vector<GameObject*> calquei : gameObjects) {
 		for (int i = 0; i < calquei.size(); i++) {

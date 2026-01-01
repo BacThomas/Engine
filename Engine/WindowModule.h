@@ -4,6 +4,7 @@
 #include <string>
 class WindowModule : public Module
 {
+	/*gere la fenentre de jeu changer la fenetre de reset son nom car sa creer une nouvelle fenetre*/
 public:
 	void Awake() override;
 	void Clear() override;

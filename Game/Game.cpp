@@ -6,6 +6,9 @@
 #include "Pause.h"
 int main()
 {
+    /*shoot-em Up 2D
+    Aleksei Jaquemet
+    Thomas Backhusen*/
     Engine* engine = Engine::GetInstance();
     engine->Init();
     ModuleManager* moduleManger = engine->GetModuleManager();

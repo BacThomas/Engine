@@ -19,6 +19,10 @@ public:
 };
 class GameObject
 {
+	/*Les GameObjects contiennent des components pour la logique
+	le gameObjects contient un transform pour la position la rotation et la taille
+	on ajoute les component avec la methode CreateComponent<T>() le T correspond a une classe qui à herite de component
+	GetComponent fonctionne sur le meme principe*/
 private:
 	std::vector<Component*> components;
 	Transform transform;

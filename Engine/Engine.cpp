@@ -4,6 +4,7 @@
 
 Engine* Engine::instance = nullptr;
 void Engine::Init() {
+	/*Prepare le moteur en creeant les modules de bases et en faisant les premiere initialisations*/
 	moduleManager->CreateDefaultModule();
 	moduleManager->Awake();
 }

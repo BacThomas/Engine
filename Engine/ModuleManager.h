@@ -4,6 +4,7 @@
 class Module;
 class ModuleManager
 {
+	/*gere tout les modules initialise dans le moteur et permet aussi un pont entre les modules*/
 public:
 	void CreateDefaultModule();
 	void Awake();
