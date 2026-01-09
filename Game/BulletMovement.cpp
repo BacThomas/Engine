@@ -15,6 +15,6 @@ void BulletMovement::Update(TimeModule* timeModule)
 	owner->SetPosition(owner->GetPosition().x, owner->GetPosition().y - it->GetOwnerBullet()->GetBulletSpeed() * timeModule->GetDeltaTime());
 	if (owner->GetPosition().y < -50) {
 		Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-		mainScene->DestroyObject(owner,1);
+		mainScene->DestroyObject(owner);
 	}
 }

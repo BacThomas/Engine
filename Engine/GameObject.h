@@ -26,16 +26,18 @@ class GameObject
 private:
 	std::vector<Component*> components;
 	Transform transform;
-	
+	int calque = 0;
 
 public:
 	bool destroyed = false;
 	void SetPosition(float x, float y) { transform.position_x = x; transform.position_y = y; };
 	void SetScale(float x, float y) { transform.scale_x = x; transform.scale_y = y; };
 	void SetRotation(float angle) { transform.rotation = angle; };
+	void SetCalque(int _calque) { calque = _calque; }
 	sf::Vector2f GetPosition() { return { transform.position_x,transform.position_y }; };
 	sf::Vector2f GetScale() { return { transform.scale_x,transform.scale_y }; };
 	float GetRotation() { return transform.rotation; };
+	int GetCalque() { return calque; }
 	void Start();
 	void Update(TimeModule* timeModule);
 	void Render(WindowModule* window);

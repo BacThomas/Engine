@@ -39,11 +39,13 @@ void Scene::Destroy() {
 }
 void Scene::AddGameObject(GameObject* gameObject, int calque)
 {
+	gameObject->SetCalque(calque);
 	pendingObjects[calque].push_back(gameObject);
 }
 
-void Scene::DestroyObject(GameObject* gameObject, int calque)
+void Scene::DestroyObject(GameObject* gameObject)
 {
+	int calque = gameObject->GetCalque();
 	if (gameObject->destroyed) {
 		return;
 	}

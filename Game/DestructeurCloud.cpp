@@ -6,6 +6,6 @@ void DestructeurCloud::Update(TimeModule* timeModule)
 {
 	if (owner->GetPosition().y > 800) {
 		Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-		mainScene->DestroyObject(owner,2);
+		mainScene->DestroyObject(owner);
 	}
 }
