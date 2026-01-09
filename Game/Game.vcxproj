@@ -135,7 +135,9 @@
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletMovement.cpp" />
     <ClCompile Include="ColisionBoxPlayer.cpp" />
+    <ClCompile Include="ColisionBullet.cpp" />
     <ClCompile Include="DestructeurCloud.cpp" />
+    <ClCompile Include="Enemie.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputBoutonPlay.cpp" />
@@ -146,6 +148,7 @@
     <ClCompile Include="PlayerShoot.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
     <ClCompile Include="Scrolling.cpp" />
+    <ClCompile Include="ShootEnemie.cpp" />
     <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="Text.cpp" />
   </ItemGroup>
@@ -159,7 +162,9 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletMovement.h" />
     <ClInclude Include="ColisionBoxPlayer.h" />
+    <ClInclude Include="ColisionBullet.h" />
     <ClInclude Include="DestructeurCloud.h" />
+    <ClInclude Include="Enemie.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="InputBoutonPlay.h" />
     <ClInclude Include="InputBoutonQuit.h" />
@@ -169,6 +174,7 @@
     <ClInclude Include="PlayerShoot.h" />
     <ClInclude Include="SceneMenu.h" />
     <ClInclude Include="Scrolling.h" />
+    <ClInclude Include="ShootEnemie.h" />
     <ClInclude Include="Spawner.h" />
     <ClInclude Include="Text.h" />
   </ItemGroup>
