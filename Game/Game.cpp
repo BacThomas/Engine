@@ -4,6 +4,7 @@
 #include "level1.h"
 #include "SceneMenu.h"
 #include "Pause.h"
+#include "LevelEditeur.h"
 #include"GameOverScene.h"
 int main()
 {
@@ -22,6 +23,7 @@ int main()
     sceneModule->AddScene<SceneMenu>("SceneMenu");
     sceneModule->AddScene<Level1>("Level1");
     sceneModule->AddScene <Pause>("Pause");
+    sceneModule->AddScene<LevelEditeur>("LevelEditeur");
     sceneModule->AddScene<GameOverScene>("GameOver");
     sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
