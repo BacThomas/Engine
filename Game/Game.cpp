@@ -4,10 +4,11 @@
 #include "level1.h"
 #include "SceneMenu.h"
 #include "Pause.h"
+#include"GameOverScene.h"
 int main()
 {
     /*shoot-em Up 2D
-    Aleksei Jaquemet
+    Aleksey Jaquemet
     Thomas Backhusen*/
     Engine* engine = Engine::GetInstance();
     engine->Init();
@@ -21,6 +22,7 @@ int main()
     sceneModule->AddScene<SceneMenu>("SceneMenu");
     sceneModule->AddScene<Level1>("Level1");
     sceneModule->AddScene <Pause>("Pause");
+    sceneModule->AddScene<GameOverScene>("GameOver");
     sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
     engine->Run();

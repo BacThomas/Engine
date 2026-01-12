@@ -140,6 +140,7 @@
     <ClCompile Include="Enemie.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameOverScene.cpp" />
     <ClCompile Include="InputBoutonPlay.cpp" />
     <ClCompile Include="InputBoutonQuit.cpp" />
     <ClCompile Include="InputPlayer.cpp" />
@@ -166,6 +167,7 @@
     <ClInclude Include="DestructeurCloud.h" />
     <ClInclude Include="Enemie.h" />
     <ClInclude Include="Entity.h" />
+    <ClInclude Include="GameOverScene.h" />
     <ClInclude Include="InputBoutonPlay.h" />
     <ClInclude Include="InputBoutonQuit.h" />
     <ClInclude Include="InputPlayer.h" />
