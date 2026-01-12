@@ -3,6 +3,6 @@
 class ColisionBullet: public ColisionBox
 {
 public:
-	void Collide()override;
+	void Collide(ColisionBox* other)override;
 };
 
