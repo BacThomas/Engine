@@ -4,6 +4,7 @@
 #include "level1.h"
 #include "SceneMenu.h"
 #include "Pause.h"
+#include "LevelEditeur.h"
 int main()
 {
     /*shoot-em Up 2D
@@ -21,6 +22,7 @@ int main()
     sceneModule->AddScene<SceneMenu>("SceneMenu");
     sceneModule->AddScene<Level1>("Level1");
     sceneModule->AddScene <Pause>("Pause");
+    sceneModule->AddScene<LevelEditeur>("LevelEditeur");
     sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
     engine->Run();
