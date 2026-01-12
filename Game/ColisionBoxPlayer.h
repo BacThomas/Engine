@@ -2,7 +2,7 @@
 #include "ColisionBox.h"
 class ColisionBoxPlayer : public ColisionBox
 {
-	void Collide()override;
+	void Collide(ColisionBox* other)override;
 	void Render(WindowModule* windowModule)override;
 };
 

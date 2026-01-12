@@ -15,7 +15,7 @@ public:
 	void Start() override;
 	void Update(TimeModule* timeModule) override;
 	bool IsColliding(ColisionBox other);
-	virtual void Collide() {};
+	virtual void Collide(ColisionBox* other) {};
 };
 
 

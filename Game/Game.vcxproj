@@ -142,8 +142,10 @@
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="InputBoutonPlay.cpp" />
     <ClCompile Include="InputBoutonQuit.cpp" />
+    <ClCompile Include="InputBoutonTest.cpp" />
     <ClCompile Include="InputPlayer.cpp" />
     <ClCompile Include="Level1.cpp" />
+    <ClCompile Include="LevelEditeur.cpp" />
     <ClCompile Include="Pause.cpp" />
     <ClCompile Include="PlayerShoot.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
@@ -168,8 +170,10 @@
     <ClInclude Include="Entity.h" />
     <ClInclude Include="InputBoutonPlay.h" />
     <ClInclude Include="InputBoutonQuit.h" />
+    <ClInclude Include="InputBoutonTest.h" />
     <ClInclude Include="InputPlayer.h" />
     <ClInclude Include="Level1.h" />
+    <ClInclude Include="LevelEditeur.h" />
     <ClInclude Include="Pause.h" />
     <ClInclude Include="PlayerShoot.h" />
     <ClInclude Include="SceneMenu.h" />

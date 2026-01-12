@@ -1,7 +1,7 @@
 #include "ColisionBoxPlayer.h"
 #include "iostream"
 
-void ColisionBoxPlayer::Collide()
+void ColisionBoxPlayer::Collide(ColisionBox* other)
 {
 	std::cout << "oui" << std::endl;
 }

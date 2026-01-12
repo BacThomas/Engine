@@ -21,7 +21,7 @@ void ColisionModule::Update()
 						ColisionBox* colisionBoxj = calquej[j]->GetComponent< ColisionBox>();
 						if (colisionBoxi != nullptr && colisionBoxj != nullptr) {
 							if (colisionBoxi->IsColliding(*colisionBoxj)) {
-								colisionBoxi->Collide();
+								colisionBoxi->Collide(colisionBoxj);
 							}
 						}
 					}
