@@ -2,6 +2,7 @@
 #include "Entity.h"
 #include "SpriteRender.h"
 #include "InputPlayer.h"
+#include "ColisionBox.h"
 #include "ColisionBoxPlayer.h"
 #include "PlayerShoot.h"
 #include "Audio.h"
@@ -51,8 +52,9 @@ Level1::Level1() {
 	Enemie* enemie = new Enemie(5);
 	enemie->SetBulletSpeed(-500);
 	enemie->SetScale(1, 1);
-	//ColisionBoxPlayer* colisionBoxEnemie = enemie->CreateComponent<ColisionBoxPlayer>();
-	//colisionBoxEnemie->Init({ 20,20 });
+	ColisionBox* colisionBoxEnemie1 = enemie->CreateComponent<ColisionBoxPlayer>();
+	colisionBoxEnemie1->Init({ 102,88 });
+	colisionBoxEnemie1->name = "Ennemie";
 	enemie->SetPosition(300, 100);
 	SpriteRender* spriteEnemie = enemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
 	enemie->SetRotation(180);

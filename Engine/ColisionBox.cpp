@@ -19,7 +19,7 @@ void ColisionBox::Update(TimeModule* timeModule) {
 }
 
 bool ColisionBox::IsColliding(ColisionBox other) {
-	/*Utilise la methode AABB pour triuver les colisions avec une autre colisionBox
+	/*Utilise la methode AABB pour trouver les colisions avec une autre colisionBox
 	input:
 		Une autre boite de colision
 	output:

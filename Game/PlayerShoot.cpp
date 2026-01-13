@@ -5,6 +5,7 @@
 #include "SceneModule.h"
 #include "BulletMovement.h"
 #include "RessourceModule.h"
+#include "ColisionBullet.h"
 void PlayerShoot::Update(TimeModule* timeModule)
 {
 	shootCoolDown += timeModule->GetDeltaTime();
@@ -20,6 +21,8 @@ void PlayerShoot::Shoot() {
 	Entity* it = static_cast<Entity*>(owner);
 	bullet->SetOwnerBullet(it);
 	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({305,54}, {20,56}));
+	ColisionBullet* colision = bullet->CreateComponent< ColisionBullet>();
+	colision->Init({ 196 - 174,56 });
 	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
 	mainScene->AddGameObject(bullet,1);
 }
