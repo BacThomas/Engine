@@ -10,7 +10,7 @@
 #include "Spawner.h"
 #include "RessourceModule.h"
 #include "Engine.h"
-#include "Enemie.h"
+#include "Ennemie.h"
 #include "ShootEnemie.h"
 Level1::Level1() {
 
@@ -49,39 +49,39 @@ Level1::Level1() {
 	gameObjects[1].push_back(player);
 	
 
-	Enemie* enemie = new Enemie(5);
-	enemie->SetBulletSpeed(-500);
-	enemie->SetScale(1, 1);
-	ColisionBox* colisionBoxEnemie1 = enemie->CreateComponent<ColisionBoxPlayer>();
+	Ennemie* ennemie = new Ennemie(5);
+	ennemie->SetBulletSpeed(-500);
+	ennemie->SetScale(1, 1);
+	ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie1->Init({ 102,88 });
 	colisionBoxEnemie1->name = "Ennemie";
-	enemie->SetPosition(300, 100);
-	SpriteRender* spriteEnemie = enemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
-	enemie->SetRotation(180);
-	ShootEnemie* shootEnemie = enemie->CreateComponent<ShootEnemie>();
-	gameObjects[1].push_back(enemie);
+	ennemie->SetPosition(300, 100);
+	SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
+	ennemie->SetRotation(180);
+	ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
+	gameObjects[1].push_back(ennemie);
 
-	Enemie* enemie2 = new Enemie(5);
-	enemie2->SetBulletSpeed(-500);
-	enemie2->SetScale(1, 1);
-	//ColisionBoxPlayer* colisionBoxEnemie = enemie2->CreateComponent<ColisionBoxPlayer>();
+	Ennemie* ennemie2 = new Ennemie(5);
+	ennemie2->SetBulletSpeed(-500);
+	ennemie2->SetScale(1, 1);
+	//ColisionBoxPlayer* colisionBoxEnemie = ennemie2->CreateComponent<ColisionBoxPlayer>();
 	//colisionBoxEnemie->Init({ 20,20 });
-	enemie2->SetPosition(400, 100);
-	SpriteRender* spriteEnemie2 = enemie2->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218-112,89 }));//112, 218;h89
-	enemie2->SetRotation(180);
-	ShootEnemie* shootEnemie2 = enemie2->CreateComponent<ShootEnemie>();
-	gameObjects[1].push_back(enemie2);
+	ennemie2->SetPosition(400, 100);
+	SpriteRender* spriteEnemie2 = ennemie2->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218-112,89 }));//112, 218;h89
+	ennemie2->SetRotation(180);
+	ShootEnemie* shootEnemie2 = ennemie2->CreateComponent<ShootEnemie>();
+	gameObjects[1].push_back(ennemie2);
 
-	Enemie* enemie3 = new Enemie(5);
-	enemie3->SetBulletSpeed(-500);
-	enemie3->SetScale(1, 1);
-	//ColisionBoxPlayer* colisionBoxEnemie = enemie3->CreateComponent<ColisionBoxPlayer>();
+	Ennemie* ennemie3 = new Ennemie(5);
+	ennemie3->SetBulletSpeed(-500);
+	ennemie3->SetScale(1, 1);
+	//ColisionBoxPlayer* colisionBoxEnemie = ennemie3->CreateComponent<ColisionBoxPlayer>();
 	//colisionBoxEnemie->Init({ 20,20 });
-	enemie3->SetPosition(500, 100);
-	SpriteRender* spriteEnemie3 = enemie3->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541-456,68 })); //456, 541;h 68
-	enemie3->SetRotation(180);
-	ShootEnemie* shootEnemie3 = enemie3->CreateComponent<ShootEnemie>();
-	gameObjects[1].push_back(enemie3);
+	ennemie3->SetPosition(500, 100);
+	SpriteRender* spriteEnemie3 = ennemie3->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541-456,68 })); //456, 541;h 68
+	ennemie3->SetRotation(180);
+	ShootEnemie* shootEnemie3 = ennemie3->CreateComponent<ShootEnemie>();
+	gameObjects[1].push_back(ennemie3);
 
 	GameObject* spawnerCloud = new GameObject();
 	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>();

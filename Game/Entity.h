@@ -9,6 +9,8 @@ protected:
 	float speed;
 	float bulletSpeed;
 public:
+	Entity();
+	Entity(std::string name);
 	float GetHealth() { return health; }
 	float GetDamage() { return damage; }
 	float GetSpeed() { return speed; }

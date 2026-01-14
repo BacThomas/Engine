@@ -9,7 +9,7 @@
 #include "ColisionBullet.h"
 void ShootEnemie::Update(TimeModule* timeModule)
 {
-	Enemie* it = static_cast<Enemie*>(owner);
+	Ennemie* it = static_cast<Ennemie*>(owner);
 
 
 	it->shootcountdown += timeModule->GetDeltaTime();
