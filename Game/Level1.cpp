@@ -43,10 +43,13 @@ Level1::Level1() {
 	player->SetScale(0.25, 0.25);
 	player->SetHealthMax(100);
 	player->Heal(100);
-	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
-	colisionBoxPlayer->Init({ 20,20 });
+	player->SetDamage(10);
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({0,0}, {414,370}));
+	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
+	colisionBoxPlayer->Init({ 10,70 });
+	colisionBoxPlayer2->Init({ 60,10 });
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	gameObjects[1].push_back(player);
 	
@@ -55,6 +58,8 @@ Level1::Level1() {
 	ennemie->SetBulletSpeed(-500);
 	ennemie->SetScale(1, 1);
 	ennemie->SetDamage(15);
+	ennemie->SetHealthMax(30);
+	ennemie->Heal(30);
 	ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie1->Init({ 102,88 });
 	ennemie->SetPosition(300, 100);
@@ -67,6 +72,8 @@ Level1::Level1() {
 	ennemie2->SetBulletSpeed(-500);
 	ennemie2->SetScale(1, 1);
 	ennemie2->SetDamage(14);
+	ennemie2->SetHealthMax(45);
+	ennemie2->Heal(45);
 	ColisionBoxPlayer* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie2->Init({ 218 - 112,89 });
 	ennemie2->SetPosition(400, 100);
@@ -79,6 +86,8 @@ Level1::Level1() {
 	ennemie3->SetBulletSpeed(-500);
 	ennemie3->SetScale(1, 1);
 	ennemie3->SetDamage(16);
+	ennemie3->SetHealthMax(15);
+	ennemie3->Heal(15);
 	ColisionBoxPlayer* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie3->Init({ 541 - 456,68 });
 	ennemie3->SetPosition(500, 100);
