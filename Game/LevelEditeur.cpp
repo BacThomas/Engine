@@ -1,9 +1,11 @@
 #include "LevelEditeur.h"
 #include "Entity.h"
+#include "Ennemie.h"
 #include "SpriteRender.h"
 #include "InputPlayer.h"
 #include "ColisionBoxPlayer.h"
 #include "PlayerShoot.h"
+#include "ShootEnemie.h"
 #include "Audio.h"
 #include "Scrolling.h"
 #include "Spawner.h"
@@ -37,8 +39,16 @@ LevelEditeur::LevelEditeur()
 	while (fichier >> mot) { 
 		if (mot == "E1") {
 			fichier >> activationCooldown;
-			std::cout << activationCooldown;
-
+			Ennemie* ennemie = new Ennemie(activationCooldown, "Ennemie");
+			ennemie->SetBulletSpeed(-500);
+			ennemie->SetScale(1, 1);
+			ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
+			colisionBoxEnemie1->Init({ 102,88 });
+			ennemie->SetPosition(300, 100);
+			SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
+			ennemie->SetRotation(180);
+			ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
+			gameObjects[1].push_back(ennemie);
 		}
 		std::cout << std::endl;
 	}

@@ -8,11 +8,12 @@ Ennemie::Ennemie(){
 }
 
 Ennemie::Ennemie(float countdown) {
-	activationcountdownmax = countdown;
-	
 	activationcountdown = 0;
+	activationcountdownmax = countdown;
 	shootcountdown = 0;
 	shootcountdownmax = 5;
+	
+
 }
 
 Ennemie::Ennemie(float countdown, std::string name): Entity(name){
