@@ -7,6 +7,7 @@
 #include "BulletMovement.h"
 #include "RessourceModule.h"
 #include "ColisionBullet.h"
+#include "ColisionModule.h"
 void ShootEnemie::Update(TimeModule* timeModule)
 {
 	Ennemie* it = static_cast<Ennemie*>(owner);
@@ -22,6 +23,7 @@ void ShootEnemie::Update(TimeModule* timeModule)
 }
 void ShootEnemie::Shoot() {
 RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
+ColisionModule* colisionModule = Engine::GetInstance()->GetModuleManager()->GetModule<ColisionModule>();
 Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 Bullet* bullet = new Bullet();
 Entity* it = static_cast<Entity*>(owner);
@@ -30,5 +32,6 @@ SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModu
 BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
 ColisionBullet* colision = bullet->CreateComponent< ColisionBullet>();
 colision->Init({ 196 - 174,56 });
+colisionModule->colisionBoxs.push_back(colision);
 mainScene->AddGameObject(bullet, 1);
 }

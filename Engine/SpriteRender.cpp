@@ -32,7 +32,7 @@ void SpriteRender::Render(WindowModule* windowModule) {
 void SpriteRender::Update(TimeModule* timeModule) {
 	sprite.setPosition(owner->GetPosition());
 	sprite.setScale(owner->GetScale());
-	sprite.setRotation(sf::degrees(owner->GetRotation()));
+	sprite.setRotation(sf::degrees(owner->GetRotation()+ rotation));
 }
 
 void SpriteRender::Repeated() {

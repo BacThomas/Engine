@@ -25,6 +25,8 @@ void ColisionBullet::Collide(ColisionBox* other)
 		}
 		else if (other->owner->GetName() == "Player")
 		{
+			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
+			mainScene->DestroyObject(owner);
 			Entity* at = static_cast<Entity*>(other->owner);
 			at->TakeDammage(it->GetOwnerBullet()->GetDamage());
 			if (at->GetHealth() <= 0) {
@@ -32,8 +34,6 @@ void ColisionBullet::Collide(ColisionBox* other)
 				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
 			}
 			std::cout << at->GetHealth() << std::endl;
-			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-			mainScene->DestroyObject(owner);
 		}
 	}
 	

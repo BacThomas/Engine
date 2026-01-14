@@ -19,5 +19,6 @@ public:
 	void SetTextureRect(sf::IntRect textureRect);
 	void Render(WindowModule* windowModule) override;
 	void Update(TimeModule* timeModule) override;
+	float rotation = 0;
 };
 

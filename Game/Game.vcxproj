@@ -138,6 +138,7 @@
     <ClCompile Include="ColisionBullet.cpp" />
     <ClCompile Include="DestructeurCloud.cpp" />
     <ClCompile Include="Ennemie.cpp" />
+    <ClCompile Include="EnnemieMouve.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameOverScene.cpp" />
@@ -168,6 +169,7 @@
     <ClInclude Include="ColisionBullet.h" />
     <ClInclude Include="DestructeurCloud.h" />
     <ClInclude Include="Ennemie.h" />
+    <ClInclude Include="EnnemieMouve.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="GameOverScene.h" />
     <ClInclude Include="InputBoutonPlay.h" />

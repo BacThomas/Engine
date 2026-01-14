@@ -1,7 +1,7 @@
 #pragma once
 #include "Module.h"
 #include "SceneModule.h"
-
+#include "ColisionBox.h"
 class ColisionModule : public Module
 {
 	/*Un Module de base du moteur
@@ -9,6 +9,7 @@ class ColisionModule : public Module
 public:
 	void Awake()override;
 	void Update()override;
+	std::vector<ColisionBox*>colisionBoxs;
 private:
 	SceneModule* sceneModule = nullptr;
 };
