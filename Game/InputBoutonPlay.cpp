@@ -13,6 +13,9 @@ void InputBoutonPlay::Update(TimeModule* timeModule)
 {
 	if (input->GetMouseButtonDown(sf::Mouse::Button::Left) && bouton->square.getGlobalBounds().contains(input->GetMousePosition())) {
 		SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
+		sceneModule->DestroyScene(sceneModule->GetScene("Level1"));
+		sceneModule->AddScene<Level1>("Level1");
+		sceneModule->GetScene("Level1")->Start();
 		sceneModule->SetMain(sceneModule->GetScene("Level1"));
 	}
 }

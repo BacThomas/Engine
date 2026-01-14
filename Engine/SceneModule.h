@@ -4,6 +4,7 @@
 #include "Scene.h"
 #include "WindowModule.h"
 #include "TimeModule.h"
+#include <iostream>
 class SceneModule :public Module
 {
 	/*gere les scenes et affiche et update uniqument la mainScene*/
@@ -21,9 +22,22 @@ public:
 			scenes.push_back(NewScene);
 		}
 	}
+	void DestroyScene(Scene* scene) {
+		scene->Destroy();
+		auto it = std::find(scenes.begin(), scenes.end(), scene);
+		if (it != scenes.end())
+		{
+				
+			scenes.erase(it);
+		}
+		delete scene;
+	}
+	
 	void SetMain(Scene* scene) {
-		mainScene = scene;
-		
+		if (scene == nullptr) {
+			std::cout << "scene == nullptr";
+		}
+			mainScene = scene;
 	}
 	Scene* GetScene(std::string name) {
 		for (Scene* scene : scenes) {

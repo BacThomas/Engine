@@ -11,21 +11,22 @@ void ColisionBullet::Collide(ColisionBox* other)
 	{
 		if (other->owner->GetName() == "Ennemie")
 		{
-			std::cout << "Ennemie toucher!" << std::endl;
 			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 			mainScene->DestroyObject(owner);
+			std::cout << "Ennemie toucher!" << std::endl;
 		}
 		else if (other->owner->GetName() == "Player")
 		{
+			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
+			mainScene->DestroyObject(owner);
 			Entity* at = static_cast<Entity*>(other->owner);
 			at->TakeDammage(it->GetOwnerBullet()->GetDamage());
 			if (at->GetHealth()<=0){
 				SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
-				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
+				sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
+
 			}
 			std::cout << at->GetHealth() << std::endl;
-			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-			mainScene->DestroyObject(owner);
 		}
 	}
 	

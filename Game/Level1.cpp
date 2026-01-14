@@ -57,6 +57,7 @@ Level1::Level1() {
 	ennemie->SetDamage(15);
 	ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie1->Init({ 102,88 });
+
 	ennemie->SetPosition(300, 100);
 	SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
 	ennemie->SetRotation(180);

@@ -50,6 +50,19 @@ LevelEditeur::LevelEditeur()
 			ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
 			gameObjects[1].push_back(ennemie);
 		}
+		else if (mot == "E2") {
+			fichier >> activationCooldown;
+			Ennemie* ennemie = new Ennemie(activationCooldown, "Ennemie");
+			ennemie->SetBulletSpeed(-250);
+			ennemie->SetScale(1, 1);
+			ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
+			colisionBoxEnemie1->Init({ 102,88 });
+			ennemie->SetPosition(300, 100);
+			SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
+			ennemie->SetRotation(180);
+			ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
+			gameObjects[1].push_back(ennemie);
+		}
 		std::cout << std::endl;
 	}
 

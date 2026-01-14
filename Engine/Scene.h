@@ -21,7 +21,6 @@ public:
 protected:
 	std::vector<std::vector<GameObject*>> pendingObjects;
 	std::vector<std::vector<GameObject*>> pendingDestroy;
-	//std::vector<GameObject*> gameObjects;
 	std::vector<std::vector<GameObject*>> gameObjects;
 
 	void FlushPending();
