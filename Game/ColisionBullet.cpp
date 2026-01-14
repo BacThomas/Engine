@@ -3,6 +3,7 @@
 #include "Engine.h"
 #include "SceneModule.h"
 #include "Bullet.h"
+#include "Entity.h"
 void ColisionBullet::Collide(ColisionBox* other)
 {
 	Bullet* it = static_cast<Bullet*>(owner);
@@ -16,7 +17,13 @@ void ColisionBullet::Collide(ColisionBox* other)
 		}
 		else if (other->owner->GetName() == "Player")
 		{
-			std::cout << "Joueur toucher!" << std::endl;
+			Entity* at = static_cast<Entity*>(other->owner);
+			at->TakeDammage(it->GetOwnerBullet()->GetDamage());
+			if (at->GetHealth()<=0){
+				SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
+				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
+			}
+			std::cout << at->GetHealth() << std::endl;
 			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 			mainScene->DestroyObject(owner);
 		}

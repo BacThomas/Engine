@@ -41,6 +41,8 @@ Level1::Level1() {
 	Entity* player = new Entity("Player");
 	player->SetBulletSpeed(500);
 	player->SetScale(0.25, 0.25);
+	player->SetHealthMax(100);
+	player->Heal(100);
 	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 20,20 });
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
@@ -52,6 +54,7 @@ Level1::Level1() {
 	Ennemie* ennemie = new Ennemie(5,"Ennemie");
 	ennemie->SetBulletSpeed(-500);
 	ennemie->SetScale(1, 1);
+	ennemie->SetDamage(15);
 	ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie1->Init({ 102,88 });
 	ennemie->SetPosition(300, 100);
@@ -63,6 +66,7 @@ Level1::Level1() {
 	Ennemie* ennemie2 = new Ennemie(5, "Ennemie");
 	ennemie2->SetBulletSpeed(-500);
 	ennemie2->SetScale(1, 1);
+	ennemie2->SetDamage(14);
 	ColisionBoxPlayer* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie2->Init({ 218 - 112,89 });
 	ennemie2->SetPosition(400, 100);
@@ -74,6 +78,7 @@ Level1::Level1() {
 	Ennemie* ennemie3 = new Ennemie(5, "Ennemie");
 	ennemie3->SetBulletSpeed(-500);
 	ennemie3->SetScale(1, 1);
+	ennemie3->SetDamage(16);
 	ColisionBoxPlayer* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxEnemie3->Init({ 541 - 456,68 });
 	ennemie3->SetPosition(500, 100);
