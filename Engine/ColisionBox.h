@@ -11,7 +11,6 @@ class ColisionBox : public Component
 protected:
 	sf::FloatRect rect;
 public:
-	std::string name;
 	void Init(sf::Vector2f size);
 	void Start() override;
 	void Update(TimeModule* timeModule) override;
