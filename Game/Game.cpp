@@ -10,7 +10,9 @@ int main()
 {
     /*shoot-em Up 2D
     Aleksey Jaquemet
-    Thomas Backhusen*/
+    Thomas Backhusen
+    nom Backem up
+    */
     Engine* engine = Engine::GetInstance();
     engine->Init();
     ModuleManager* moduleManger = engine->GetModuleManager();

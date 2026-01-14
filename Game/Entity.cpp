@@ -15,3 +15,12 @@ Entity::Entity(std::string name) :GameObject(name) {
 	speed = 0;
 	bulletSpeed = 0;
 }
+
+Entity::Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed) : GameObject(name) {
+	healthMax = _healthmax;
+	health = _healthmax;
+	damage = _damage;
+	speed = _speed;
+	bulletSpeed = _bulletSpeed;
+
+}

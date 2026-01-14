@@ -1,5 +1,6 @@
 #pragma once
 #include "GameObject.h"
+
 class Entity : public GameObject
 {
 protected:
@@ -10,6 +11,7 @@ protected:
 	float bulletSpeed;
 public:
 	Entity();
+	Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed);
 	Entity(std::string name);
 	float GetHealth() { return health; }
 	float GetDamage() { return damage; }
