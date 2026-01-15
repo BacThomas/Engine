@@ -11,13 +11,16 @@
 #include "Spawner.h"
 #include "RessourceModule.h"
 #include "Engine.h"
+#include "EnnemieMouve.h"
 #include <fstream>
 
 LevelEditeur::LevelEditeur()
 {
+	srand(time(NULL));
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
 	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
+	sf::Vector2f lst_pos[] = { {100,100},{700,100},{100,400},{700,400} };
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -36,32 +39,45 @@ LevelEditeur::LevelEditeur()
 	std::string mot;
 	float activationCooldown;
 	int nb;
+	float rotation;
+	Ennemie* ennemie;
 	while (fichier >> mot) { 
+		nb = rand() % 4;
+		if (nb <= 1)
+			rotation = 180;
+		else if (nb == 2)
+			rotation = 90;
+		else
+			rotation = -90;
 		if (mot == "E1") {
 			fichier >> activationCooldown;
-			Ennemie* ennemie = new Ennemie(activationCooldown, "Ennemie");
+			ennemie = new Ennemie(activationCooldown, "Ennemie");
+			ennemie->SetSpeed(50);
 			ennemie->SetBulletSpeed(-500);
 			ennemie->SetScale(1, 1);
 			ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
 			colisionBoxEnemie1->Init({ 102,88 });
-			ennemie->SetPosition(300, 100);
+			ennemie->SetPosition(lst_pos[nb].x, lst_pos[nb].y);
 			SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
-			ennemie->SetRotation(180);
+			EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
+			ennemie->SetRotation(rotation);
 			ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
-			gameObjects[1].push_back(ennemie);
+			AddGameObject(ennemie, 1);
 		}
 		else if (mot == "E2") {
 			fichier >> activationCooldown;
-			Ennemie* ennemie = new Ennemie(activationCooldown, "Ennemie");
+			ennemie = new Ennemie(activationCooldown, "Ennemie");
+			ennemie->SetSpeed(50);
 			ennemie->SetBulletSpeed(-250);
 			ennemie->SetScale(1, 1);
 			ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
 			colisionBoxEnemie1->Init({ 102,88 });
-			ennemie->SetPosition(300, 100);
-			SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
-			ennemie->SetRotation(180);
+			ennemie->SetPosition(lst_pos[nb].x, lst_pos[nb].y);
+			SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
+			EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
+			ennemie->SetRotation(rotation);
 			ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
-			gameObjects[1].push_back(ennemie);
+			AddGameObject(ennemie, 1);
 		}
 		std::cout << std::endl;
 	}

@@ -22,4 +22,3 @@ void ColisionModule::Update()
 	}
 	colisionBoxs.clear();
 }
-								
