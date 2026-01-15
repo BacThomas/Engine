@@ -4,7 +4,7 @@
 void EnnemieMouve::Update(TimeModule* timemodule)
 { 
 	activationmouve += timemodule->GetDeltaTime();
-	if ( activationmouve  <= activationmovemax )
+	if ( activationmouve  >= activationmovemax )
 	{
 		Entity* it = static_cast<Entity*>(owner);
 		float angle = owner->GetRotation();

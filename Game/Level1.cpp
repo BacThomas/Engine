@@ -1,19 +1,4 @@
-#include "Level1.h"
-#include "Entity.h"
-#include "SpriteRender.h"
-#include "InputPlayer.h"
-#include "ColisionBox.h"
-#include "ColisionBoxPlayer.h"
-#include "PlayerShoot.h"
-#include "Audio.h"
-#include "Scrolling.h"
-#include "Spawner.h"
-#include "RessourceModule.h"
-#include "Engine.h"
-#include "Ennemie.h"
-#include "ShootEnemie.h"
-#include "EnnemieMouve.h"
-#include "ColisionModule.h"
+#include "LesIncludes.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -52,11 +37,12 @@ Level1::Level1() {
 	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
+	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f);
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	AddGameObject(player, 1);
 	
 
-	Ennemie* ennemie = new Ennemie(200,"Ennemie");
+	Ennemie* ennemie = new Ennemie(5,"Ennemie");
 	ennemie->SetBulletSpeed(-500);
 	ennemie->SetScale(1, 1);
 	ennemie->SetDamage(15);
@@ -115,6 +101,7 @@ Level1::Level1() {
 	bruit->load("explosion", "Asset/son/explosion.wav");*/
 
 	
+
 }
 
 

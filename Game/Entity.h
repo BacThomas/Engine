@@ -14,6 +14,7 @@ public:
 	Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed);
 	Entity(std::string name);
 	float GetHealth() { return health; }
+	float GetHealthMax() { return healthMax; }
 	float GetDamage() { return damage; }
 	float GetSpeed() { return speed; }
 	float GetBulletSpeed() { return bulletSpeed; }
