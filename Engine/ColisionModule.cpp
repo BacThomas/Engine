@@ -10,13 +10,22 @@ void ColisionModule::Awake()
 
 void ColisionModule::Update()
 {
-	/*Prends une colisionBox et regarde toute les autre colisionBox pour voir s'ils se touchent
-	Amelioration possible : faire une list avec que les colisionBox pour qu'on est a chercher dans tout les GameObject*/
+	/*Prends une colisionBox et regarde toute les autre colisionBox pour voir s'ils se touchent*/
 	for (ColisionBox* colisionBoxi : colisionBoxs) {
 		for (ColisionBox* colisionBoxj : colisionBoxs) {
 			if (colisionBoxi != colisionBoxj) {
 				if (colisionBoxi->IsColliding(*colisionBoxj)) {
 					colisionBoxi->Collide(colisionBoxj);
+				}
+			}
+		}
+	}
+	colisionBoxs.clear();
+}
+								colisionBoxi->Collide(colisionBoxj);
+							}
+						}
+					}
 				}
 			}
 		}

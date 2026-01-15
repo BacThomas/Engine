@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "ColisionBox.h"
+#include "Engine.h"
 
 
 
@@ -12,10 +13,20 @@ void ColisionBox::Init(sf::Vector2f size)
 void ColisionBox::Start()
 {
 	rect.position = { owner->GetPosition().x - rect.size.x / 2, owner->GetPosition().y - rect.size.y / 2 };
+	colisionModule = Engine::GetInstance()->GetModuleManager()->GetModule<ColisionModule>();
 }
 
 void ColisionBox::Update(TimeModule* timeModule) {
 	rect.position = { owner->GetPosition().x - rect.size.x / 2, owner->GetPosition().y - rect.size.y / 2 };
+	colisionModule->colisionBoxs.push_back(this);
+}
+
+void ColisionBox::Destroy()
+{
+	auto it = std::find(colisionModule->colisionBoxs.begin(), colisionModule->colisionBoxs.end(), this);
+	if (it != colisionModule->colisionBoxs.end()) {
+		colisionModule->colisionBoxs.erase(it);
+	}
 }
 
 bool ColisionBox::IsColliding(ColisionBox other) {

@@ -2,6 +2,8 @@
 #include "Module.h"
 #include "SceneModule.h"
 #include "ColisionBox.h"
+
+class ColisionBox;
 class ColisionModule : public Module
 {
 	/*Un Module de base du moteur

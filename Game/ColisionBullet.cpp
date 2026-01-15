@@ -6,25 +6,23 @@
 #include "Entity.h"
 void ColisionBullet::Collide(ColisionBox* other)
 {
+	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	Bullet* it = static_cast<Bullet*>(owner);
 	if(other->owner->GetName() != it->GetOwnerBullet()->GetName())
 	{
 		if (other->owner->GetName() == "Ennemie")
 		{
+			mainScene->DestroyObject(owner);
 			Entity* at = static_cast<Entity*>(other->owner);
 			at->TakeDammage(it->GetOwnerBullet()->GetDamage());
 			
 			if (at->GetHealth() <= 0) {
-				Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 				mainScene->DestroyObject(at);
 			}
 			std::cout << at->GetHealth() << std::endl;
-			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-			mainScene->DestroyObject(owner);
 		}
 		else if (other->owner->GetName() == "Player")
 		{
-			Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 			mainScene->DestroyObject(owner);
 			Entity* at = static_cast<Entity*>(other->owner);
 			at->TakeDammage(it->GetOwnerBullet()->GetDamage());
