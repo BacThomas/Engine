@@ -1,6 +1,6 @@
 #pragma once
 #include "ColisionBox.h"
-class ColisionBoxPlayer : public ColisionBox
+class ColisionBoxDefaut : public ColisionBox
 {
 	void Collide(ColisionBox* other)override;
 	void Render(WindowModule* windowModule)override;

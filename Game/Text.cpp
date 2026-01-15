@@ -1,4 +1,5 @@
 #include "Text.h"
+#include "Score.h"
 
 void Text::Render(WindowModule* window)
 {
@@ -13,6 +14,7 @@ void Text::LoadFont(std::string path)
 
 	text.setFont(font);
 }
+
 
 void Text::Init(std::string message, float offset_x, float offset_y)
 {

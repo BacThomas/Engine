@@ -1,10 +1,10 @@
 #pragma once
 #include"SFML/Graphics.hpp"
-#include "WindowModule.h"
 #include "Component.h"
 #include <iostream>
 class Text : public Component
-{private:
+{
+private:
 	sf::Font font;
 	sf::Text text;
 public:

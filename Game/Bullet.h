@@ -3,9 +3,9 @@
 class Bullet : public GameObject
 {
 public:
-	void SetOwnerBullet(Entity* owner) { ownerBullet = owner; }
-	Entity* GetOwnerBullet() { return ownerBullet; }
+	void SetOwnerBullet(Entity owner) { ownerBullet = owner; }
+	Entity GetOwnerBullet() { return ownerBullet; }
 private:
-	Entity* ownerBullet;
+	Entity ownerBullet;
 };
 

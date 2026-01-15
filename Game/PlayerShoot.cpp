@@ -20,7 +20,7 @@ void PlayerShoot::Shoot() {
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	Bullet* bullet = new Bullet();
 	Entity* it = static_cast<Entity*>(owner);
-	bullet->SetOwnerBullet(it);
+	bullet->SetOwnerBullet(*it);
 	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({305,54}, {20,56}));
 	ColisionBullet* colision = bullet->CreateComponent< ColisionBullet>();
 	colision->Init({ 196 - 174,56 });

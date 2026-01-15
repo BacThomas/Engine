@@ -26,7 +26,7 @@ void ShootEnemie::Shoot() {
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	Bullet* bullet = new Bullet();
 	Entity* it = static_cast<Entity*>(owner);
-	bullet->SetOwnerBullet(it);
+	bullet->SetOwnerBullet(*it);
 	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 196-174,56 }));
 	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
 	ColisionBullet* colision = bullet->CreateComponent< ColisionBullet>();

@@ -7,7 +7,6 @@ class Ennemie : public Entity
 
 
 private:
-	float activationcountdown;
 	float activationcountdownmax;
 	
 	
@@ -17,7 +16,7 @@ public:
 	Ennemie(float countdown, std::string name);
 	float shootcountdown;
 	float shootcountdownmax;
-	float Getactivationmove() { return activationcountdown;}
+	float Getactivationmove() { return activationcountdownmax;}
 
 };
 

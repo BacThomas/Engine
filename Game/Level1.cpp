@@ -3,7 +3,7 @@
 #include "SpriteRender.h"
 #include "InputPlayer.h"
 #include "ColisionBox.h"
-#include "ColisionBoxPlayer.h"
+#include "ColisionBoxDefaut.h"
 #include "PlayerShoot.h"
 #include "Audio.h"
 #include "Scrolling.h"
@@ -14,12 +14,14 @@
 #include "ShootEnemie.h"
 #include "EnnemieMouve.h"
 #include "ColisionModule.h"
+#include "Score.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
 	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
 	ressourceModule->AddTexture("Enemies", "Asset/image/Enemies.png");
+	ressourceModule->AddFont("Arial", "Asset/font/light-arial.ttf");
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -48,11 +50,12 @@ Level1::Level1() {
 	player->SetDamage(10);
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({0,0}, {414,370}));
-	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
-	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxDefaut* colisionBoxPlayer = player->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxDefaut* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
+	Score* score = player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
 	AddGameObject(player, 1);
 	
 
@@ -65,7 +68,7 @@ Level1::Level1() {
 	ennemie->SetSpeed(40);
 	ennemie->SetRotation(90);
 	EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
-	ColisionBox* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxDefaut* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxEnemie1->Init({ 102,88 });
 	ennemie->SetPosition(300, 100);
 	SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
@@ -82,7 +85,7 @@ Level1::Level1() {
 	ennemie2->SetSpeed(30);
 	ennemie2->SetRotation(90);
 	EnnemieMouve* ennemiemouve2 = ennemie2->CreateComponent<EnnemieMouve>();
-	ColisionBoxPlayer* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxDefaut* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxEnemie2->Init({ 218 - 112,89 });
 	ennemie2->SetPosition(400, 100);
 	SpriteRender* spriteEnemie2 = ennemie2->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218-112,89 }));
@@ -99,7 +102,7 @@ Level1::Level1() {
 	ennemie3->SetSpeed(55);
 	ennemie3->SetRotation(90);
 	EnnemieMouve* ennemiemouve3 = ennemie3->CreateComponent<EnnemieMouve>();
-	ColisionBoxPlayer* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxDefaut* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxEnemie3->Init({ 541 - 456,68 });
 	ennemie3->SetPosition(500, 100);
 	SpriteRender* spriteEnemie3 = ennemie3->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541-456,68 })); 
