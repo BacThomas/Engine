@@ -17,5 +17,7 @@ public:
 	Ennemie(float countdown, std::string name);
 	float shootcountdown;
 	float shootcountdownmax;
+	float Getactivationmove() { return activationcountdown;}
+
 };
 

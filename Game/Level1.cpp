@@ -56,7 +56,7 @@ Level1::Level1() {
 	AddGameObject(player, 1);
 	
 
-	Ennemie* ennemie = new Ennemie(5,"Ennemie");
+	Ennemie* ennemie = new Ennemie(200,"Ennemie");
 	ennemie->SetBulletSpeed(-500);
 	ennemie->SetScale(1, 1);
 	ennemie->SetDamage(15);
