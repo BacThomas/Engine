@@ -9,9 +9,9 @@ private:
 	sf::RectangleShape fond; 
 	sf::RectangleShape barre;
 public:
-	BarreHP(float longeur = 200.f, float hauteur = 20.f);
+	BarreHP(float longeur = 200.f, float hauteur = 20.f, float x =0, float y= 0);
 	void Render(WindowModule* windowmodule)override;
 	void Update(TimeModule* timemodule)override;
-	void Start()override;
+	void ChangeColor();
 };
 

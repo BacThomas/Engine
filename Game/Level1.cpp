@@ -5,6 +5,8 @@ Level1::Level1() {
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
 	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
 	ressourceModule->AddTexture("Enemies", "Asset/image/Enemies.png");
+	ressourceModule->AddTexture("Boss", "Asset/image/Boss.png");
+	ressourceModule->AddTexture("Obstacle", "Asset/image/Obstacle.png");
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -37,7 +39,7 @@ Level1::Level1() {
 	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
-	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f);
+	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f, 8, 775);
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	AddGameObject(player, 1);
 	
@@ -92,6 +94,35 @@ Level1::Level1() {
 	spriteEnemie3->rotation = 90;
 	ShootEnemie* shootEnemie3 = ennemie3->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie3, 1);
+
+	Ennemie* Boss = new Ennemie(1, "Ennemie");
+	Boss->SetBulletSpeed(-1000);
+	Boss->SetScale(1, 1);
+	Boss->SetDamage(30);
+	Boss->SetHealthMax(249.9);
+	Boss->Heal(249.9);
+	Boss->SetSpeed(30);
+	Boss->SetRotation(90);
+	EnnemieMouve* Bossmouve = Boss->CreateComponent<EnnemieMouve>();
+	ColisionBox* colisionBoxBoss = Boss->CreateComponent<ColisionBoxPlayer>();
+	colisionBoxBoss->Init({ 165 - 18,225 - 77 });
+	Boss->SetPosition(100, 100);
+	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165-18,225-77 }));
+	spriteBoss->rotation = -90;
+	ShootEnemie* shootBoss = Boss->CreateComponent<ShootEnemie>();
+	AddGameObject(Boss, 1);
+
+	Entity* Obstacle = new Entity( "Obstacle");
+	Obstacle->SetSpeed(30);
+	Obstacle->SetRotation(90);
+	EnnemieMouve* Obstaclemouve = Obstacle->CreateComponent<EnnemieMouve>();
+	ColisionBox* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxPlayer>();
+	colisionBoxObstacle->Init({ 203,196 - 2 });
+	Obstacle->SetPosition(600, 100);
+	SpriteRender* spriteObstacle = Obstacle->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Obstacle"), sf::IntRect({ 0,2 }, { 203,196-2 }));
+	spriteObstacle->rotation = -90;
+	AddGameObject(Obstacle, 1);
+
 
 	GameObject* spawnerCloud = new GameObject();
 	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>();
