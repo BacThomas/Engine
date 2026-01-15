@@ -4,6 +4,7 @@
 #include "SceneModule.h"
 #include "Bullet.h"
 #include "Entity.h"
+#include "Score.h"
 void ColisionBullet::Collide(ColisionBox* other)
 {
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
@@ -18,6 +19,8 @@ void ColisionBullet::Collide(ColisionBox* other)
 			
 			if (at->GetHealth() <= 0) {
 				mainScene->DestroyObject(at);
+				Score* score = it->GetOwnerBullet().GetComponent<Score>();
+				score->AddScore(100);
 			}
 			std::cout << at->GetHealth() << std::endl;
 		}

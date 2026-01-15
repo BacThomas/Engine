@@ -2,9 +2,13 @@
 #include "Component.h"
 class ShootEnemie : public Component
 {
+private:
+	float shootCooldown;
+	float shootCooldownMax;
 public:
-	 void Update(TimeModule* timeModule) override;
-	 void Shoot();
+	void Start()override;
+	void Update(TimeModule* timeModule) override;
+	void Shoot();
 
 };
 

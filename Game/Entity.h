@@ -9,21 +9,28 @@ protected:
 	float damage;
 	float speed;
 	float bulletSpeed;
+	float activationCooldownMax;
+	float shootCooldownMax;
 public:
 	Entity();
-	Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed);
 	Entity(std::string name);
+	Entity(float _activationCooldownMax, std::string name);
+	Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed);
+
 	float GetHealth() { return health; }
 	float GetHealthMax() { return healthMax; }
 	float GetDamage() { return damage; }
 	float GetSpeed() { return speed; }
 	float GetBulletSpeed() { return bulletSpeed; }
+	float GetActivationCooldownMax() { return activationCooldownMax; }
+	float GetShootCooldownMax() { return shootCooldownMax; }
 	void Heal(float heal) { health += heal; if (health > healthMax)health = healthMax; }
 	void TakeDammage(float dmg) { health -= dmg; }
 	void SetHealthMax(float _healtmax) { healthMax = _healtmax; }
 	void SetDamage(float _damage) { damage = _damage; }
 	void SetSpeed(float _speed) { speed = _speed; }
 	void SetBulletSpeed(float _bulletSpeed) { bulletSpeed = _bulletSpeed; }
-
+	void SetActivationCooldownMax(float _activationCooldownMax) { activationCooldownMax = _activationCooldownMax; }
+	void SetshootCooldownMax(float _shootCooldownMax) { shootCooldownMax = _shootCooldownMax; }
 };
 

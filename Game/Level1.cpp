@@ -1,4 +1,19 @@
-#include "LesIncludes.h"
+#include "Level1.h"
+#include "Entity.h"
+#include "SpriteRender.h"
+#include "InputPlayer.h"
+#include "ColisionBox.h"
+#include "ColisionBoxDefaut.h"
+#include "PlayerShoot.h"
+#include "Audio.h"
+#include "Scrolling.h"
+#include "Spawner.h"
+#include "RessourceModule.h"
+#include "Engine.h"
+#include "ShootEnemie.h"
+#include "EnnemieMouve.h"
+#include "ColisionModule.h"
+#include "BarreHP.h"
 #include "Score.h"
 Level1::Level1() {
 
@@ -41,13 +56,13 @@ Level1::Level1() {
 	ColisionBoxDefaut* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
-	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f, 8, 775);
+	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f, 8.f, 775.f);
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	Score* score = player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
 	AddGameObject(player, 1);
 	
 
-	Ennemie* ennemie = new Ennemie(5,"Ennemie");
+	Entity* ennemie = new Entity(5,"Ennemie");
 	ennemie->SetBulletSpeed(-500);
 	ennemie->SetScale(1, 1);
 	ennemie->SetDamage(15);
@@ -64,7 +79,7 @@ Level1::Level1() {
 	ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie, 1);
 
-	Ennemie* ennemie2 = new Ennemie(5, "Ennemie");
+	Entity* ennemie2 = new Entity(5, "Ennemie");
 	ennemie2->SetBulletSpeed(-500);
 	ennemie2->SetScale(1, 1);
 	ennemie2->SetDamage(14);
@@ -81,7 +96,7 @@ Level1::Level1() {
 	ShootEnemie* shootEnemie2 = ennemie2->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie2, 1);
 
-	Ennemie* ennemie3 = new Ennemie(5, "Ennemie");
+	Entity* ennemie3 = new Entity(5, "Ennemie");
 	ennemie3->SetBulletSpeed(-500);
 	ennemie3->SetScale(1, 1);
 	ennemie3->SetDamage(16);
@@ -98,7 +113,7 @@ Level1::Level1() {
 	ShootEnemie* shootEnemie3 = ennemie3->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie3, 1);
 
-	Ennemie* Boss = new Ennemie(1, "Ennemie");
+	Entity* Boss = new Entity(1, "Ennemie");
 	Boss->SetBulletSpeed(-1000);
 	Boss->SetScale(1, 1);
 	Boss->SetDamage(30);
@@ -107,7 +122,7 @@ Level1::Level1() {
 	Boss->SetSpeed(30);
 	Boss->SetRotation(90);
 	EnnemieMouve* Bossmouve = Boss->CreateComponent<EnnemieMouve>();
-	ColisionBox* colisionBoxBoss = Boss->CreateComponent<ColisionBoxPlayer>();
+	ColisionBox* colisionBoxBoss = Boss->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxBoss->Init({ 165 - 18,225 - 77 });
 	Boss->SetPosition(100, 100);
 	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165-18,225-77 }));
@@ -119,7 +134,7 @@ Level1::Level1() {
 	Obstacle->SetSpeed(30);
 	Obstacle->SetRotation(90);
 	EnnemieMouve* Obstaclemouve = Obstacle->CreateComponent<EnnemieMouve>();
-	ColisionBox* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxPlayer>();
+	ColisionBox* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxObstacle->Init({ 203,196 - 2 });
 	Obstacle->SetPosition(600, 100);
 	SpriteRender* spriteObstacle = Obstacle->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Obstacle"), sf::IntRect({ 0,2 }, { 203,196-2 }));

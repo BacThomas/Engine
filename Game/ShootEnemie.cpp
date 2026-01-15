@@ -1,5 +1,4 @@
 #include "ShootEnemie.h"
-#include "Ennemie.h"
 #include "Bullet.h"
 #include "SpriteRender.h"
 #include "Engine.h"
@@ -8,14 +7,16 @@
 #include "RessourceModule.h"
 #include "ColisionBullet.h"
 #include "ColisionModule.h"
+void ShootEnemie::Start()
+{
+	Entity* it = static_cast<Entity*>(owner);
+	shootCooldownMax = it->GetShootCooldownMax();
+}
 void ShootEnemie::Update(TimeModule* timeModule)
 {
-	Ennemie* it = static_cast<Ennemie*>(owner);
-
-
-	it->shootcountdown += timeModule->GetDeltaTime();
-	if (it->shootcountdown > it->shootcountdownmax) {
-		it->shootcountdown = 0;
+	shootCooldown += timeModule->GetDeltaTime();
+	if (shootCooldown > shootCooldownMax) {
+		shootCooldown = 0;
 		Shoot();
 
 	}
@@ -27,9 +28,9 @@ void ShootEnemie::Shoot() {
 	Bullet* bullet = new Bullet();
 	Entity* it = static_cast<Entity*>(owner);
 	bullet->SetOwnerBullet(*it);
-	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 196-174,56 }));
+	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 22,56 }));
 	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
 	ColisionBullet* colision = bullet->CreateComponent< ColisionBullet>();
-	colision->Init({ 196 - 174,56 });
+	colision->Init({ 22,56 });
 	mainScene->AddGameObject(bullet, 1);
 }

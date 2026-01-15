@@ -1,6 +1,5 @@
 #include "LevelEditeur.h"
 #include "Entity.h"
-#include "Ennemie.h"
 #include "SpriteRender.h"
 #include "InputPlayer.h"
 #include "ColisionBoxDefaut.h"
@@ -42,7 +41,7 @@ LevelEditeur::LevelEditeur()
 	int k;
 	float rotation;
 	float rotation_offset;
-	Ennemie* ennemie;
+	Entity* ennemie;
 	while (fichier >> mot) {
 
 		fichier >> activationCooldown;
@@ -66,7 +65,7 @@ LevelEditeur::LevelEditeur()
 				rotation_offset = -90;
 			}
 			if (mot == "E1") {
-				ennemie = new Ennemie(activationCooldown + i+3, "Ennemie");
+				ennemie = new Entity(activationCooldown + i+3, "Ennemie");
 				ennemie->SetSpeed(50);
 				ennemie->SetBulletSpeed(-500);
 				ennemie->SetScale(1, 1);
@@ -83,7 +82,7 @@ LevelEditeur::LevelEditeur()
 			}
 			else if (mot == "E2") {
 				fichier >> activationCooldown;
-				ennemie = new Ennemie(activationCooldown + i+3, "Ennemie");
+				ennemie = new Entity(activationCooldown + i+3, "Ennemie");
 				ennemie->SetSpeed(50);
 				ennemie->SetBulletSpeed(-250);
 				ennemie->SetScale(1, 1);
@@ -112,11 +111,13 @@ LevelEditeur::LevelEditeur()
 	Background2->SetPosition(400, 400);
 	Background2->SetScale(2.3, 2.4);*/
 
-	Entity* player = new Entity();
+	Entity* player = new Entity("Player");
 	player->SetBulletSpeed(500);
 	player->SetScale(0.25, 0.25);
 	ColisionBoxDefaut* colisionBoxPlayer = player->CreateComponent<ColisionBoxDefaut>();
-	colisionBoxPlayer->Init({ 20,20 });
+	ColisionBoxDefaut* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxDefaut>();
+	colisionBoxPlayer->Init({ 10,70 });
+	colisionBoxPlayer2->Init({ 60,10 });
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();

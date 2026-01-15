@@ -15,6 +15,6 @@ public:
 	sf::Texture* GetTexture(std::string name) {	return textures[name]; }
 	void AddTexture(std::string name, std::string path);
 	sf::Font* GetFont(std::string name) { return fonts[name]; }
-	void AddFont(std::string name, std::string path) { if (!fonts[name]->openFromFile(path)) std::cout << "erreur chargement de : " << name << " avec " << path; }
+	void AddFont(std::string name, std::string path);
 };
 

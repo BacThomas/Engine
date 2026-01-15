@@ -12,8 +12,9 @@ public:
 	void Update(TimeModule* timeModule)override;
 
 	void LoadFont(std::string path);
-	Score(): text(font){}
-	Score(float pos_x = 0, float pos_y = 0);
-	Score(float pos_x, float pos_y, sf::Font _font);
+	void AddScore(int points);
+	Score(): text(font),score(0){}
+	Score(float pos_x, float pos_y);
+	Score(float pos_x, float pos_y, sf::Font* _font);
 };
 

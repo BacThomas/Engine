@@ -1,6 +1,5 @@
 #include "EnnemieMouve.h"
 #include "Entity.h"
-#include "Ennemie.h"
 void EnnemieMouve::Update(TimeModule* timemodule)
 { 
 	activationmouve += timemodule->GetDeltaTime();
@@ -15,7 +14,7 @@ void EnnemieMouve::Update(TimeModule* timemodule)
 }
 
 void EnnemieMouve::Start() {
-	Ennemie* it = static_cast<Ennemie*>(owner);
-	activationmovemax = it->Getactivationmove();
+	Entity* it = static_cast<Entity*>(owner);
+	activationmovemax = it->GetActivationCooldownMax();
 	activationmouve = 0;
 }

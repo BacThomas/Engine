@@ -18,11 +18,17 @@ void Score::LoadFont(std::string path)
 
 	text.setFont(font);
 }
+void Score::AddScore(int points)
+{
+	score += points;
+}
 Score::Score(float pos_x, float pos_y): text(font)
 {
 	text.setPosition({ pos_x,pos_y });
+	score = 0;
 }
-Score::Score(float pos_x, float pos_y, sf::Font _font):font(_font), text(font)
+Score::Score(float pos_x, float pos_y, sf::Font* _font):font(*_font), text(font)
 {
 	text.setPosition({ pos_x,pos_y });
+	score = 0;
 }
