@@ -22,12 +22,3 @@ void ColisionModule::Update()
 	}
 	colisionBoxs.clear();
 }
-								colisionBoxi->Collide(colisionBoxj);
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
