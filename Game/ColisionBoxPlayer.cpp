@@ -1,14 +1,29 @@
 #include "ColisionBoxPlayer.h"
-#include "iostream"
+#include "FrameInvincible.h"
+#include "Score.h"
+#include "Entity.h"
+
 
 void ColisionBoxPlayer::Collide(ColisionBox* other)
 {
-	//std::cout << "oui" << std::endl;
+	FrameInvincible* invincible = owner->GetComponent< FrameInvincible>();
+	Entity* it = static_cast<Entity*>(owner);
+	if (!invincible->IsInvincible())
+	{
+		
+		if (other->owner->GetName() == "Obstacle") {
+
+			Score* score = owner->GetComponent<Score>();
+			score->AddScore(-100);
+			invincible->SwitchIsInvincible();
+			invincible->Setinvincible(3);
+		}
+		else if (other->owner->GetName() == "Ennemie")
+		{
+			Entity* at = static_cast<Entity*>(other->owner);
+			it->TakeDammage(at->GetDamage());
+			invincible->Setinvincible(5);
+		}
+	}
 }
 
-void ColisionBoxPlayer::Render(WindowModule* windowModule)
-{
-	/*sf::RectangleShape rectangle(rect.size);
-	rectangle.setPosition(rect.position);
-	windowModule->GetWindow()->draw(rectangle);*/
-}

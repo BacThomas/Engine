@@ -15,6 +15,8 @@
 #include "ColisionModule.h"
 #include "BarreHP.h"
 #include "Score.h"
+#include "ColisionBoxPlayer.h"
+#include "FrameInvincible.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -52,10 +54,11 @@ Level1::Level1() {
 	player->SetDamage(10);
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({0,0}, {414,370}));
-	ColisionBoxDefaut* colisionBoxPlayer = player->CreateComponent<ColisionBoxDefaut>();
-	ColisionBoxDefaut* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
+	FrameInvincible* frameInvincible = player->CreateComponent<FrameInvincible>();
 	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f, 8.f, 775.f);
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	Score* score = player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
@@ -133,6 +136,7 @@ Level1::Level1() {
 	Entity* Obstacle = new Entity( "Obstacle");
 	Obstacle->SetSpeed(30);
 	Obstacle->SetRotation(90);
+	Obstacle->SetScale(0.5,0.5);
 	EnnemieMouve* Obstaclemouve = Obstacle->CreateComponent<EnnemieMouve>();
 	ColisionBox* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxObstacle->Init({ 203,196 - 2 });
