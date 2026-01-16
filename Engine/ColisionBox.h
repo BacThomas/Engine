@@ -11,6 +11,7 @@ class ColisionBox : public Component
 	faite la herite sur une autre classe pour donner une action particulier à l'objet parent*/
 private:
 	ColisionModule* colisionModule;
+	
 protected:
 	sf::FloatRect rect;
 public:
