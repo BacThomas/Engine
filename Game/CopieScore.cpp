@@ -6,6 +6,9 @@ void CopieScore::Start()
 {
 	GameObject* player = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetScene("Level1")->GetGameObject("Player");
 	score = player->GetComponent<Score>();
+	if (score == nullptr) {
+		std::cout << "score == null";
+	}
 }
 
 void CopieScore::Update(TimeModule* timeModule)

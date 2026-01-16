@@ -31,8 +31,10 @@ Pause::Pause() {
 	text1->Init("quit", -15, -18);
 	GameObject* score = new GameObject();
 	Score* scoring = score->CreateComponent<Score>(600, 700,ressourceModule->GetFont("Arial"));
+	
 
 	AddCalque();
-	gameObjects[0].push_back(bouton2);
-	gameObjects[0].push_back(bouton1);
+	AddGameObject(score, 0);
+	AddGameObject(bouton2, 0);
+	AddGameObject(bouton1, 0);
 }
