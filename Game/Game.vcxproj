@@ -137,6 +137,7 @@
     <ClCompile Include="BulletMovement.cpp" />
     <ClCompile Include="ColisionBoxDefaut.cpp" />
     <ClCompile Include="ColisionBullet.cpp" />
+    <ClCompile Include="CopieScore.cpp" />
     <ClCompile Include="DestructeurCloud.cpp" />
     <ClCompile Include="EnnemieMouve.cpp" />
     <ClCompile Include="Entity.cpp" />
@@ -170,6 +171,7 @@
     <ClInclude Include="BulletMovement.h" />
     <ClInclude Include="ColisionBoxDefaut.h" />
     <ClInclude Include="ColisionBullet.h" />
+    <ClInclude Include="CopieScore.h" />
     <ClInclude Include="DestructeurCloud.h" />
     <ClInclude Include="EnnemieMouve.h" />
     <ClInclude Include="Entity.h" />

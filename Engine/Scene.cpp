@@ -37,6 +37,17 @@ void Scene::Destroy() {
 	}
 	gameObjects.clear();
 }
+GameObject* Scene::GetGameObject(std::string name)
+{
+	for (std::vector<GameObject*> calque : gameObjects) {
+		for (GameObject* obj : calque) {
+			if (obj->GetName() == name) {
+				return obj;
+			}
+		}
+	}
+	return nullptr;
+}
 void Scene::AddGameObject(GameObject* gameObject, int calque)
 {
 	gameObject->SetCalque(calque);

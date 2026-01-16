@@ -12,6 +12,7 @@ public:
 	void Render(WindowModule* window);
 	void Destroy();
 	std::string GetName() { return name; }
+	GameObject* GetGameObject(std::string name);
 	std::vector<std::vector<GameObject*>> GetGameObjects() { return gameObjects; }
 	void SetName(std::string _name) { name = _name; }
 	void AddGameObject(GameObject* gameObject, int calque);

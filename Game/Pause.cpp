@@ -3,10 +3,14 @@
 #include "Text.h"
 #include "InputBoutonPlay.h"
 #include "InputBoutonQuit.h"
+#include "Score.h"
+#include <RessourceModule.h>
+#include <Engine.h>
 
 Pause::Pause() {
 
-
+	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
+	ressourceModule->AddFont("Arial", "Asset/font/light-arial.ttf");
 	GameObject* bouton2 = new GameObject();
 	Bouton* square2 = bouton2->CreateComponent<Bouton>();
 	bouton2->SetPosition(400, 400);
@@ -17,9 +21,6 @@ Pause::Pause() {
 	bouton1->SetPosition(400, 450);
 	square1->Init(80, 40);
 	InputBoutonQuit* input1 = bouton1->CreateComponent<InputBoutonQuit>();
-	AddCalque();
-	gameObjects[0].push_back(bouton2);
-	gameObjects[0].push_back(bouton1);
 
 	Text* text2 = bouton2->CreateComponent<Text>();
 	text2->LoadFont("Asset/font/light-arial.ttf");
@@ -28,4 +29,10 @@ Pause::Pause() {
 	text1->SetOwner(bouton1);
 	text1->LoadFont("Asset/font/light-arial.ttf");
 	text1->Init("quit", -15, -18);
+	GameObject* score = new GameObject();
+	Score* scoring = score->CreateComponent<Score>(600, 700,ressourceModule->GetFont("Arial"));
+
+	AddCalque();
+	gameObjects[0].push_back(bouton2);
+	gameObjects[0].push_back(bouton1);
 }

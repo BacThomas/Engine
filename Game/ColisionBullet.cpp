@@ -20,7 +20,10 @@ void ColisionBullet::Collide(ColisionBox* other)
 			if (at->GetHealth() <= 0) {
 				mainScene->DestroyObject(at);
 				Score* score = it->GetOwnerBullet().GetComponent<Score>();
-				score->AddScore(100);
+				if(score != nullptr)
+				{
+					score->AddScore(100);
+				}
 			}
 			std::cout << at->GetHealth() << std::endl;
 		}
