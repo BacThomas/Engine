@@ -29,7 +29,7 @@ LevelEditeur::LevelEditeur()
 	Texturebackgroud->LoadTexture("Asset/image/chemin.png");
 	Background->SetPosition(0, -2000);
 	Background->SetScale(8.4, 6);
-	Scrolling* scrolling = Background->CreateComponent<Scrolling>();
+	Scrolling* scrolling = Background->CreateComponent<Scrolling>(1,20);
 	std::ifstream fichier("Asset/Test.txt");
 	if (!fichier) { // vérifier si le fichier s'est bien ouvert
 		std::cerr << "Erreur : impossible d'ouvrir le fichier." << std::endl;
@@ -125,9 +125,10 @@ LevelEditeur::LevelEditeur()
 
 	
 
-	GameObject* spawnerCloud = new GameObject();
-	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>();
-	gameObjects[2].push_back(spawnerCloud);
+	
+	GameObject* spawnerCloud = new GameObject("Spawner");
+	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>(10);
+	AddGameObject(spawnerCloud, 2);
 
 	/*Audio* bruit = player->CreateComponent<Audio>();
 	bruit->load("explosion", "Asset/son/explosion.wav");*/

@@ -2,12 +2,15 @@
 #include "FrameInvincible.h"
 #include "Score.h"
 #include "Entity.h"
+#include "Bullet.h"
+#include <Engine.h>
 
 
 void ColisionBoxPlayer::Collide(ColisionBox* other)
 {
 	FrameInvincible* invincible = owner->GetComponent< FrameInvincible>();
 	Entity* it = static_cast<Entity*>(owner);
+	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	if (!invincible->IsInvincible())
 	{
 		
@@ -22,7 +25,13 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 		{
 			Entity* at = static_cast<Entity*>(other->owner);
 			it->TakeDammage(at->GetDamage());
+			invincible->SwitchIsInvincible();
 			invincible->Setinvincible(5);
+		}
+		else if (other->owner->GetName() == "EnnemieBullet") {
+			Bullet* at = static_cast<Bullet*>(other->owner);
+			it->TakeDammage(at->GetOwnerBullet().GetDamage());
+			mainScene->DestroyObject(at);
 		}
 	}
 }

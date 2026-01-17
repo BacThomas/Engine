@@ -12,7 +12,7 @@
 void Spawner::Update(TimeModule* timeModule) {
 	
 	countdown += timeModule->GetDeltaTime();
-	if(countdown > countdownmax)
+	if(countdown > countdownMax)
 	{
 		countdown = 0;
 		Spawn();
@@ -34,12 +34,16 @@ void Spawner::Spawn()
 		pos_x = rand()%900 - 300;
 		effet->SetPosition(pos_x, -300);
 		effet->SetScale((rand() % 3 + 6)/10.f, (rand() % 3 + 4) / 10.f);
-		Scrolling* scrollingEffet = effet->CreateComponent<Scrolling>();
-		scrollingEffet->parallax = 1.5;
+		Scrolling* scrollingEffet = effet->CreateComponent<Scrolling>(1.5,20);
 		DestructeurCloud* destructeur = effet->CreateComponent<DestructeurCloud>();
 		mainScene->AddGameObject(effet,2);
 	}
 	else {
 		std::cout << "probleme mainScene" << std::endl;
 	}
+}
+
+Spawner::Spawner(float _countdownMax)
+{
+	countdownMax = _countdownMax;
 }

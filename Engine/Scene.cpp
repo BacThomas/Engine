@@ -11,14 +11,14 @@ void Scene::Start() {
 }
 void Scene::Update(TimeModule* timeModule) {
 	for (std::vector<GameObject*> calque : gameObjects) {
-		//std::cout << "( ";
+		std::cout << "( ";
 		for (GameObject* gameObject : calque) {
 			if(!gameObject->destroyed)
 			gameObject->Update(timeModule);
 		}
-		//std::cout << " )";
+		std::cout << " )";
 	}
-	//std::cout << std::endl;
+	std::cout << std::endl;
 	FlushPending();
 }
 void Scene::Render(WindowModule* windowModule) {

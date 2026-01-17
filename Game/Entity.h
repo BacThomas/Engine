@@ -9,7 +9,9 @@ protected:
 	float damage;
 	float speed;
 	float bulletSpeed;
+	float activationCooldown;
 	float activationCooldownMax;
+	float shootCooldown;
 	float shootCooldownMax;
 public:
 	Entity();
@@ -32,5 +34,8 @@ public:
 	void SetBulletSpeed(float _bulletSpeed) { bulletSpeed = _bulletSpeed; }
 	void SetActivationCooldownMax(float _activationCooldownMax) { activationCooldownMax = _activationCooldownMax; }
 	void SetshootCooldownMax(float _shootCooldownMax) { shootCooldownMax = _shootCooldownMax; }
+	void AddTime(float dt);
+	bool IsActivate();
+	bool IsShooting();
 };
 

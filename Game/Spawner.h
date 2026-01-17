@@ -3,10 +3,12 @@
 
 class Spawner: public Component
 {
-public:
+private:
 	float countdown = 0;
-	float countdownmax = 10;
+	float countdownMax = 10;
+public:
 	void Update(TimeModule* timemodule)override;
 	void Spawn();
+	Spawner(float _countdownMax);
 };
 

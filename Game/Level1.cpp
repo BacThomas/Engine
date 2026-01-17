@@ -4,6 +4,7 @@
 #include "InputPlayer.h"
 #include "ColisionBox.h"
 #include "ColisionBoxDefaut.h"
+#include "ColisionBoxEnnemie.h"
 #include "PlayerShoot.h"
 #include "Audio.h"
 #include "Scrolling.h"
@@ -17,6 +18,7 @@
 #include "Score.h"
 #include "ColisionBoxPlayer.h"
 #include "FrameInvincible.h"
+#include "TimerUpdater.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -25,7 +27,9 @@ Level1::Level1() {
 	ressourceModule->AddTexture("Enemies", "Asset/image/Enemies.png");
 	ressourceModule->AddTexture("Boss", "Asset/image/Boss.png");
 	ressourceModule->AddTexture("Obstacle", "Asset/image/Obstacle.png");
+	ressourceModule->AddTexture("Nuage", "Asset/image/nuage.png");
 	ressourceModule->AddFont("Arial", "Asset/font/light-arial.ttf");
+	AddCalque();
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -35,7 +39,7 @@ Level1::Level1() {
 	Texturebackgroud->LoadTexture("Asset/image/chemin.png");
 	Background->SetPosition(0, -2000);
 	Background->SetScale(8.4, 6);
-	Scrolling* scrolling = Background->CreateComponent<Scrolling>();
+	Scrolling* scrolling = Background->CreateComponent<Scrolling>(1,20);
 
 	// boss map pour phase 2
 
@@ -74,7 +78,7 @@ Level1::Level1() {
 	ennemie->SetSpeed(40);
 	ennemie->SetRotation(90);
 	EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
-	ColisionBoxDefaut* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxEnnemie* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxEnemie1->Init({ 102,88 });
 	ennemie->SetPosition(300, 100);
 	SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
@@ -116,7 +120,7 @@ Level1::Level1() {
 	ShootEnemie* shootEnemie3 = ennemie3->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie3, 1);
 
-	Entity* Boss = new Entity(1, "Ennemie");
+	Entity* Boss = new Entity(120, "Ennemie");
 	Boss->SetBulletSpeed(-1000);
 	Boss->SetScale(1, 1);
 	Boss->SetDamage(30);
@@ -133,7 +137,7 @@ Level1::Level1() {
 	ShootEnemie* shootBoss = Boss->CreateComponent<ShootEnemie>();
 	AddGameObject(Boss, 1);
 
-	Entity* Obstacle = new Entity( "Obstacle");
+	Entity* Obstacle = new Entity("Obstacle");
 	Obstacle->SetSpeed(30);
 	Obstacle->SetRotation(90);
 	Obstacle->SetScale(0.5,0.5);
@@ -145,10 +149,10 @@ Level1::Level1() {
 	spriteObstacle->rotation = -90;
 	AddGameObject(Obstacle, 1);
 
-
-	GameObject* spawnerCloud = new GameObject();
-	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>();
-	AddGameObject(spawnerCloud, 2);
+	
+	GameObject* spawnerCloud = new GameObject("Spawner");
+	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>(10);
+	AddGameObject(spawnerCloud, 3);
 
 	/*Audio* bruit = player->CreateComponent<Audio>();
 	bruit->load("explosion", "Asset/son/explosion.wav");*/

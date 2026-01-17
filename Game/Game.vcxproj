@@ -136,6 +136,7 @@
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletMovement.cpp" />
     <ClCompile Include="ColisionBoxDefaut.cpp" />
+    <ClCompile Include="ColisionBoxEnnemie.cpp" />
     <ClCompile Include="ColisionBoxPlayer.cpp" />
     <ClCompile Include="ColisionBullet.cpp" />
     <ClCompile Include="CopieScore.cpp" />
@@ -160,6 +161,7 @@
     <ClCompile Include="ShootEnemie.cpp" />
     <ClCompile Include="Spawner.cpp" />
     <ClCompile Include="Text.cpp" />
+    <ClCompile Include="TimerUpdater.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Engine\Engine.vcxproj">
@@ -172,6 +174,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletMovement.h" />
     <ClInclude Include="ColisionBoxDefaut.h" />
+    <ClInclude Include="ColisionBoxEnnemie.h" />
     <ClInclude Include="ColisionBoxPlayer.h" />
     <ClInclude Include="ColisionBullet.h" />
     <ClInclude Include="CopieScore.h" />
@@ -194,6 +197,7 @@
     <ClInclude Include="ShootEnemie.h" />
     <ClInclude Include="Spawner.h" />
     <ClInclude Include="Text.h" />
+    <ClInclude Include="TimerUpdater.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />
