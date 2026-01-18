@@ -11,7 +11,7 @@ void GameObject::Start() {
 	}
 }
 void GameObject::Update(TimeModule* timeModule) {
-	std::cout << components.size() << " , ";
+	std::cout <<'"' << name <<"\" , ";
 	for (Component* component : components)
 	{
 		component->Update(timeModule);

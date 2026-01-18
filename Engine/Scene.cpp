@@ -29,6 +29,7 @@ void Scene::Render(WindowModule* windowModule) {
 	}
 }
 void Scene::Destroy() {
+	FlushPending();
 	for (std::vector<GameObject*> calque : gameObjects) {
 		for (GameObject* gameObject : calque) {
 			gameObject->Destroy();

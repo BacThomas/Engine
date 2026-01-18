@@ -33,7 +33,8 @@ public:
 	void SetSpeed(float _speed) { speed = _speed; }
 	void SetBulletSpeed(float _bulletSpeed) { bulletSpeed = _bulletSpeed; }
 	void SetActivationCooldownMax(float _activationCooldownMax) { activationCooldownMax = _activationCooldownMax; }
-	void SetshootCooldownMax(float _shootCooldownMax) { shootCooldownMax = _shootCooldownMax; }
+	void SetShootCooldownMax(float _shootCooldownMax) { shootCooldownMax = _shootCooldownMax; }
+	void SetShootCooldown(float _shootCooldown) { shootCooldown = _shootCooldown; }
 	void AddTime(float dt);
 	bool IsActivate();
 	bool IsShooting();

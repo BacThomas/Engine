@@ -7,7 +7,7 @@
 #include "ShootEnemie.h"
 #include "Audio.h"
 #include "Scrolling.h"
-#include "Spawner.h"
+#include "SpawnerNuage.h"
 #include "RessourceModule.h"
 #include "Engine.h"
 #include "EnnemieMouve.h"
@@ -126,8 +126,8 @@ LevelEditeur::LevelEditeur()
 	
 
 	
-	GameObject* spawnerCloud = new GameObject("Spawner");
-	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>(10);
+	GameObject* spawnerCloud = new GameObject("SpawnerNuage");
+	SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(10);
 	AddGameObject(spawnerCloud, 2);
 
 	/*Audio* bruit = player->CreateComponent<Audio>();

@@ -5,7 +5,6 @@
 #include "SceneModule.h"
 #include "BulletMovement.h"
 #include "RessourceModule.h"
-#include "ColisionBullet.h"
 #include "ColisionModule.h"
 #include "ColisionBoxDefaut.h"
 void ShootEnemie::Start()
@@ -15,9 +14,9 @@ void ShootEnemie::Start()
 }
 void ShootEnemie::Update(TimeModule* timeModule)
 {
-	shootCooldown += timeModule->GetDeltaTime();
-	if (shootCooldown > shootCooldownMax) {
-		shootCooldown = 0;
+	Entity* it = static_cast<Entity*>(owner);
+	if (it->IsShooting()&&it->IsActivate()) {
+		it->SetShootCooldown(0);
 		Shoot();
 
 	}

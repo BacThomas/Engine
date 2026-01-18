@@ -10,7 +10,7 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 {
 	FrameInvincible* invincible = owner->GetComponent< FrameInvincible>();
 	Entity* it = static_cast<Entity*>(owner);
-	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
+	SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
 	if (!invincible->IsInvincible())
 	{
 		
@@ -27,11 +27,17 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 			it->TakeDammage(at->GetDamage());
 			invincible->SwitchIsInvincible();
 			invincible->Setinvincible(5);
+			if (it->GetHealth() <= 0) {
+				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
+			}
 		}
 		else if (other->owner->GetName() == "EnnemieBullet") {
 			Bullet* at = static_cast<Bullet*>(other->owner);
 			it->TakeDammage(at->GetOwnerBullet().GetDamage());
-			mainScene->DestroyObject(at);
+			sceneModule->GetMainScene()->DestroyObject(at);
+			if (it->GetHealth() <= 0) {
+				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
+			}
 		}
 	}
 }

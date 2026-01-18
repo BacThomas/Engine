@@ -8,7 +8,7 @@
 #include "PlayerShoot.h"
 #include "Audio.h"
 #include "Scrolling.h"
-#include "Spawner.h"
+#include "SpawnerNuage.h"
 #include "RessourceModule.h"
 #include "Engine.h"
 #include "ShootEnemie.h"
@@ -19,6 +19,8 @@
 #include "ColisionBoxPlayer.h"
 #include "FrameInvincible.h"
 #include "TimerUpdater.h"
+#include "SpawnerCochon.h"
+#include "HUD.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -63,10 +65,15 @@ Level1::Level1() {
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
 	FrameInvincible* frameInvincible = player->CreateComponent<FrameInvincible>();
-	BarreHP* barreHp = player->CreateComponent<BarreHP>(200.f, 20.f, 8.f, 775.f);
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	Score* score = player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
 	AddGameObject(player, 1);
+
+	HUD* barreHp = new HUD(player);
+	barreHp->SetPosition(10, 785);
+	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
+	AddGameObject(barreHp, 3);
+
 	
 
 	Entity* ennemie = new Entity(5,"Ennemie");
@@ -95,7 +102,7 @@ Level1::Level1() {
 	ennemie2->SetSpeed(30);
 	ennemie2->SetRotation(90);
 	EnnemieMouve* ennemiemouve2 = ennemie2->CreateComponent<EnnemieMouve>();
-	ColisionBoxDefaut* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxEnnemie* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxEnemie2->Init({ 218 - 112,89 });
 	ennemie2->SetPosition(400, 100);
 	SpriteRender* spriteEnemie2 = ennemie2->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218-112,89 }));
@@ -112,7 +119,7 @@ Level1::Level1() {
 	ennemie3->SetSpeed(55);
 	ennemie3->SetRotation(90);
 	EnnemieMouve* ennemiemouve3 = ennemie3->CreateComponent<EnnemieMouve>();
-	ColisionBoxDefaut* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxEnnemie* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxEnemie3->Init({ 541 - 456,68 });
 	ennemie3->SetPosition(500, 100);
 	SpriteRender* spriteEnemie3 = ennemie3->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541-456,68 })); 
@@ -129,7 +136,7 @@ Level1::Level1() {
 	Boss->SetSpeed(30);
 	Boss->SetRotation(90);
 	EnnemieMouve* Bossmouve = Boss->CreateComponent<EnnemieMouve>();
-	ColisionBox* colisionBoxBoss = Boss->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxEnnemie* colisionBoxBoss = Boss->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxBoss->Init({ 165 - 18,225 - 77 });
 	Boss->SetPosition(100, 100);
 	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165-18,225-77 }));
@@ -142,17 +149,20 @@ Level1::Level1() {
 	Obstacle->SetRotation(90);
 	Obstacle->SetScale(0.5,0.5);
 	EnnemieMouve* Obstaclemouve = Obstacle->CreateComponent<EnnemieMouve>();
-	ColisionBox* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxDefaut>();
-	colisionBoxObstacle->Init({ 203,196 - 2 });
+	ColisionBoxDefaut* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxDefaut>();
+	colisionBoxObstacle->Init({ 203,194 });
 	Obstacle->SetPosition(600, 100);
 	SpriteRender* spriteObstacle = Obstacle->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Obstacle"), sf::IntRect({ 0,2 }, { 203,196-2 }));
 	spriteObstacle->rotation = -90;
 	AddGameObject(Obstacle, 1);
 
 	
-	GameObject* spawnerCloud = new GameObject("Spawner");
-	Spawner* spawn = spawnerCloud->CreateComponent<Spawner>(10);
-	AddGameObject(spawnerCloud, 3);
+	GameObject* spawnerCloud = new GameObject("SpawnerNuage");
+	SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(10);
+	AddGameObject(spawnerCloud, 2);
+	GameObject* spawnerPig = new GameObject("SpawnerCochon");
+	spawnerPig->CreateComponent<SpawnerCochon>(30);
+	AddGameObject(spawnerPig, 1);
 
 	/*Audio* bruit = player->CreateComponent<Audio>();
 	bruit->load("explosion", "Asset/son/explosion.wav");*/

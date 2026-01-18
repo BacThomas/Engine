@@ -5,7 +5,6 @@
 #include "SceneModule.h"
 #include "BulletMovement.h"
 #include "RessourceModule.h"
-#include "ColisionBullet.h"
 #include "ColisionModule.h"
 #include "ColisionBoxDefaut.h"
 void PlayerShoot::Update(TimeModule* timeModule)

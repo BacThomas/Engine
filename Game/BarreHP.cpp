@@ -1,6 +1,8 @@
 #include "BarreHP.h"
 #include "Entity.h"
-BarreHP::BarreHP(float longeur, float hauteur, float x, float y )
+#include "HUD.h"
+
+BarreHP::BarreHP(float longeur, float hauteur)
 {
 	longeuremax = longeur;
 
@@ -11,17 +13,22 @@ BarreHP::BarreHP(float longeur, float hauteur, float x, float y )
 
 	barre.setSize({ longeur, hauteur }); 
 	barre.setFillColor(sf::Color::Blue);
-	fond.setPosition({ x,y });
-	barre.setPosition({ x,y });
+	
 
+}
+
+void BarreHP::Start()
+{
+	fond.setPosition(owner->GetPosition());
+	barre.setPosition(owner->GetPosition());
 }
 
 
 
 void BarreHP::Update(TimeModule* timemodule)
 {
-	Entity* it = static_cast<Entity*>(owner);
-	valeur = it->GetHealth() / it->GetHealthMax();
+	HUD* it = static_cast<HUD*>(owner);
+	valeur = it->GetEntity().GetHealth() / it->GetEntity().GetHealthMax();
 
 	barre.setSize({ longeuremax * valeur, barre.getSize().y });
 }
