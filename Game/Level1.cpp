@@ -21,6 +21,7 @@
 #include "TimerUpdater.h"
 #include "SpawnerCochon.h"
 #include "HUD.h"
+#include "EnnemieMouve2.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -100,13 +101,13 @@ Level1::Level1() {
 	ennemie2->SetHealthMax(45);
 	ennemie2->Heal(45);
 	ennemie2->SetSpeed(30);
-	ennemie2->SetRotation(90);
-	EnnemieMouve* ennemiemouve2 = ennemie2->CreateComponent<EnnemieMouve>();
+	ennemie2->SetRotation(-90);
+	EnnemieMouve2* ennemiemouve2 = ennemie2->CreateComponent<EnnemieMouve2>(sf::Vector2f({ 400,400 }));
 	ColisionBoxEnnemie* colisionBoxEnemie2 = ennemie2->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxEnemie2->Init({ 218 - 112,89 });
 	ennemie2->SetPosition(400, 100);
 	SpriteRender* spriteEnemie2 = ennemie2->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218-112,89 }));
-	spriteEnemie2->rotation = 90;
+	spriteEnemie2->rotation = -90;
 	ShootEnemie* shootEnemie2 = ennemie2->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie2, 1);
 

@@ -140,6 +140,7 @@
     <ClCompile Include="ColisionBoxPlayer.cpp" />
     <ClCompile Include="CopieScore.cpp" />
     <ClCompile Include="DestructeurCloud.cpp" />
+    <ClCompile Include="EnnemieMouv2.cpp" />
     <ClCompile Include="EnnemieMouve.cpp" />
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="FrameInvincible.cpp" />
@@ -178,6 +179,7 @@
     <ClInclude Include="ColisionBoxPlayer.h" />
     <ClInclude Include="CopieScore.h" />
     <ClInclude Include="DestructeurCloud.h" />
+    <ClInclude Include="EnnemieMouve2.h" />
     <ClInclude Include="EnnemieMouve.h" />
     <ClInclude Include="Entity.h" />
     <ClInclude Include="FrameInvincible.h" />

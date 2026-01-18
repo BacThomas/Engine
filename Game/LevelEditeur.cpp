@@ -12,6 +12,7 @@
 #include "Engine.h"
 #include "EnnemieMouve.h"
 #include <fstream>
+#include "EnnemieMouve2.h"
 
 LevelEditeur::LevelEditeur()
 {
@@ -50,18 +51,18 @@ LevelEditeur::LevelEditeur()
 			k = rand() % 4;
 			if (k <= 1)
 			{
-				rotation = 90;
+				rotation = -90;
 				rotation_offset = 0;
 			}
 			else if (k == 2)
 			{
-				rotation = 0;
+				rotation = 180;
 				rotation_offset = 90;
 			}
 
 			else
 			{
-				rotation = 180;
+				rotation = 0;
 				rotation_offset = -90;
 			}
 			if (mot == "E1") {
@@ -91,7 +92,7 @@ LevelEditeur::LevelEditeur()
 				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
 				SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
 				spriteEnemie->rotation = rotation + rotation_offset;
-				EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
+				EnnemieMouve2* ennemiemouve = ennemie->CreateComponent<EnnemieMouve2>(sf::Vector2f({400,400}));
 				ennemie->SetRotation(rotation);
 				ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
 				AddGameObject(ennemie, 1);

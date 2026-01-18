@@ -2,14 +2,11 @@
 #include "Component.h"
 class EnnemieMouve: public Component
 {
-private:
-	float activationmouve;
-	float activationmovemax;
 public:
 	
 
-	void Update(TimeModule*timemodule)override;
-	void Start()override;
+	void Update(TimeModule* timeModule)override;
+	void MoveForward(TimeModule* timeModule, float speed);
 
 };
 
