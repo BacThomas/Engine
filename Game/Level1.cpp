@@ -22,6 +22,8 @@
 #include "SpawnerCochon.h"
 #include "HUD.h"
 #include "EnnemieMouve2.h"
+#include "EnnemieTir2.h"
+#include "BossMouve.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -69,25 +71,25 @@ Level1::Level1() {
 
 	
 
-	Entity* ennemie = new Entity(5,"Ennemie");
-	ennemie->SetBulletSpeed(-500);
+	/*Entity* ennemie = new Entity(5,"Ennemie");
+	ennemie->SetBulletSpeed(500);
 	ennemie->SetScale(1, 1);
 	ennemie->SetDamage(15);
 	ennemie->SetHealthMax(30);
 	ennemie->Heal(30);
 	ennemie->SetSpeed(40);
-	ennemie->SetRotation(90);
+	ennemie->SetRotation(-90);
 	EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
 	ColisionBoxEnnemie* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxEnemie1->Init({ 102,88 });
 	ennemie->SetPosition(300, 100);
 	SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
-	spriteEnemie->rotation = 90;
+	spriteEnemie->rotation = -90;
 	ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
 	AddGameObject(ennemie, 1);
 
 	Entity* ennemie2 = new Entity(5, "Ennemie");
-	ennemie2->SetBulletSpeed(-500);
+	ennemie2->SetBulletSpeed(500);
 	ennemie2->SetScale(1, 1);
 	ennemie2->SetDamage(14);
 	ennemie2->SetHealthMax(45);
@@ -104,36 +106,36 @@ Level1::Level1() {
 	AddGameObject(ennemie2, 1);
 
 	Entity* ennemie3 = new Entity(5, "Ennemie");
-	ennemie3->SetBulletSpeed(-500);
+	ennemie3->SetBulletSpeed(500);
 	ennemie3->SetScale(1, 1);
 	ennemie3->SetDamage(16);
 	ennemie3->SetHealthMax(15);
 	ennemie3->Heal(15);
 	ennemie3->SetSpeed(55);
-	ennemie3->SetRotation(90);
+	ennemie3->SetRotation(-90);
 	EnnemieMouve* ennemiemouve3 = ennemie3->CreateComponent<EnnemieMouve>();
 	ColisionBoxEnnemie* colisionBoxEnemie3 = ennemie3->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxEnemie3->Init({ 541 - 456,68 });
 	ennemie3->SetPosition(500, 100);
 	SpriteRender* spriteEnemie3 = ennemie3->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541-456,68 })); 
-	spriteEnemie3->rotation = 90;
-	ShootEnemie* shootEnemie3 = ennemie3->CreateComponent<ShootEnemie>();
-	AddGameObject(ennemie3, 1);
+	spriteEnemie3->rotation = -90;
+	ennemie3->CreateComponent<EnnemieTir2>();
+	AddGameObject(ennemie3, 1);*/
 
-	Entity* Boss = new Entity(120, "Ennemie");
-	Boss->SetBulletSpeed(-1000);
+	Entity* Boss = new Entity(5, "Ennemie");
+	Boss->SetBulletSpeed(1000);
 	Boss->SetScale(1, 1);
 	Boss->SetDamage(30);
 	Boss->SetHealthMax(249.9);
 	Boss->Heal(249.9);
-	Boss->SetSpeed(30);
-	Boss->SetRotation(90);
-	EnnemieMouve* Bossmouve = Boss->CreateComponent<EnnemieMouve>();
+	Boss->SetSpeed(40);
+	Boss->SetRotation(-90);
+	Boss->CreateComponent<BossMouve>(sf::Vector2f(400,100));
 	ColisionBoxEnnemie* colisionBoxBoss = Boss->CreateComponent<ColisionBoxEnnemie>();
 	colisionBoxBoss->Init({ 165 - 18,225 - 77 });
-	Boss->SetPosition(100, 100);
+	Boss->SetPosition(400, -100);
 	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165-18,225-77 }));
-	spriteBoss->rotation = -90;
+	spriteBoss->rotation = 90;
 	ShootEnemie* shootBoss = Boss->CreateComponent<ShootEnemie>();
 	AddGameObject(Boss, 1);
 
