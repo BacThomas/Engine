@@ -57,3 +57,7 @@ bool InputModule::GetMouseButtonUp(sf::Mouse::Button _button) {
 bool InputModule::GetKeyUp(sf::Keyboard::Scancode _key) {
 	return keyUp[_key];
 }
+sf::Vector2u InputModule::GetWindowSize()
+{
+	return window->getSize();
+}

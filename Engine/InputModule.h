@@ -21,6 +21,7 @@ public:
 	bool GetKeyUp(sf::Keyboard::Scancode _key);
 
 	const std::vector<sf::Event>& GetEvents() { return events; }
+	sf::Vector2u GetWindowSize();
 private:
 	sf::RenderWindow* window = nullptr;
 

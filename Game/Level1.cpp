@@ -24,6 +24,7 @@
 #include "EnnemieMouve2.h"
 #include "EnnemieTir2.h"
 #include "BossMouve.h"
+#include "BossTir.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -43,7 +44,7 @@ Level1::Level1() {
 	SpriteRender* Texturebackgroud = Background->CreateComponent< SpriteRender>();
 	Texturebackgroud->LoadTexture("Asset/image/chemin.png");
 	Background->SetPosition(0, -2000);
-	Background->SetScale(8.4, 6);
+	Background->SetScale(8.45, 6);
 	Scrolling* scrolling = Background->CreateComponent<Scrolling>(1,20);
 
 
@@ -136,14 +137,13 @@ Level1::Level1() {
 	Boss->SetPosition(400, -100);
 	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165-18,225-77 }));
 	spriteBoss->rotation = 90;
-	ShootEnemie* shootBoss = Boss->CreateComponent<ShootEnemie>();
+	Boss->CreateComponent<BossTir>();
 	AddGameObject(Boss, 1);
 
 	Entity* Obstacle = new Entity("Obstacle");
-	Obstacle->SetSpeed(30);
 	Obstacle->SetRotation(90);
 	Obstacle->SetScale(0.5,0.5);
-	EnnemieMouve* Obstaclemouve = Obstacle->CreateComponent<EnnemieMouve>();
+	Obstacle->CreateComponent<Scrolling>(1.10,20);
 	ColisionBoxDefaut* colisionBoxObstacle = Obstacle->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxObstacle->Init({ 203,194 });
 	Obstacle->SetPosition(600, 100);

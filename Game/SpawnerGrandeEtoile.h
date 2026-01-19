@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Component.h"
-class SpawnerEtoile: public Component
+class SpawnerGrandeEtoile: public Component
 { 
 	
 private:
@@ -10,7 +10,7 @@ private:
 public:
 	void Update(TimeModule* timemodule)override;
 	void Spawn();
-	SpawnerEtoile(float _countdownMax);
+	SpawnerGrandeEtoile(float _countdownMax);
 };
 
 

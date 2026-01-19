@@ -29,7 +29,7 @@ int main()
     sceneModule->AddScene<LevelEditeur>("LevelEditeur");
     sceneModule->AddScene<GameOverScene>("GameOver");
     sceneModule->AddScene<SceneCiel>("SceneCiel");
-    sceneModule->SetMain(sceneModule->GetScene("SceneCiel"));
+    sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
     engine->Run();
     return 0;

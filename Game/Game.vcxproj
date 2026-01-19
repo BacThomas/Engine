@@ -164,8 +164,9 @@
     <ClCompile Include="Scrolling.cpp" />
     <ClCompile Include="ShootEnemie.cpp" />
     <ClCompile Include="SpawnerCochon.cpp" />
-    <ClCompile Include="SpawnerEtoile.cpp" />
+    <ClCompile Include="SpawnerGrandeEtoile.cpp" />
     <ClCompile Include="SpawnerNuage.cpp" />
+    <ClCompile Include="SpawnerPetiteEtoile.cpp" />
     <ClCompile Include="Text.cpp" />
     <ClCompile Include="TimerUpdater.cpp" />
   </ItemGroup>
@@ -207,8 +208,9 @@
     <ClInclude Include="Scrolling.h" />
     <ClInclude Include="ShootEnemie.h" />
     <ClInclude Include="SpawnerCochon.h" />
-    <ClInclude Include="SpawnerEtoile.h" />
+    <ClInclude Include="SpawnerGrandeEtoile.h" />
     <ClInclude Include="SpawnerNuage.h" />
+    <ClInclude Include="SpawnerPetiteEtoile.h" />
     <ClInclude Include="Text.h" />
     <ClInclude Include="TimerUpdater.h" />
   </ItemGroup>
