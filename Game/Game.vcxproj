@@ -158,11 +158,13 @@
     <ClCompile Include="LevelEditeur.cpp" />
     <ClCompile Include="Pause.cpp" />
     <ClCompile Include="PlayerShoot.cpp" />
+    <ClCompile Include="SceneCiel.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
     <ClCompile Include="Score.cpp" />
     <ClCompile Include="Scrolling.cpp" />
     <ClCompile Include="ShootEnemie.cpp" />
     <ClCompile Include="SpawnerCochon.cpp" />
+    <ClCompile Include="SpawnerEtoile.cpp" />
     <ClCompile Include="SpawnerNuage.cpp" />
     <ClCompile Include="Text.cpp" />
     <ClCompile Include="TimerUpdater.cpp" />
@@ -199,11 +201,13 @@
     <ClInclude Include="LevelEditeur.h" />
     <ClInclude Include="Pause.h" />
     <ClInclude Include="PlayerShoot.h" />
+    <ClInclude Include="SceneCiel.h" />
     <ClInclude Include="SceneMenu.h" />
     <ClInclude Include="Score.h" />
     <ClInclude Include="Scrolling.h" />
     <ClInclude Include="ShootEnemie.h" />
     <ClInclude Include="SpawnerCochon.h" />
+    <ClInclude Include="SpawnerEtoile.h" />
     <ClInclude Include="SpawnerNuage.h" />
     <ClInclude Include="Text.h" />
     <ClInclude Include="TimerUpdater.h" />

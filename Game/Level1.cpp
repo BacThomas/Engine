@@ -46,14 +46,6 @@ Level1::Level1() {
 	Background->SetScale(8.4, 6);
 	Scrolling* scrolling = Background->CreateComponent<Scrolling>(1,20);
 
-	// boss map pour phase 2
-
-	/* GameObject* Background2 = new GameObject();
-	gameObjects.push_back(Background2);
-	SpriteRender* Texturebackgroud2 = Background2->CreateComponent< SpriteRender>();
-	Texturebackgroud2->LoadTexture("Asset/image/ciel.png");
-	Background2->SetPosition(400, 400);
-	Background2->SetScale(2.3, 2.4);*/
 
 	Entity* player = new Entity("Player");
 	player->SetBulletSpeed(500);
@@ -173,5 +165,3 @@ Level1::Level1() {
 	
 
 }
-
-
