@@ -6,6 +6,7 @@
 #include "Pause.h"
 #include "LevelEditeur.h"
 #include"GameOverScene.h"
+#include "SceneCiel.h"
 int main()
 {
     /*shoot-em Up 2D
@@ -27,7 +28,8 @@ int main()
     sceneModule->AddScene <Pause>("Pause");
     sceneModule->AddScene<LevelEditeur>("LevelEditeur");
     sceneModule->AddScene<GameOverScene>("GameOver");
-    sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
+    sceneModule->AddScene<SceneCiel>("SceneCiel");
+    sceneModule->SetMain(sceneModule->GetScene("SceneCiel"));
     engine->Start();
     engine->Run();
     return 0;
