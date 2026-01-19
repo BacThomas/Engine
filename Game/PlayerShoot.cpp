@@ -21,7 +21,9 @@ void PlayerShoot::Shoot() {
 	Bullet* bullet = new Bullet("PlayerBullet");
 	Entity* it = static_cast<Entity*>(owner);
 	bullet->SetOwnerBullet(*it);
+	bullet->SetRotation(90);
 	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({305,54}, {20,56}));
+	spriteRender->rotation = -90;
 	ColisionBoxDefaut* colision = bullet->CreateComponent<ColisionBoxDefaut>();
 	colision->Init({ 196 - 174,56 });
 	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
