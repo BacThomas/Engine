@@ -13,6 +13,7 @@ public:
 	void Destroy();
 	std::string GetName() { return name; }
 	GameObject* GetGameObject(std::string name);
+	GameObject* GetGameObject(int id);
 	std::vector<std::vector<GameObject*>> GetGameObjects() { return gameObjects; }
 	void SetName(std::string _name) { name = _name; }
 	void AddGameObject(GameObject* gameObject, int calque);

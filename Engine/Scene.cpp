@@ -49,6 +49,17 @@ GameObject* Scene::GetGameObject(std::string name)
 	}
 	return nullptr;
 }
+GameObject* Scene::GetGameObject(int id)
+{
+	for (std::vector<GameObject*> calque : gameObjects) {
+		for (GameObject* obj : calque) {
+			if (obj->GetId() == id) {
+				return obj;
+			}
+		}
+	}
+	return nullptr;
+}
 void Scene::AddGameObject(GameObject* gameObject, int calque)
 {
 	gameObject->SetCalque(calque);

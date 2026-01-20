@@ -21,6 +21,13 @@ void ColisionBox::Update(TimeModule* timeModule) {
 	colisionModule->colisionBoxs.push_back(this);
 }
 
+void ColisionBox::Render(WindowModule* windowModule)
+{
+	//sf::RectangleShape rectangle(rect.size);
+	//rectangle.setPosition(rect.position);
+	//windowModule->GetWindow()->draw(rectangle);
+}
+
 void ColisionBox::Destroy()
 {
 	auto it = std::find(colisionModule->colisionBoxs.begin(), colisionModule->colisionBoxs.end(), this);

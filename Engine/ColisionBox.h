@@ -18,6 +18,7 @@ public:
 	void Init(sf::Vector2f size);
 	void Start() override;
 	void Update(TimeModule* timeModule) override;
+	void Render(WindowModule* windowModule)override;
 	void Destroy()override;
 	bool IsColliding(ColisionBox other);
 	virtual void Collide(ColisionBox* other) {};

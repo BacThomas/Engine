@@ -126,7 +126,7 @@ Level1::Level1() {
 	ennemie3->CreateComponent<EnnemieTir2>();
 	AddGameObject(ennemie3, 1);*/
 
-	Entity* Boss = new Entity(5, "Ennemie");
+	Entity* Boss = new Entity(5, "Ennemie",2);
 	Boss->SetBulletSpeed(1000);
 	Boss->SetScale(1, 1);
 	Boss->SetDamage(30);

@@ -12,6 +12,9 @@
 #include "Score.h"
 #include "HUD.h"
 #include "BarreHP.h"
+#include "BossMouve.h"
+#include "ColisionBoxEnnemie.h"
+#include "BossTir.h"
 SceneCiel::SceneCiel()
 {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -27,13 +30,8 @@ SceneCiel::SceneCiel()
 	Background2->SetPosition(0, 0);
 	Background2->SetScale(2.3, 2.4);
 
-	Entity* player = new Entity("Player2");
-	player->SetBulletSpeed(500);
+	Entity* player = new Entity("Player",1);
 	player->SetScale(0.25, 0.25);
-	player->SetHealthMax(100);
-	player->Heal(100);
-	player->SetDamage(50);
-	player->SetShootCooldownMax(1);
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
 	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
@@ -49,6 +47,17 @@ SceneCiel::SceneCiel()
 	barreHp->SetPosition(10, 785);
 	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
 	AddGameObject(barreHp, 3);
+
+	Entity* Boss = new Entity(5, "Ennemie",2);
+	Boss->SetRotation(-90);
+	Boss->CreateComponent<BossMouve>(sf::Vector2f(400, 100));
+	ColisionBoxEnnemie* colisionBoxBoss = Boss->CreateComponent<ColisionBoxEnnemie>();
+	colisionBoxBoss->Init({ 165 - 18,225 - 77 });
+	Boss->SetPosition(400, 100);
+	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165 - 18,225 - 77 }));
+	spriteBoss->rotation = 90;
+	Boss->CreateComponent<BossTir>();
+	AddGameObject(Boss, 1);
 
 
 	GameObject* spawnerGrandeEtoile = new GameObject("SpawnerEtoile");

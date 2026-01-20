@@ -16,7 +16,10 @@ protected:
 public:
 	Entity();
 	Entity(std::string name);
+	Entity(int ID);
+	Entity(std::string name, int ID);
 	Entity(float _activationCooldownMax, std::string name);
+	Entity(float _activationCooldownMax, std::string name, int id);
 	Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed);
 
 	float GetHealth() { return health; }
@@ -37,6 +40,7 @@ public:
 	void SetShootCooldownMax(float _shootCooldownMax) { shootCooldownMax = _shootCooldownMax; }
 	void SetShootCooldown(float _shootCooldown) { shootCooldown = _shootCooldown; }
 	void AddTime(float dt);
+	void CopyAttribute(Entity* other);
 	bool IsActivate();
 	bool IsShooting();
 };

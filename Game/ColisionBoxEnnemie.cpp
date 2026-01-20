@@ -26,6 +26,8 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 			Bullet* at = static_cast<Bullet*>(other->owner);
 			it->TakeDammage(at->GetOwnerBullet().GetDamage());
 			std::cout << it->GetHealth() << std::endl;
+			if(it->GetHealth() <= 0)
+				mainScene->DestroyObject(it);
 			mainScene->DestroyObject(at);
 		}
 	}

@@ -4,6 +4,12 @@
 
 
 
+GameObject::GameObject(std::string _name, int ID)
+{
+	name = _name; 
+	id = ID;
+}
+
 void GameObject::Start() {
 	for (Component* component : components)
 	{

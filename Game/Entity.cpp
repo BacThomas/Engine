@@ -26,8 +26,48 @@ Entity::Entity(std::string name) :GameObject(name) {
 	shootCooldown = 0;
 	CreateComponent<TimerUpdater>();
 }
+Entity::Entity(int ID) : GameObject(ID)
+{
+	healthMax = 0;
+	health = 0;
+	damage = 0;
+	speed = 0;
+	bulletSpeed = 0;
+	shootCooldownMax = 3;
+	activationCooldownMax = 0;
+	activationCooldown = 0;
+	shootCooldown = 0;
+	CreateComponent<TimerUpdater>();
+}
+
+Entity::Entity(std::string name, int ID) : GameObject(name,ID)
+{
+	healthMax = 0;
+	health = 0;
+	damage = 0;
+	speed = 0;
+	bulletSpeed = 0;
+	shootCooldownMax = 3;
+	activationCooldownMax = 0;
+	activationCooldown = 0;
+	shootCooldown = 0;
+	CreateComponent<TimerUpdater>();
+}
 
 Entity::Entity(float _activationCooldownMax, std::string name) :GameObject(name)
+{
+	activationCooldownMax = _activationCooldownMax;
+	healthMax = 0;
+	health = 0;
+	damage = 0;
+	speed = 0;
+	bulletSpeed = 0;
+	shootCooldownMax = 3;
+	activationCooldown = 0;
+	shootCooldown = 0;
+	CreateComponent<TimerUpdater>();
+}
+Entity::Entity(float _activationCooldownMax, std::string name, int id) :GameObject(name,id)
 {
 	activationCooldownMax = _activationCooldownMax;
 	healthMax = 0;
@@ -58,6 +98,17 @@ void Entity::AddTime(float dt)
 {
 	activationCooldown += dt;
 	shootCooldown += dt;
+}
+
+void Entity::CopyAttribute(Entity* other)
+{
+	healthMax = other->GetHealthMax();
+	health = other->GetHealth();
+	damage = other->GetDamage();
+	speed = other->GetSpeed();
+	bulletSpeed = other->GetBulletSpeed();
+	shootCooldownMax = other->GetShootCooldownMax();
+	activationCooldownMax = other->GetActivationCooldownMax();
 }
 
 bool Entity::IsActivate()
