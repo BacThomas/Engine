@@ -28,6 +28,7 @@ public:
 	float GetShootCooldownMax() { return shootCooldownMax; }
 	void Heal(float heal) { health += heal; if (health > healthMax)health = healthMax; }
 	void TakeDammage(float dmg) { health -= dmg; }
+	void SetHealth(float hp) { health = hp; }
 	void SetHealthMax(float _healtmax) { healthMax = _healtmax; }
 	void SetDamage(float _damage) { damage = _damage; }
 	void SetSpeed(float _speed) { speed = _speed; }

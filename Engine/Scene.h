@@ -5,7 +5,7 @@
 #include "WindowModule.h"
 class Scene
 {
-	/*les secene contient des gameObjects les scenes fonctionnes avec des clques pour pouvoir donner un ordre d'affichage*/
+	/*les secene contient des gameObjects les scenes fonctionnes avec des calques pour pouvoir donner un ordre d'affichage*/
 public:
 	void Start();
 	void Update(TimeModule* deltaTime);

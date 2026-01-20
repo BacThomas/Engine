@@ -6,8 +6,13 @@ void Phase2::Update(TimeModule* timeModule) {
 	Entity* it = static_cast<Entity*>(owner);
 	if (it->GetHealth() <= it->GetHealthMax() / 2) {
 		SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
-		GameObject* player = sceneModule->GetMainScene()->GetGameObject("Player");
+		Entity* playerLevel1 = static_cast<Entity*>(sceneModule->GetMainScene()->GetGameObject("Player"));
 		sceneModule->SetMain(sceneModule->GetScene("SceneCiel"));
-		sceneModule->GetMainScene()->AddGameObject(player, player->GetCalque());
+		sceneModule->GetMainScene()->Update(timeModule);
+		Entity* playerSceneCiel = static_cast<Entity*>(sceneModule->GetMainScene()->GetGameObject("Player2"));
+		if (playerSceneCiel != nullptr)
+			playerSceneCiel->SetHealth(playerLevel1->GetHealth());
+		else
+			std::cout << "probleme";
 	}
 }

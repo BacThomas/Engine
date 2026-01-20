@@ -4,6 +4,14 @@
 #include "SpriteRender.h"
 #include "SpawnerGrandeEtoile.h"
 #include "SpawnerPetiteEtoile.h"
+#include "Entity.h"
+#include "InputPlayer.h"
+#include "ColisionBoxPlayer.h"
+#include "FrameInvincible.h"
+#include "PlayerShoot.h"
+#include "Score.h"
+#include "HUD.h"
+#include "BarreHP.h"
 SceneCiel::SceneCiel()
 {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -18,6 +26,30 @@ SceneCiel::SceneCiel()
 	Texturebackgroud2->LoadTexture("Asset/image/ciel.png");
 	Background2->SetPosition(0, 0);
 	Background2->SetScale(2.3, 2.4);
+
+	Entity* player = new Entity("Player2");
+	player->SetBulletSpeed(500);
+	player->SetScale(0.25, 0.25);
+	player->SetHealthMax(100);
+	player->Heal(100);
+	player->SetDamage(50);
+	player->SetShootCooldownMax(1);
+	InputPlayer* input = player->CreateComponent<InputPlayer>();
+	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
+	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
+	colisionBoxPlayer->Init({ 10,70 });
+	colisionBoxPlayer2->Init({ 60,10 });
+	player->CreateComponent<FrameInvincible>();
+	player->CreateComponent<PlayerShoot>();
+	player->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
+	AddGameObject(player, 1);
+
+	HUD* barreHp = new HUD(player);
+	barreHp->SetPosition(10, 785);
+	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
+	AddGameObject(barreHp, 3);
+
 
 	GameObject* spawnerGrandeEtoile = new GameObject("SpawnerEtoile");
 	spawnerGrandeEtoile->CreateComponent<SpawnerGrandeEtoile>(10);

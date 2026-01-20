@@ -14,7 +14,7 @@ void Scene::Update(TimeModule* timeModule) {
 		//std::cout << "( ";
 		for (GameObject* gameObject : calque) {
 			if(!gameObject->destroyed)
-			gameObject->Update(timeModule);
+				gameObject->Update(timeModule);
 		}
 		//std::cout << " )";
 	}
@@ -57,10 +57,10 @@ void Scene::AddGameObject(GameObject* gameObject, int calque)
 
 void Scene::DestroyObject(GameObject* gameObject)
 {
-	int calque = gameObject->GetCalque();
 	if (gameObject->destroyed) {
 		return;
 	}
+	int calque = gameObject->GetCalque();
 	gameObject->destroyed = true;
 	pendingDestroy[calque].push_back(gameObject);
 }

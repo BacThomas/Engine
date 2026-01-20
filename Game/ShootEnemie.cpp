@@ -11,7 +11,7 @@
 void ShootEnemie::Update(TimeModule* timeModule)
 {
 	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsShooting()&&it->IsActivate()) {
+	if (it->IsShooting() && it->IsActivate()) {
 		it->SetShootCooldown(0);
 		Shoot();
 

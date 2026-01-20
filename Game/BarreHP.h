@@ -11,8 +11,8 @@ private:
 public:
 	BarreHP(float longeur = 200.f, float hauteur = 20.f);
 	void Start()override;
-	void Render(WindowModule* windowmodule)override;
-	void Update(TimeModule* timemodule)override;
+	void Render(WindowModule* windowmodule) override;
+	void Update(TimeModule* timemodule) override;
 	void ChangeColor();
 };
 
