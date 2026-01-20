@@ -157,6 +157,7 @@
     <ClCompile Include="Level1.cpp" />
     <ClCompile Include="LevelEditeur.cpp" />
     <ClCompile Include="Pause.cpp" />
+    <ClCompile Include="Phase2.cpp" />
     <ClCompile Include="PlayerShoot.cpp" />
     <ClCompile Include="SceneCiel.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
@@ -201,6 +202,7 @@
     <ClInclude Include="Level1.h" />
     <ClInclude Include="LevelEditeur.h" />
     <ClInclude Include="Pause.h" />
+    <ClInclude Include="Phase2.h" />
     <ClInclude Include="PlayerShoot.h" />
     <ClInclude Include="SceneCiel.h" />
     <ClInclude Include="SceneMenu.h" />

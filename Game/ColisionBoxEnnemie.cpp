@@ -25,6 +25,7 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 		else if (other->owner->GetName() == "PlayerBullet") {
 			Bullet* at = static_cast<Bullet*>(other->owner);
 			it->TakeDammage(at->GetOwnerBullet().GetDamage());
+			std::cout << it->GetHealth() << std::endl;
 			mainScene->DestroyObject(at);
 		}
 	}

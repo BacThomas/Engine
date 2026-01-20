@@ -25,6 +25,7 @@
 #include "EnnemieTir2.h"
 #include "BossMouve.h"
 #include "BossTir.h"
+#include "Phase2.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -53,16 +54,18 @@ Level1::Level1() {
 	player->SetScale(0.25, 0.25);
 	player->SetHealthMax(100);
 	player->Heal(100);
-	player->SetDamage(10);
+	player->SetDamage(50);
+	player->SetShootCooldownMax(1);
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({0,0}, {414,370}));
 	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
 	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
-	FrameInvincible* frameInvincible = player->CreateComponent<FrameInvincible>();
-	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
-	Score* score = player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
+	player->CreateComponent<FrameInvincible>();
+	player->CreateComponent<PlayerShoot>();
+	player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
+	
 	AddGameObject(player, 1);
 
 	HUD* barreHp = new HUD(player);
@@ -138,6 +141,7 @@ Level1::Level1() {
 	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165-18,225-77 }));
 	spriteBoss->rotation = 90;
 	Boss->CreateComponent<BossTir>();
+	Boss->CreateComponent<Phase2>();
 	AddGameObject(Boss, 1);
 
 	Entity* Obstacle = new Entity("Obstacle");
