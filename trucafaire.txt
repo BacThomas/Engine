@@ -3,6 +3,7 @@ boss
 resoudre background level1
 transi scene1 -> sceneCiel
 powerUp
+relier SceneWin quand on a battu le boss
 lore("tuto")
 score audessus de nuage
 audio
