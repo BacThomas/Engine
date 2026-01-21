@@ -26,6 +26,7 @@
 #include "BossMouve.h"
 #include "BossTir.h"
 #include "Phase2.h"
+#include "PowerUp.h"
 Level1::Level1() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -36,6 +37,11 @@ Level1::Level1() {
 	ressourceModule->AddTexture("Obstacle", "Asset/image/Obstacle.png");
 	ressourceModule->AddTexture("Nuage", "Asset/image/nuage.png");
 	ressourceModule->AddFont("Arial", "Asset/font/light-arial.ttf");
+	ressourceModule->AddTexture("Heal", "Asset/Bonus/Heal.png");
+	ressourceModule->AddTexture("speedBullet", "Asset/Bonus/speedBullet.png");
+	ressourceModule->AddTexture("invicible", "Asset/Bonus/invicible.png");
+	ressourceModule->AddTexture("damage", "Asset/Bonus/damage.png");
+	ressourceModule->AddTexture("healthmax", "Asset/Bonus/healthmax.png");
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -69,7 +75,7 @@ Level1::Level1() {
 	AddGameObject(player, 1);
 
 	HUD* barreHp = new HUD(player);
-	barreHp->SetPosition(10, 785);
+	barreHp->SetPosition(10, 765);
 	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
 	AddGameObject(barreHp, 3);
 
@@ -162,6 +168,40 @@ Level1::Level1() {
 	GameObject* spawnerPig = new GameObject("SpawnerCochon");
 	spawnerPig->CreateComponent<SpawnerCochon>(30);
 	AddGameObject(spawnerPig, 1);
+
+	GameObject* heal = new GameObject();
+	SpriteRender* spriteHeal = heal->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Heal"), sf::IntRect({ 0,0 }, { 68,68 }));
+	PowerUp* powerHeal = heal->CreateComponent<PowerUp>();
+	powerHeal->Init({ 68,68 });
+	powerHeal->health = 10;
+	AddGameObject(heal, 3);
+	heal->SetPosition(200, 100);
+
+	GameObject* healthmax = new GameObject();
+	SpriteRender* spriteHealthmax = healthmax->CreateComponent<SpriteRender>(ressourceModule->GetTexture("healthmax"), sf::IntRect({ 0,0 }, { 70,70 }));
+	PowerUp* powerHealthmax = healthmax->CreateComponent<PowerUp>();
+	powerHealthmax->Init({ 70,70 });
+	powerHealthmax->healthMax = 15;
+	powerHealthmax->health = 15;
+	AddGameObject(healthmax, 3);
+	healthmax->SetPosition(200, 170);
+
+	GameObject* speedbullet = new GameObject();
+	SpriteRender* spriteSpeedBullet = speedbullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("speedBullet"), sf::IntRect({ 0,0 }, { 70,68 }));
+	PowerUp* powerSpeedBullet = speedbullet->CreateComponent<PowerUp>();
+	powerSpeedBullet->Init({ 70,68 });
+	powerSpeedBullet->bulletSpeed = 150;
+	powerSpeedBullet->shootCooldownMax = 0.2;
+	AddGameObject(speedbullet, 3);
+	speedbullet->SetPosition(200, 200);
+
+	GameObject* damage = new GameObject();
+	SpriteRender* spriteDamage = damage->CreateComponent<SpriteRender>(ressourceModule->GetTexture("damage"), sf::IntRect({ 0,0 }, { 70,70 }));
+	PowerUp* powerDamage = damage->CreateComponent<PowerUp>();
+	powerDamage->Init({ 70,70 });
+	powerDamage->damage = 50;
+	AddGameObject(damage, 3);
+	damage->SetPosition(200, 270);
 
 	/*Audio* bruit = player->CreateComponent<Audio>();
 	bruit->load("explosion", "Asset/son/explosion.wav");*/

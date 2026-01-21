@@ -1,8 +1,15 @@
+Legende 
+// = Fini
+/= finir de l'ajouter
+- pas obligatoire
+
+ce qui faut faire
 boss
 //ennemietir2 (triple tir)
-resoudre background level1
-transi scene1 -> sceneCiel
-powerUp
-lore("tuto")
+-resoudre background level1
+/transi scene1 -> sceneCiel
+/powerUp
+/relier SceneWin quand on a battu le boss
+SceneTuto à finir+ ajoute un text d'explication
 score audessus de nuage
 audio

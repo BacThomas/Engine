@@ -159,8 +159,11 @@
     <ClCompile Include="Pause.cpp" />
     <ClCompile Include="Phase2.cpp" />
     <ClCompile Include="PlayerShoot.cpp" />
+    <ClCompile Include="PowerUp.cpp" />
     <ClCompile Include="SceneCiel.cpp" />
+    <ClCompile Include="SceneIntro.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
+    <ClCompile Include="SceneWin.cpp" />
     <ClCompile Include="Score.cpp" />
     <ClCompile Include="Scrolling.cpp" />
     <ClCompile Include="ShootEnemie.cpp" />
@@ -204,8 +207,11 @@
     <ClInclude Include="Pause.h" />
     <ClInclude Include="Phase2.h" />
     <ClInclude Include="PlayerShoot.h" />
+    <ClInclude Include="PowerUp.h" />
     <ClInclude Include="SceneCiel.h" />
+    <ClInclude Include="SceneIntro.h" />
     <ClInclude Include="SceneMenu.h" />
+    <ClInclude Include="SceneWin.h" />
     <ClInclude Include="Score.h" />
     <ClInclude Include="Scrolling.h" />
     <ClInclude Include="ShootEnemie.h" />

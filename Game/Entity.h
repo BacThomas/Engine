@@ -22,8 +22,8 @@ public:
 	Entity(float _activationCooldownMax, std::string name, int id);
 	Entity(std::string name, float _healthmax, float _damage, float _speed, float _bulletSpeed);
 
-	float GetHealth() { return health; }
 	float GetHealthMax() { return healthMax; }
+	float GetHealth() { return health; }
 	float GetDamage() { return damage; }
 	float GetSpeed() { return speed; }
 	float GetBulletSpeed() { return bulletSpeed; }
