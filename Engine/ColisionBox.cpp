@@ -23,9 +23,9 @@ void ColisionBox::Update(TimeModule* timeModule) {
 
 void ColisionBox::Render(WindowModule* windowModule)
 {
-	sf::RectangleShape rectangle(rect.size);
+	/*sf::RectangleShape rectangle(rect.size);
 	rectangle.setPosition(rect.position);
-	windowModule->GetWindow()->draw(rectangle);
+	windowModule->GetWindow()->draw(rectangle);*/
 }
 
 void ColisionBox::Destroy()

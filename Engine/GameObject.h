@@ -25,11 +25,11 @@ class GameObject
 	GetComponent fonctionne sur le meme principe*/
 private:
 	std::vector<Component*> components;
-	Transform transform;
 	int calque = 0;
 	int id = 0;
 protected:
 	std::string name;
+	Transform transform;
 public:
 	bool destroyed = false;
 	GameObject(){ }

@@ -1,6 +1,6 @@
 #pragma once
 #include "ColisionBox.h"
-class PowerUp: public ColisionBox
+class ColisionBoxPowerUp: public ColisionBox
 {
 
 	

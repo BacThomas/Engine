@@ -136,6 +136,10 @@ LevelEditeur::LevelEditeur()
 	Entity* player = new Entity("Player");
 	player->SetBulletSpeed(500);
 	player->SetScale(0.25, 0.25);
+	player->SetHealthMax(100);
+	player->Heal(100);
+	player->SetDamage(50);
+	player->SetShootCooldownMax(1);
 	ColisionBoxDefaut* colisionBoxPlayer = player->CreateComponent<ColisionBoxDefaut>();
 	ColisionBoxDefaut* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxDefaut>();
 	colisionBoxPlayer->Init({ 10,70 });

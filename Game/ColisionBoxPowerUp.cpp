@@ -1,9 +1,9 @@
-#include "PowerUp.h"
+#include "ColisionBoxPowerUp.h"
 #include "Engine.h"
 #include "Score.h"
 #include "Entity.h"
 
-void PowerUp::Collide(ColisionBox* other)
+void ColisionBoxPowerUp::Collide(ColisionBox* other)
 {
 
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
@@ -21,7 +21,7 @@ void PowerUp::Collide(ColisionBox* other)
 		
 		
 		at->SetHealthMax(at->GetHealthMax() + healthMax);
-		at->SetHealth(at->GetHealth() + health);
+		at->Heal(health);
 		at->SetBulletSpeed(at->GetBulletSpeed() + bulletSpeed);
 		at->SetShootCooldownMax(at->GetShootCooldownMax() - shootCooldownMax);
 		at->SetDamage(at->GetDamage() + damage);

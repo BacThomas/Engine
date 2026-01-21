@@ -137,6 +137,7 @@
     <ClCompile Include="Bouton.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletMovement.cpp" />
+    <ClCompile Include="ColisionBoxBoss.cpp" />
     <ClCompile Include="ColisionBoxDefaut.cpp" />
     <ClCompile Include="ColisionBoxEnnemie.cpp" />
     <ClCompile Include="ColisionBoxPlayer.cpp" />
@@ -159,7 +160,7 @@
     <ClCompile Include="Pause.cpp" />
     <ClCompile Include="Phase2.cpp" />
     <ClCompile Include="PlayerShoot.cpp" />
-    <ClCompile Include="PowerUp.cpp" />
+    <ClCompile Include="ColisionBoxPowerUp.cpp" />
     <ClCompile Include="SceneCiel.cpp" />
     <ClCompile Include="SceneIntro.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
@@ -186,6 +187,7 @@
     <ClInclude Include="Bouton.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletMovement.h" />
+    <ClInclude Include="ColisionBoxBoss.h" />
     <ClInclude Include="ColisionBoxDefaut.h" />
     <ClInclude Include="ColisionBoxEnnemie.h" />
     <ClInclude Include="ColisionBoxPlayer.h" />
@@ -207,7 +209,7 @@
     <ClInclude Include="Pause.h" />
     <ClInclude Include="Phase2.h" />
     <ClInclude Include="PlayerShoot.h" />
-    <ClInclude Include="PowerUp.h" />
+    <ClInclude Include="ColisionBoxPowerUp.h" />
     <ClInclude Include="SceneCiel.h" />
     <ClInclude Include="SceneIntro.h" />
     <ClInclude Include="SceneMenu.h" />

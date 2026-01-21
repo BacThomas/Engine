@@ -7,11 +7,12 @@
 #include <SpriteRender.h>
 #include "BulletMovement.h"
 #include "ColisionBoxDefaut.h"
+#include "Phase2.h"
 
 void BossTir::Update(TimeModule* timeModule)
 {
 	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsShooting() && it->IsActivate()) {
+	if (it->IsShooting() && it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic) {
 		it->SetShootCooldown(0);
 		Shoot();
 	}

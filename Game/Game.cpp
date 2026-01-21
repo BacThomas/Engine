@@ -33,7 +33,7 @@ int main()
     sceneModule->AddScene<SceneCiel>("SceneCiel");
     sceneModule->AddScene<SceneWin>("SceneWin");
     sceneModule->AddScene<SceneIntro>("SceneIntro");
-    sceneModule->SetMain(sceneModule->GetScene("SceneIntro"));
+    sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
     engine->Start();
     engine->Run();
     return 0;

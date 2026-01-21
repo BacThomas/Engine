@@ -1,5 +1,6 @@
 #include "BossMouve.h"
 #include "Entity.h"
+#include "Phase2.h"
 
 BossMouve::BossMouve(sf::Vector2f _objectif)
 {
@@ -9,7 +10,7 @@ BossMouve::BossMouve(sf::Vector2f _objectif)
 void BossMouve::Update(TimeModule* timeModule)
 {
 	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsActivate())
+	if (it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic)
 	{
 		sf::Vector2f direction = owner->GetPosition() - objectif;
 		float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);
