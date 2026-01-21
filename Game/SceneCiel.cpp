@@ -15,6 +15,7 @@
 #include "BossMouve.h"
 #include "ColisionBoxEnnemie.h"
 #include "BossTir.h"
+#include "Phase2.h"
 SceneCiel::SceneCiel()
 {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -57,6 +58,7 @@ SceneCiel::SceneCiel()
 	SpriteRender* spriteBoss = Boss->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165 - 18,225 - 77 }));
 	spriteBoss->rotation = 90;
 	Boss->CreateComponent<BossTir>();
+	Boss->CreateComponent<Phase2>();
 	AddGameObject(Boss, 1);
 
 

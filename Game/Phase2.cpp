@@ -50,6 +50,7 @@ void Phase2::Update(TimeModule* timeModule) {
 		{
 			playerSceneCiel->CopyAttribute(playerLevel1);
 			BossSceneCiel->CopyAttribute(BossLevel1);
+			//BossSceneCiel->GetComponent<Phase2>
 		}
 		else
 			std::cout << "probleme";
