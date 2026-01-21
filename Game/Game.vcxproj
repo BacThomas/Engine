@@ -161,6 +161,7 @@
     <ClCompile Include="PlayerShoot.cpp" />
     <ClCompile Include="PowerUp.cpp" />
     <ClCompile Include="SceneCiel.cpp" />
+    <ClCompile Include="SceneIntro.cpp" />
     <ClCompile Include="SceneMenu.cpp" />
     <ClCompile Include="SceneWin.cpp" />
     <ClCompile Include="Score.cpp" />
@@ -208,6 +209,7 @@
     <ClInclude Include="PlayerShoot.h" />
     <ClInclude Include="PowerUp.h" />
     <ClInclude Include="SceneCiel.h" />
+    <ClInclude Include="SceneIntro.h" />
     <ClInclude Include="SceneMenu.h" />
     <ClInclude Include="SceneWin.h" />
     <ClInclude Include="Score.h" />

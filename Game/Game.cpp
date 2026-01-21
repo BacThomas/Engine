@@ -8,6 +8,7 @@
 #include"GameOverScene.h"
 #include "SceneCiel.h"
 #include "SceneWin.h"
+#include "SceneIntro.h"
 int main()
 {
     /*shoot-em Up 2D
@@ -31,7 +32,8 @@ int main()
     sceneModule->AddScene<GameOverScene>("GameOver");
     sceneModule->AddScene<SceneCiel>("SceneCiel");
     sceneModule->AddScene<SceneWin>("SceneWin");
-    sceneModule->SetMain(sceneModule->GetScene("SceneMenu"));
+    sceneModule->AddScene<SceneIntro>("SceneIntro");
+    sceneModule->SetMain(sceneModule->GetScene("SceneIntro"));
     engine->Start();
     engine->Run();
     return 0;

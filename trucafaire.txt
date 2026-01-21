@@ -10,6 +10,6 @@ boss
 /transi scene1 -> sceneCiel
 /powerUp
 /relier SceneWin quand on a battu le boss
--lore("tuto")
+SceneTuto à finir+ ajoute un text d'explication
 score audessus de nuage
 audio
