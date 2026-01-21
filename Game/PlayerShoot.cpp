@@ -9,9 +9,10 @@
 #include "ColisionBoxDefaut.h"
 void PlayerShoot::Update(TimeModule* timeModule)
 {
-	shootCoolDown += timeModule->GetDeltaTime();
-	if (shootCoolDown > shootCooldownMax) {
-		shootCoolDown = 0;
+
+	Entity* it = static_cast<Entity*>(owner);
+	if (it->IsShooting()) {
+		it->SetShootCooldown(0);
 		Shoot();
 	}
 }
