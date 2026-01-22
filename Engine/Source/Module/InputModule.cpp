@@ -10,6 +10,18 @@ void InputModule::Start()
 
 void InputModule::Update() {
 	events.clear();
+	for (auto& paire : mouseUp) {
+		paire.second = false;
+	}
+	for (auto& paire : mouseDown) {
+		paire.second = false;
+	}
+	for (auto& paire : keyUp) {
+		paire.second = false;
+	}
+	for (auto& paire : keyDown) {
+		paire.second = false;
+	}
 	while (auto event = window->pollEvent())
 	{
 		events.push_back(*event);

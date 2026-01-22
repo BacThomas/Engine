@@ -133,12 +133,12 @@ LevelEditeur::LevelEditeur()
 					AddGameObject(ennemie, 1);
 				}
 				else if (type == "Boss") {
-					Entity* ennemie = new Entity(activationCooldown, "Ennemie", 2);
+					ennemie = new Entity(activationCooldown, "Boss", 2);
 					ennemie->SetBulletSpeed(1000);
 					ennemie->SetScale(1, 1);
 					ennemie->SetDamage(25);
-					ennemie->SetHealthMax(999.99999999999);
-					ennemie->Heal(999.99999999999);
+					ennemie->SetHealthMax(999);
+					ennemie->Heal(999);
 					ennemie->SetSpeed(50);
 					ennemie->SetRotation(-90);
 					ennemie->CreateComponent<BossMouve>(sf::Vector2f(400, 100));
@@ -153,8 +153,18 @@ LevelEditeur::LevelEditeur()
 
 					HUD* barreHp = new HUD(ennemie);
 					barreHp->SetPosition(5, 10);
-					barreHp->CreateComponent<BarreHP>(790.f, 10.f);
+					barreHp->CreateComponent<BarreHP>(790.f, 10.f, ressourceModule->GetFont("Arial"));
 					AddGameObject(barreHp, 3);
+				}
+				else if (type == "S1") {
+					GameObject* spawnerCloud = new GameObject("SpawnerNuage");
+					SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(activationCooldown);
+					AddGameObject(spawnerCloud, 2);
+				}
+				else if (type == "S2") {
+					GameObject* spawnerCloud = new GameObject("SpawnerNuage");
+					SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(activationCooldown);
+					AddGameObject(spawnerCloud, 2);
 				}
 			}
 		}
@@ -188,13 +198,11 @@ LevelEditeur::LevelEditeur()
 	AddGameObject(score, 3);
 	HUD* barreHp = new HUD(player);
 	barreHp->SetPosition(10, 765);
-	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
+	barreHp->CreateComponent<BarreHP>(200.f, 20.f, ressourceModule->GetFont("Arial"));
 	AddGameObject(barreHp, 3);
 
 	
-	GameObject* spawnerCloud = new GameObject("SpawnerNuage");
-	SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(10);
-	AddGameObject(spawnerCloud, 2);
+	
 
 	/*Audio* bruit = player->CreateComponent<Audio>();
 	bruit->load("explosion", "Asset/son/explosion.wav");*/

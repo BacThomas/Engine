@@ -1,4 +1,4 @@
-#include "Level1.h"
+#include "LevelTest.h"
 #include "Entity.h"
 #include "SpriteRender.h"
 #include "Components/player/InputPlayer.h"
@@ -28,7 +28,7 @@
 #include "Components/Boss/Phase2.h"
 #include "Components/Boss/ColisionBoxBoss.h"
 
-Level1::Level1() {
+LevelTest::LevelTest() {
 
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");

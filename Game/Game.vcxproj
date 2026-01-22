@@ -141,7 +141,6 @@
     <ClCompile Include="Components\BulletMovement.cpp" />
     <ClCompile Include="Components\ColisionBoxDefaut.cpp" />
     <ClCompile Include="Components\ColisionBoxPowerUp.cpp" />
-    <ClCompile Include="Components\CopieScore.cpp" />
     <ClCompile Include="Components\DestructeurCloud.cpp" />
     <ClCompile Include="Components\Ennemies\ColisionBoxEnnemie.cpp" />
     <ClCompile Include="Components\Ennemies\EnnemieMouv2.cpp" />
@@ -151,9 +150,7 @@
     <ClCompile Include="Components\FrameInvincible.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="Components\HUD.cpp" />
-    <ClCompile Include="Components\InputBoutonPlay.cpp" />
-    <ClCompile Include="Components\InputBoutonQuit.cpp" />
-    <ClCompile Include="Components\InputBoutonTest.cpp" />
+    <ClCompile Include="Components\InputBouton.cpp" />
     <ClCompile Include="Components\Player\ColisionBoxPlayer.cpp" />
     <ClCompile Include="Components\Player\InputPlayer.cpp" />
     <ClCompile Include="Components\Player\PlayerShoot.cpp" />
@@ -168,7 +165,7 @@
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Components\Boss\LaserMove.cpp" />
     <ClCompile Include="Scene\GameOverScene.cpp" />
-    <ClCompile Include="Scene\Level1.cpp" />
+    <ClCompile Include="Scene\LevelTest.cpp" />
     <ClCompile Include="Scene\LevelEditeur.cpp" />
     <ClCompile Include="Scene\Pause.cpp" />
     <ClCompile Include="Scene\SceneCiel.cpp" />
@@ -192,7 +189,6 @@
     <ClInclude Include="Components\BulletMovement.h" />
     <ClInclude Include="Components\ColisionBoxDefaut.h" />
     <ClInclude Include="Components\ColisionBoxPowerUp.h" />
-    <ClInclude Include="Components\CopieScore.h" />
     <ClInclude Include="Components\DestructeurCloud.h" />
     <ClInclude Include="Components\Ennemies\ColisionBoxEnnemie.h" />
     <ClInclude Include="Components\Ennemies\EnnemieMouve.h" />
@@ -201,9 +197,7 @@
     <ClInclude Include="Components\Ennemies\ShootEnemie.h" />
     <ClInclude Include="Components\FrameInvincible.h" />
     <ClInclude Include="Components\HUD.h" />
-    <ClInclude Include="Components\InputBoutonPlay.h" />
-    <ClInclude Include="Components\InputBoutonQuit.h" />
-    <ClInclude Include="Components\InputBoutonTest.h" />
+    <ClInclude Include="Components\InputBouton.h" />
     <ClInclude Include="Components\Player\ColisionBoxPlayer.h" />
     <ClInclude Include="Components\Player\InputPlayer.h" />
     <ClInclude Include="Components\Player\PlayerShoot.h" />
@@ -218,7 +212,7 @@
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Components\Boss\LaserMove.h" />
     <ClInclude Include="Scene\GameOverScene.h" />
-    <ClInclude Include="Scene\Level1.h" />
+    <ClInclude Include="Scene\LevelTest.h" />
     <ClInclude Include="Scene\LevelEditeur.h" />
     <ClInclude Include="Scene\Pause.h" />
     <ClInclude Include="Scene\SceneCiel.h" />

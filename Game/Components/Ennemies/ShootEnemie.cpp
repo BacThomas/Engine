@@ -10,9 +10,9 @@
 
 void ShootEnemie::Update(TimeModule* timeModule)
 {
-	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsShooting() && it->IsActivate()) {
-		it->SetShootCooldown(0);
+	Entity* ennemie = static_cast<Entity*>(owner);
+	if (ennemie->IsShooting() && ennemie->IsActivate()) {
+		ennemie->SetShootCooldown(0);
 		Shoot();
 
 	}
@@ -21,9 +21,9 @@ void ShootEnemie::Update(TimeModule* timeModule)
 void ShootEnemie::Shoot() {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-	Entity* it = static_cast<Entity*>(owner);
+	Entity* ennemie = static_cast<Entity*>(owner);
 	Bullet* bullet = new Bullet("EnnemieBullet");
-	bullet->SetOwnerBullet(*it);
+	bullet->SetOwnerBullet(*ennemie);
 	bullet->SetRotation(-90);
 	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 22,56 }));
 	spriteRender->rotation = 90;

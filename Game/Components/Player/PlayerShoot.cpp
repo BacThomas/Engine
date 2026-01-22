@@ -10,9 +10,9 @@
 void PlayerShoot::Update(TimeModule* timeModule)
 {
 
-	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsShooting()) {
-		it->SetShootCooldown(0);
+	Entity* player = static_cast<Entity*>(owner);
+	if (player->IsShooting()) {
+		player->SetShootCooldown(0);
 		Shoot();
 	}
 }
@@ -20,8 +20,8 @@ void PlayerShoot::Shoot() {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	Bullet* bullet = new Bullet("PlayerBullet");
-	Entity* it = static_cast<Entity*>(owner);
-	bullet->SetOwnerBullet(*it);
+	Entity* player = static_cast<Entity*>(owner);
+	bullet->SetOwnerBullet(*player);
 	bullet->SetRotation(90);
 	SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({305,54}, {20,56}));
 	spriteRender->rotation = -90;

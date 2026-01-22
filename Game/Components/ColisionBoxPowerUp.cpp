@@ -7,24 +7,23 @@ void ColisionBoxPowerUp::Collide(ColisionBox* other)
 {
 
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-	Entity* it = static_cast<Entity*>(owner);
-
+	
 	if (other->owner->GetName() == "Player")
 	{
-		Entity* at = static_cast<Entity*>(other->owner);
-		mainScene->DestroyObject(it);
-		Score* score = at->GetComponent<Score>();
+		Entity* player = static_cast<Entity*>(other->owner);
+		mainScene->DestroyObject(owner);
+		Score* score = player->GetComponent<Score>();
 		if (score != nullptr)
 		{
 			score->AddScore(5);
 		}
 		
 		
-		at->SetHealthMax(at->GetHealthMax() + healthMax);
-		at->Heal(health);
-		at->SetBulletSpeed(at->GetBulletSpeed() + bulletSpeed);
-		at->SetShootCooldownMax(at->GetShootCooldownMax() - shootCooldownMax);
-		at->SetDamage(at->GetDamage() + damage);
+		player->SetHealthMax(player->GetHealthMax() + healthMax);
+		player->Heal(health);
+		player->SetBulletSpeed(player->GetBulletSpeed() + bulletSpeed);
+		player->SetShootCooldownMax(player->GetShootCooldownMax() - shootCooldownMax);
+		player->SetDamage(player->GetDamage() + damage);
 	}
 
 }

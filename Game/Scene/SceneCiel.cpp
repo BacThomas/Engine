@@ -63,6 +63,11 @@ SceneCiel::SceneCiel()
 	spriteBoss->rotation = 90;
 	Boss->CreateComponent<BossTir>();
 	Boss->CreateComponent<Phase2>();
+
+	HUD* barreHpBoss = new HUD(Boss);
+	barreHpBoss->SetPosition(5, 10);
+	barreHpBoss->CreateComponent<BarreHP>(790.f, 10.f);
+	AddGameObject(barreHpBoss, 3);
 	AddGameObject(Boss, 1);
 
 

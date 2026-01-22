@@ -12,13 +12,13 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 	
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
-	Entity* it = static_cast<Entity*>(owner);
+	Entity* ennemie = static_cast<Entity*>(owner);
 
-	if(it->IsActivate())
+	if(ennemie->IsActivate())
 	{
 		if (other->owner->GetName() == "Player" && !other->owner->GetComponent<FrameInvincible>()->IsInvincible())
 		{
-			mainScene->DestroyObject(it);
+			mainScene->DestroyObject(ennemie);
 			GameObject* scoreObj = mainScene->GetGameObject("Score");
 			if(scoreObj != nullptr)
 			{
@@ -31,10 +31,10 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 
 		}
 		else if (other->owner->GetName() == "PlayerBullet") {
-			Bullet* at = static_cast<Bullet*>(other->owner);
-			it->TakeDammage(at->GetOwnerBullet().GetDamage());
-			std::cout << it->GetHealth() << std::endl;
-			if(it->GetHealth() <= 0)
+			Bullet* bullet = static_cast<Bullet*>(other->owner);
+			ennemie->TakeDammage(bullet->GetOwnerBullet().GetDamage());
+			std::cout << ennemie->GetHealth() << std::endl;
+			if(ennemie->GetHealth() <= 0)
 			{
 				if (rand() % 4 == 0) {
 					int choice = rand()%4;
@@ -85,7 +85,7 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 						damage->SetPosition(owner->GetPosition().x, owner->GetPosition().y);
 					}
 				}
-				mainScene->DestroyObject(it);
+				mainScene->DestroyObject(ennemie);
 				GameObject* scoreObj = mainScene->GetGameObject("Score");
 				if (scoreObj != nullptr)
 				{

@@ -1,8 +1,8 @@
 #pragma once
 #include "Scene.h"
-class Level1 : public Scene
+class LevelTest : public Scene
 {
 public:
-	Level1();
+	LevelTest();
 };
 

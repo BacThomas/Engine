@@ -6,6 +6,9 @@
 #include "SpriteRender.h"
 #include "Components/SpawnerGrandeEtoile.h"
 #include "Components/SpawnerPetiteEtoile.h"
+#include <Components/Bouton.h>
+#include <Components/InputBouton.h>
+#include <Components/Text.h>
 
 SceneWin::SceneWin()
 {
@@ -27,6 +30,27 @@ SceneWin::SceneWin()
 	AddGameObject(texture, 3);
 	SpriteRender* Texture = texture->CreateComponent< SpriteRender>(ressourceModule->GetTexture("Win"), sf::IntRect({0,0},{500,500}));
 	texture->SetPosition(400, 350);
+
+	GameObject* bouton2 = new GameObject("Menu");
+	Bouton* square2 = bouton2->CreateComponent<Bouton>();
+	bouton2->SetPosition(400, 400);
+	square2->Init(80, 40);
+	InputBouton* input2 = bouton2->CreateComponent<InputBouton>();
+	GameObject* bouton1 = new GameObject("Quit");
+	Bouton* square1 = bouton1->CreateComponent<Bouton>();
+	bouton1->SetPosition(400, 450);
+	square1->Init(80, 40);
+	InputBouton* input1 = bouton1->CreateComponent<InputBouton>();
+
+	Text* text2 = bouton2->CreateComponent<Text>();
+	text2->LoadFont("Asset/font/light-arial.ttf");
+	text2->Init("play", -15, -18);
+	Text* text1 = bouton1->CreateComponent<Text>();
+	text1->SetOwner(bouton1);
+	text1->LoadFont("Asset/font/light-arial.ttf");
+	text1->Init("quit", -15, -18);
+	GameObject* score = new GameObject();
+	Score* scoring = score->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
 
 	GameObject* spawnerGrandeEtoile = new GameObject("SpawnerEtoile");
 	spawnerGrandeEtoile->CreateComponent<SpawnerGrandeEtoile>(10);

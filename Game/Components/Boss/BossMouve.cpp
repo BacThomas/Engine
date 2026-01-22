@@ -9,8 +9,8 @@ BossMouve::BossMouve(sf::Vector2f _objectif)
 
 void BossMouve::Update(TimeModule* timeModule)
 {
-	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic)
+	Entity* boss = static_cast<Entity*>(owner);
+	if (boss->IsActivate() && !owner->GetComponent<Phase2>()->cinematic)
 	{
 		sf::Vector2f direction = owner->GetPosition() - objectif;
 		float distance = std::sqrt(direction.x * direction.x + direction.y * direction.y);
@@ -44,7 +44,7 @@ void BossMouve::Update(TimeModule* timeModule)
 				owner->SetRotation(desiredAngle);
 			}
 		}
-		MoveForward(timeModule, it->GetSpeed());
+		MoveForward(timeModule, boss->GetSpeed());
 	}
 }
 

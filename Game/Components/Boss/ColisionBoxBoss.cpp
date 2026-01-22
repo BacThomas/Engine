@@ -6,22 +6,35 @@
 #include "Components/ColisionBoxPowerUp.h"
 #include <RessourceModule.h>
 #include "Phase2.h"
+#include <Components/Scrolling.h>
 
 void ColisionBoxBoss::Collide(ColisionBox* other)
 {
 	SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
-	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic)
+	Entity* boss = static_cast<Entity*>(owner);
+	if (boss->IsActivate() && !owner->GetComponent<Phase2>()->cinematic)
 	{
 		if (other->owner->GetName() == "PlayerBullet") {
-			Bullet* at = static_cast<Bullet*>(other->owner);
-			it->TakeDammage(at->GetOwnerBullet().GetDamage());
-			sceneModule->GetMainScene()->DestroyObject(at);
-			if (it->GetHealth() <= 0)
+			Bullet* bullet = static_cast<Bullet*>(other->owner);
+			boss->TakeDammage(bullet->GetOwnerBullet().GetDamage());
+			sceneModule->GetMainScene()->DestroyObject(bullet);
+			if (boss->GetHealth() <= 0)
 			{
-				sceneModule->GetMainScene()->DestroyObject(it);
+				sceneModule->GetMainScene()->DestroyObject(boss);
 				sceneModule->SetMain(sceneModule->GetScene("SceneWin"));
+			}
+			if (rand() % 8 == 0) {
+				std::cout << "heal" << std::endl;
+				GameObject* heal = new GameObject();
+				heal->SetScale(0.8, 0.8);
+				SpriteRender* spriteHeal = heal->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Heal"), sf::IntRect({ 0,0 }, { 68,68 }));
+				ColisionBoxPowerUp* powerHeal = heal->CreateComponent<ColisionBoxPowerUp>();
+				heal->CreateComponent<Scrolling>(1.10,20);
+				powerHeal->Init({ 68 * 0.8,68 * 0.8 });
+				powerHeal->health = 15;
+				heal->SetPosition(owner->GetPosition().x, owner->GetPosition().y);
+				sceneModule->GetMainScene()->AddGameObject(heal, 1);
 			}
 
 		}

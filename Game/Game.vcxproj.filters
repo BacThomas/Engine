@@ -18,7 +18,7 @@
     <ClCompile Include="Scene\GameOverScene.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Scene\Level1.cpp">
+    <ClCompile Include="Scene\LevelTest.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Scene\LevelEditeur.cpp">
@@ -54,9 +54,6 @@
     <ClCompile Include="Components\ColisionBoxPowerUp.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Components\CopieScore.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Components\DestructeurCloud.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
@@ -69,13 +66,7 @@
     <ClCompile Include="Components\HUD.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Components\InputBoutonPlay.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Components\InputBoutonQuit.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Components\InputBoutonTest.cpp">
+    <ClCompile Include="Components\InputBouton.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Components\Score.cpp">
@@ -152,7 +143,7 @@
     <ClInclude Include="Scene\GameOverScene.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Scene\Level1.h">
+    <ClInclude Include="Scene\LevelTest.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="Scene\LevelEditeur.h">
@@ -188,9 +179,6 @@
     <ClInclude Include="Components\ColisionBoxPowerUp.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Components\CopieScore.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Components\DestructeurCloud.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
@@ -200,13 +188,7 @@
     <ClInclude Include="Components\HUD.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Components\InputBoutonPlay.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Components\InputBoutonQuit.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Components\InputBoutonTest.h">
+    <ClInclude Include="Components\InputBouton.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="Components\Score.h">

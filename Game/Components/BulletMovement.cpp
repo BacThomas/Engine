@@ -17,17 +17,17 @@ BulletMovement::BulletMovement(float offsetX, float offsetY)
 
 void BulletMovement::Start()
 {
-	Bullet* it = static_cast<Bullet*>(owner);
-	owner->SetPosition(it->GetOwnerBullet().GetPosition().x + offset_x, it->GetOwnerBullet().GetPosition().y + offset_y);
+	Bullet* bullet = static_cast<Bullet*>(owner);
+	owner->SetPosition(bullet->GetOwnerBullet().GetPosition().x + offset_x, bullet->GetOwnerBullet().GetPosition().y + offset_y);
 }
 
 void BulletMovement::Update(TimeModule* timeModule)
 {
-	Bullet* it = static_cast<Bullet*>(owner);
+	Bullet* bullet = static_cast<Bullet*>(owner);
 	float angle = owner->GetRotation();
 	float rad = angle * 3.14159265f / 180.f;
 	sf::Vector2f direction(std::cos(rad), std::sin(rad));
-	owner->SetPosition(owner->GetPosition().x - direction.x * it->GetOwnerBullet().GetBulletSpeed() * timeModule->GetDeltaTime(), owner->GetPosition().y - direction.y * it->GetOwnerBullet().GetBulletSpeed() * timeModule->GetDeltaTime());
+	owner->SetPosition(owner->GetPosition().x - direction.x * bullet->GetOwnerBullet().GetBulletSpeed() * timeModule->GetDeltaTime(), owner->GetPosition().y - direction.y * bullet->GetOwnerBullet().GetBulletSpeed() * timeModule->GetDeltaTime());
 	if (owner->GetPosition().y < -50 || owner->GetPosition().y > 850 || owner->GetPosition().x < -50 || owner->GetPosition().x > 850) {
 		Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 		mainScene->DestroyObject(owner);

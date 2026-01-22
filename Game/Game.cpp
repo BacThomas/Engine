@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "Engine.h"
 #include "SceneModule.h"
-#include "Scene/level1.h"
+#include "Scene/levelTest.h"
 #include "Scene/SceneMenu.h"
 #include "Scene/Pause.h"
 #include "Scene/LevelEditeur.h"
@@ -26,7 +26,7 @@ int main()
     SceneModule* sceneModule = moduleManger->GetModule<SceneModule>();
 
     sceneModule->AddScene<SceneMenu>("SceneMenu");
-    sceneModule->AddScene<Level1>("Level1");
+    sceneModule->AddScene<LevelTest>("LevelTest");
     sceneModule->AddScene <Pause>("Pause");
     sceneModule->AddScene<LevelEditeur>("LevelEditeur");
     sceneModule->AddScene<GameOverScene>("GameOver");

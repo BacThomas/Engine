@@ -2,8 +2,7 @@
 #include "Components/Bouton.h"
 #include "Components/Text.h"
 #include "SpriteRender.h"
-#include "Components/InputBoutonPlay.h"
-#include "Components/InputBoutonQuit.h"
+#include "Components/InputBouton.h"
 
 GameOverScene::GameOverScene() {
 	GameObject* Background = new GameObject();
@@ -12,16 +11,16 @@ GameOverScene::GameOverScene() {
 	Texturebackgroud->SetTextureRect(sf::IntRect ({ 0, 0 },{3200,2560}));
 	Background->SetScale(0.4, 0.4);
 
-	GameObject* bouton2 = new GameObject();
+	GameObject* bouton2 = new GameObject("Menu");
 	Bouton* square2 = bouton2->CreateComponent<Bouton>();
 	bouton2->SetPosition(350, 500);
 	square2->Init(80, 40);
-	InputBoutonPlay* input2 = bouton2->CreateComponent<InputBoutonPlay>();
-	GameObject* bouton1 = new GameObject();
+	InputBouton* input2 = bouton2->CreateComponent<InputBouton>();
+	GameObject* bouton1 = new GameObject("Quit");
 	Bouton* square1 = bouton1->CreateComponent<Bouton>();
 	bouton1->SetPosition(450, 500);
 	square1->Init(80, 40);
-	InputBoutonQuit* input1 = bouton1->CreateComponent<InputBoutonQuit>();
+	InputBouton* input1 = bouton1->CreateComponent<InputBouton>();
 	AddCalque();
 	gameObjects[0].push_back(Background);
 	gameObjects[0].push_back(bouton2);

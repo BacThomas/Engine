@@ -3,6 +3,6 @@
 
 void TimerUpdater::Update(TimeModule* timeModule)
 {
-	Entity* it = static_cast<Entity*>(owner);
-	it->AddTime(timeModule->GetDeltaTime());
+	Entity* entity = static_cast<Entity*>(owner);
+	entity->AddTime(timeModule->GetDeltaTime());
 }

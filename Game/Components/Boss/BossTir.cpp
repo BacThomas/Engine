@@ -17,9 +17,9 @@ void BossTir::Start()
 
 void BossTir::Update(TimeModule* timeModule)
 {
-	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsShooting() && it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic) {
-		it->SetShootCooldown(0);
+	Entity* boss = static_cast<Entity*>(owner);
+	if (boss->IsShooting() && boss->IsActivate() && !owner->GetComponent<Phase2>()->cinematic) {
+		boss->SetShootCooldown(0);
 		if (owner->GetComponent<Phase2>()->changed) {
 			
 			Shoot(50, 0);
@@ -39,10 +39,10 @@ void BossTir::Update(TimeModule* timeModule)
 void BossTir::Shoot(float pos_x,float pos_y) {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-	Entity* it = static_cast<Entity*>(owner);
+	Entity* boss = static_cast<Entity*>(owner);
 	if (rand() % 5 != 0) {
 		Bullet* bullet = new Bullet("EnnemieBullet");
-		bullet->SetOwnerBullet(*it);
+		bullet->SetOwnerBullet(*boss);
 		bullet->SetRotation(-90);
 		SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 22,56 }));
 		spriteRender->rotation = 90;
@@ -55,7 +55,7 @@ void BossTir::Shoot(float pos_x,float pos_y) {
 		for (int i = 0; i < 3; i++)
 		{
 			Bullet* bullet = new Bullet("EnnemieBullet");
-			bullet->SetOwnerBullet(*it);
+			bullet->SetOwnerBullet(*boss);
 			bullet->SetRotation(bullet->GetOwnerBullet().GetRotation() - (30 - 30 * i));
 			SpriteRender* spriteRender1 = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 22,56 }));
 			spriteRender1->rotation = 90;
@@ -71,14 +71,13 @@ void BossTir::ShootLaser()
 {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
-	Entity* it = static_cast<Entity*>(owner);
+	Entity* boss = static_cast<Entity*>(owner);
 	Bullet* laser = new Bullet("EnnemieBullet");
-	laser->SetOwnerBullet(*it);
+	laser->SetOwnerBullet(*boss);
 	laser->SetPosition(player->GetPosition().x,100);
 	SpriteRender* spriteRender1 = laser->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 58,42 }, { 76,0 }));
 	ColisionBoxDefaut* colision = laser->CreateComponent<ColisionBoxDefaut>();
 	colision->Init({ 76,0 });
 	laser->CreateComponent<LaserMove>();
 	mainScene->AddGameObject(laser, 1);
-	std::cout << "fuego" << std::endl;
 }
