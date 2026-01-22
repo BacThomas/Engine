@@ -137,8 +137,8 @@ LevelEditeur::LevelEditeur()
 					ennemie->SetBulletSpeed(1000);
 					ennemie->SetScale(1, 1);
 					ennemie->SetDamage(30);
-					ennemie->SetHealthMax(249.9);
-					ennemie->Heal(249.9);
+					ennemie->SetHealthMax(999.99999999999);
+					ennemie->Heal(999.99999999999);
 					ennemie->SetSpeed(40);
 					ennemie->SetRotation(-90);
 					ennemie->CreateComponent<BossMouve>(sf::Vector2f(400, 100));
@@ -150,6 +150,11 @@ LevelEditeur::LevelEditeur()
 					ennemie->CreateComponent<BossTir>();
 					ennemie->CreateComponent<Phase2>();
 					AddGameObject(ennemie, 1);
+
+					HUD* barreHp = new HUD(ennemie);
+					barreHp->SetPosition(5, 10);
+					barreHp->CreateComponent<BarreHP>(790.f, 10.f);
+					AddGameObject(barreHp, 3);
 				}
 			}
 		}
@@ -160,14 +165,6 @@ LevelEditeur::LevelEditeur()
 
 	fichier.close(); // fermeture du fichier
 
-	// boss map pour phase 2
-
-	/* GameObject* Background2 = new GameObject();
-	gameObjects.push_back(Background2);
-	SpriteRender* Texturebackgroud2 = Background2->CreateComponent< SpriteRender>();
-	Texturebackgroud2->LoadTexture("Asset/image/ciel.png");
-	Background2->SetPosition(400, 400);
-	Background2->SetScale(2.3, 2.4);*/
 
 	Entity* player = new Entity("Player",1);
 	player->SetBulletSpeed(500);
