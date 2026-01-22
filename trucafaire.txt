@@ -11,7 +11,7 @@ ce qui faut faire
 //powerUp
 //relier SceneWin quand on a battu le boss
 SceneTuto à finir+ ajoute un text d'explication
-score au dessus de nuage
+//score au dessus de nuage
 audio
 
 

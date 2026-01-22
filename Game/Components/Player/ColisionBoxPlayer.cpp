@@ -17,8 +17,15 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 		
 		if (other->owner->GetName() == "Obstacle") {
 
-			Score* score = owner->GetComponent<Score>();
-			score->AddScore(-100);
+			GameObject* scoreObj = sceneModule->GetMainScene()->GetGameObject("Score");
+			if (scoreObj != nullptr)
+			{
+				Score* score = scoreObj->GetComponent<Score>();
+				if (score != nullptr)
+				{
+					score->AddScore(100);
+				}
+			}
 			invincible->SwitchIsInvincible();
 			invincible->Setinvincible(3);
 		}

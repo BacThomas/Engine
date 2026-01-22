@@ -42,8 +42,11 @@ SceneCiel::SceneCiel()
 	colisionBoxPlayer2->Init({ 60,10 });
 	player->CreateComponent<FrameInvincible>();
 	player->CreateComponent<PlayerShoot>();
-	player->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
 	AddGameObject(player, 1);
+
+	GameObject* score = new GameObject("Score", 3);
+	score->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
+	AddGameObject(score, 3);
 
 	HUD* barreHp = new HUD(player);
 	barreHp->SetPosition(10, 785);
