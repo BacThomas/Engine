@@ -15,7 +15,10 @@
 #include "EnnemieMouve2.h"
 #include "ColisionBoxEnnemie.h"
 #include "EnnemieTir2.h"
-
+#include "ColisionBoxPlayer.h"
+#include "HUD.h"
+#include "BarreHP.h"
+#include "FrameInvincible.h"
 LevelEditeur::LevelEditeur()
 {
 	srand(time(NULL));
@@ -23,6 +26,7 @@ LevelEditeur::LevelEditeur()
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
 	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
 	sf::Vector2f lst_pos[] = { {100,-200},{700,-200},{-200,300},{900,300} };
+	AddCalque();
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -138,18 +142,22 @@ LevelEditeur::LevelEditeur()
 	player->SetScale(0.25, 0.25);
 	player->SetHealthMax(100);
 	player->Heal(100);
-	player->SetDamage(50);
+	player->SetDamage(10);
 	player->SetShootCooldownMax(1);
-	ColisionBoxDefaut* colisionBoxPlayer = player->CreateComponent<ColisionBoxDefaut>();
-	ColisionBoxDefaut* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxDefaut>();
+	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 10,70 });
 	colisionBoxPlayer2->Init({ 60,10 });
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
+	player->CreateComponent<FrameInvincible>();
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	AddGameObject(player, 1);
 
-	
+	HUD* barreHp = new HUD(player);
+	barreHp->SetPosition(10, 765);
+	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
+	AddGameObject(barreHp, 3);
 
 	
 	GameObject* spawnerCloud = new GameObject("SpawnerNuage");
