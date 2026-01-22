@@ -1,9 +1,9 @@
 #include "ColisionBoxEnnemie.h"
 #include "Bullet.h"
 #include "Engine.h"
-#include "Score.h"
+#include "Components/Score.h"
 #include <SpriteRender.h>
-#include "ColisionBoxPowerUp.h"
+#include "Components/ColisionBoxPowerUp.h"
 #include <RessourceModule.h>
 
 void ColisionBoxEnnemie::Collide(ColisionBox* other)

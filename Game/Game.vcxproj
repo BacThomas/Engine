@@ -103,7 +103,7 @@
       <PreprocessorDefinitions>SFML_STATIC;DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -121,7 +121,7 @@
       <PreprocessorDefinitions>SFML_STATIC;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir);$(SolutionDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -131,49 +131,50 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="BarreHP.cpp" />
-    <ClCompile Include="BossMouve.cpp" />
-    <ClCompile Include="BossTir.cpp" />
-    <ClCompile Include="Bouton.cpp" />
     <ClCompile Include="Bullet.cpp" />
-    <ClCompile Include="BulletMovement.cpp" />
-    <ClCompile Include="ColisionBoxBoss.cpp" />
-    <ClCompile Include="ColisionBoxDefaut.cpp" />
-    <ClCompile Include="ColisionBoxEnnemie.cpp" />
-    <ClCompile Include="ColisionBoxPlayer.cpp" />
-    <ClCompile Include="CopieScore.cpp" />
-    <ClCompile Include="DestructeurCloud.cpp" />
-    <ClCompile Include="EnnemieMouv2.cpp" />
-    <ClCompile Include="EnnemieMouve.cpp" />
-    <ClCompile Include="EnnemieTir2.cpp" />
-    <ClCompile Include="Entity.cpp" />
-    <ClCompile Include="FrameInvincible.cpp" />
+    <ClCompile Include="Components\BarreHP.cpp" />
+    <ClCompile Include="Components\Boss\BossMouve.cpp" />
+    <ClCompile Include="Components\Boss\BossTir.cpp" />
+    <ClCompile Include="Components\Boss\ColisionBoxBoss.cpp" />
+    <ClCompile Include="Components\Boss\Phase2.cpp" />
+    <ClCompile Include="Components\Bouton.cpp" />
+    <ClCompile Include="Components\BulletMovement.cpp" />
+    <ClCompile Include="Components\ColisionBoxDefaut.cpp" />
+    <ClCompile Include="Components\ColisionBoxPowerUp.cpp" />
+    <ClCompile Include="Components\CopieScore.cpp" />
+    <ClCompile Include="Components\DestructeurCloud.cpp" />
+    <ClCompile Include="Components\Ennemies\ColisionBoxEnnemie.cpp" />
+    <ClCompile Include="Components\Ennemies\EnnemieMouv2.cpp" />
+    <ClCompile Include="Components\Ennemies\EnnemieMouve.cpp" />
+    <ClCompile Include="Components\Ennemies\EnnemieTir2.cpp" />
+    <ClCompile Include="Components\Ennemies\ShootEnemie.cpp" />
+    <ClCompile Include="Components\FrameInvincible.cpp" />
     <ClCompile Include="Game.cpp" />
-    <ClCompile Include="GameOverScene.cpp" />
-    <ClCompile Include="HUD.cpp" />
-    <ClCompile Include="InputBoutonPlay.cpp" />
-    <ClCompile Include="InputBoutonQuit.cpp" />
-    <ClCompile Include="InputBoutonTest.cpp" />
-    <ClCompile Include="InputPlayer.cpp" />
-    <ClCompile Include="Level1.cpp" />
+    <ClCompile Include="Components\HUD.cpp" />
+    <ClCompile Include="Components\InputBoutonPlay.cpp" />
+    <ClCompile Include="Components\InputBoutonQuit.cpp" />
+    <ClCompile Include="Components\InputBoutonTest.cpp" />
+    <ClCompile Include="Components\Player\ColisionBoxPlayer.cpp" />
+    <ClCompile Include="Components\Player\InputPlayer.cpp" />
+    <ClCompile Include="Components\Player\PlayerShoot.cpp" />
+    <ClCompile Include="Components\Score.cpp" />
+    <ClCompile Include="Components\Scrolling.cpp" />
+    <ClCompile Include="Components\SpawnerCochon.cpp" />
+    <ClCompile Include="Components\SpawnerGrandeEtoile.cpp" />
+    <ClCompile Include="Components\SpawnerNuage.cpp" />
+    <ClCompile Include="Components\SpawnerPetiteEtoile.cpp" />
+    <ClCompile Include="Components\Text.cpp" />
+    <ClCompile Include="Components\TimerUpdater.cpp" />
+    <ClCompile Include="Entity.cpp" />
     <ClCompile Include="LevelEditeur.cpp" />
-    <ClCompile Include="Pause.cpp" />
-    <ClCompile Include="Phase2.cpp" />
-    <ClCompile Include="PlayerShoot.cpp" />
-    <ClCompile Include="ColisionBoxPowerUp.cpp" />
-    <ClCompile Include="SceneCiel.cpp" />
-    <ClCompile Include="SceneIntro.cpp" />
-    <ClCompile Include="SceneMenu.cpp" />
-    <ClCompile Include="SceneWin.cpp" />
-    <ClCompile Include="Score.cpp" />
-    <ClCompile Include="Scrolling.cpp" />
-    <ClCompile Include="ShootEnemie.cpp" />
-    <ClCompile Include="SpawnerCochon.cpp" />
-    <ClCompile Include="SpawnerGrandeEtoile.cpp" />
-    <ClCompile Include="SpawnerNuage.cpp" />
-    <ClCompile Include="SpawnerPetiteEtoile.cpp" />
-    <ClCompile Include="Text.cpp" />
-    <ClCompile Include="TimerUpdater.cpp" />
+    <ClCompile Include="Scene\GameOverScene.cpp" />
+    <ClCompile Include="Scene\Level1.cpp" />
+    <ClCompile Include="Scene\LevelEditeur.cpp" />
+    <ClCompile Include="Scene\Pause.cpp" />
+    <ClCompile Include="Scene\SceneCiel.cpp" />
+    <ClCompile Include="Scene\SceneIntro.cpp" />
+    <ClCompile Include="Scene\SceneMenu.cpp" />
+    <ClCompile Include="Scene\SceneWin.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Engine\Engine.vcxproj">
@@ -181,48 +182,48 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BarreHP.h" />
-    <ClInclude Include="BossMouve.h" />
-    <ClInclude Include="BossTir.h" />
-    <ClInclude Include="Bouton.h" />
     <ClInclude Include="Bullet.h" />
-    <ClInclude Include="BulletMovement.h" />
-    <ClInclude Include="ColisionBoxBoss.h" />
-    <ClInclude Include="ColisionBoxDefaut.h" />
-    <ClInclude Include="ColisionBoxEnnemie.h" />
-    <ClInclude Include="ColisionBoxPlayer.h" />
-    <ClInclude Include="CopieScore.h" />
-    <ClInclude Include="DestructeurCloud.h" />
-    <ClInclude Include="EnnemieMouve2.h" />
-    <ClInclude Include="EnnemieMouve.h" />
-    <ClInclude Include="EnnemieTir2.h" />
+    <ClInclude Include="Components\BarreHP.h" />
+    <ClInclude Include="Components\Boss\BossMouve.h" />
+    <ClInclude Include="Components\Boss\BossTir.h" />
+    <ClInclude Include="Components\Boss\ColisionBoxBoss.h" />
+    <ClInclude Include="Components\Boss\Phase2.h" />
+    <ClInclude Include="Components\Bouton.h" />
+    <ClInclude Include="Components\BulletMovement.h" />
+    <ClInclude Include="Components\ColisionBoxDefaut.h" />
+    <ClInclude Include="Components\ColisionBoxPowerUp.h" />
+    <ClInclude Include="Components\CopieScore.h" />
+    <ClInclude Include="Components\DestructeurCloud.h" />
+    <ClInclude Include="Components\Ennemies\ColisionBoxEnnemie.h" />
+    <ClInclude Include="Components\Ennemies\EnnemieMouve.h" />
+    <ClInclude Include="Components\Ennemies\EnnemieMouve2.h" />
+    <ClInclude Include="Components\Ennemies\EnnemieTir2.h" />
+    <ClInclude Include="Components\Ennemies\ShootEnemie.h" />
+    <ClInclude Include="Components\FrameInvincible.h" />
+    <ClInclude Include="Components\HUD.h" />
+    <ClInclude Include="Components\InputBoutonPlay.h" />
+    <ClInclude Include="Components\InputBoutonQuit.h" />
+    <ClInclude Include="Components\InputBoutonTest.h" />
+    <ClInclude Include="Components\Player\ColisionBoxPlayer.h" />
+    <ClInclude Include="Components\Player\InputPlayer.h" />
+    <ClInclude Include="Components\Player\PlayerShoot.h" />
+    <ClInclude Include="Components\Score.h" />
+    <ClInclude Include="Components\Scrolling.h" />
+    <ClInclude Include="Components\SpawnerCochon.h" />
+    <ClInclude Include="Components\SpawnerGrandeEtoile.h" />
+    <ClInclude Include="Components\SpawnerNuage.h" />
+    <ClInclude Include="Components\SpawnerPetiteEtoile.h" />
+    <ClInclude Include="Components\Text.h" />
+    <ClInclude Include="Components\TimerUpdater.h" />
     <ClInclude Include="Entity.h" />
-    <ClInclude Include="FrameInvincible.h" />
-    <ClInclude Include="GameOverScene.h" />
-    <ClInclude Include="HUD.h" />
-    <ClInclude Include="InputBoutonPlay.h" />
-    <ClInclude Include="InputBoutonQuit.h" />
-    <ClInclude Include="InputBoutonTest.h" />
-    <ClInclude Include="InputPlayer.h" />
-    <ClInclude Include="Level1.h" />
-    <ClInclude Include="LevelEditeur.h" />
-    <ClInclude Include="Pause.h" />
-    <ClInclude Include="Phase2.h" />
-    <ClInclude Include="PlayerShoot.h" />
-    <ClInclude Include="ColisionBoxPowerUp.h" />
-    <ClInclude Include="SceneCiel.h" />
-    <ClInclude Include="SceneIntro.h" />
-    <ClInclude Include="SceneMenu.h" />
-    <ClInclude Include="SceneWin.h" />
-    <ClInclude Include="Score.h" />
-    <ClInclude Include="Scrolling.h" />
-    <ClInclude Include="ShootEnemie.h" />
-    <ClInclude Include="SpawnerCochon.h" />
-    <ClInclude Include="SpawnerGrandeEtoile.h" />
-    <ClInclude Include="SpawnerNuage.h" />
-    <ClInclude Include="SpawnerPetiteEtoile.h" />
-    <ClInclude Include="Text.h" />
-    <ClInclude Include="TimerUpdater.h" />
+    <ClInclude Include="Scene\GameOverScene.h" />
+    <ClInclude Include="Scene\Level1.h" />
+    <ClInclude Include="Scene\LevelEditeur.h" />
+    <ClInclude Include="Scene\Pause.h" />
+    <ClInclude Include="Scene\SceneCiel.h" />
+    <ClInclude Include="Scene\SceneIntro.h" />
+    <ClInclude Include="Scene\SceneMenu.h" />
+    <ClInclude Include="Scene\SceneWin.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

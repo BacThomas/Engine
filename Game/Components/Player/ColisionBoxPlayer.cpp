@@ -1,6 +1,6 @@
 #include "ColisionBoxPlayer.h"
-#include "FrameInvincible.h"
-#include "Score.h"
+#include "Components/FrameInvincible.h"
+#include "Components/Score.h"
 #include "Entity.h"
 #include "Bullet.h"
 #include <Engine.h>

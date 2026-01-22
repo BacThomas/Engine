@@ -1,9 +1,9 @@
 #include "Pause.h"
-#include "Bouton.h"
-#include "Text.h"
-#include "InputBoutonPlay.h"
-#include "InputBoutonQuit.h"
-#include "Score.h"
+#include "Components/Bouton.h"
+#include "Components/Text.h"
+#include "Components/InputBoutonPlay.h"
+#include "Components/InputBoutonQuit.h"
+#include "Components/Score.h"
 #include <RessourceModule.h>
 #include <Engine.h>
 

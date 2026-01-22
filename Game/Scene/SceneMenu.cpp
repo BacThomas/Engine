@@ -1,10 +1,10 @@
 #include "SceneMenu.h"
-#include "Bouton.h"
-#include "Text.h"
+#include "Components/Bouton.h"
+#include "Components/Text.h"
 #include "SpriteRender.h"
-#include "InputBoutonPlay.h"
-#include "InputBoutonQuit.h"
-#include "InputBoutonTest.h"
+#include "Components/InputBoutonPlay.h"
+#include "Components/InputBoutonQuit.h"
+#include "Components/InputBoutonTest.h"
 #include <fstream>
 SceneMenu::SceneMenu() {
 	

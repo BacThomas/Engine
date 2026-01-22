@@ -5,8 +5,8 @@
 #include <SceneModule.h>
 #include "Bullet.h"
 #include <SpriteRender.h>
-#include "BulletMovement.h"
-#include "ColisionBoxDefaut.h"
+#include "Components/BulletMovement.h"
+#include "Components/ColisionBoxDefaut.h"
 #include "Phase2.h"
 
 void BossTir::Update(TimeModule* timeModule)

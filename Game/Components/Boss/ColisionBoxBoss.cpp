@@ -1,9 +1,9 @@
 #include "ColisionBoxBoss.h"
 #include "Bullet.h"
 #include "Engine.h"
-#include "Score.h"
+#include "Components/Score.h"
 #include <SpriteRender.h>
-#include "ColisionBoxPowerUp.h"
+#include "Components/ColisionBoxPowerUp.h"
 #include <RessourceModule.h>
 #include "Phase2.h"
 

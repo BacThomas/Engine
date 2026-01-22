@@ -1,9 +1,9 @@
 #include "GameOverScene.h"
-#include "Bouton.h"
-#include "Text.h"
+#include "Components/Bouton.h"
+#include "Components/Text.h"
 #include "SpriteRender.h"
-#include "InputBoutonPlay.h"
-#include "InputBoutonQuit.h"
+#include "Components/InputBoutonPlay.h"
+#include "Components/InputBoutonQuit.h"
 
 GameOverScene::GameOverScene() {
 	GameObject* Background = new GameObject();

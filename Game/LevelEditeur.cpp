@@ -1,0 +1,171 @@
+#include "Scene/LevelEditeur.h"
+#include "Entity.h"
+#include "SpriteRender.h"
+#include "Components/Player/InputPlayer.h"
+#include "Components/ColisionBoxDefaut.h"
+#include "Components/Player/PlayerShoot.h"
+#include "Components/Ennemies/ShootEnemie.h"
+#include "Audio.h"
+#include "Components/Scrolling.h"
+#include "Components/SpawnerNuage.h"
+#include "RessourceModule.h"
+#include "Engine.h"
+#include "Components/Ennemies/EnnemieMouve.h"
+#include <fstream>
+#include "Components/Ennemies/EnnemieMouve2.h"
+#include "Components/Ennemies/ColisionBoxEnnemie.h"
+#include "Components/Ennemies/EnnemieTir2.h"
+#include "Components/Player/ColisionBoxPlayer.h"
+#include "Components/HUD.h"
+#include "Components/BarreHP.h"
+#include "Components/FrameInvincible.h"
+#include "Components/Score.h"
+LevelEditeur::LevelEditeur()
+{
+	srand(time(NULL));
+	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
+	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
+	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
+	sf::Vector2f lst_pos[] = { {100,-200},{700,-200},{-200,300},{900,300} };
+	AddCalque();
+	AddCalque();
+	AddCalque();
+	AddCalque();
+	GameObject* Background = new GameObject();
+	gameObjects[0].push_back(Background);
+	SpriteRender* Texturebackgroud = Background->CreateComponent< SpriteRender>();
+	Texturebackgroud->LoadTexture("Asset/image/chemin.png");
+	Background->SetPosition(0, -2000);
+	Background->SetScale(8.4, 6);
+	Scrolling* scrolling = Background->CreateComponent<Scrolling>(1,20);
+	std::ifstream fichier("Asset/Test.txt");
+	if (!fichier) { // vérifier si le fichier s'est bien ouvert
+		std::cerr << "Erreur : impossible d'ouvrir le fichier." << std::endl;
+	}
+
+	std::string mot;
+	float activationCooldown;
+	int nb_ennemie;
+	int k;
+	float rotation;
+	float rotation_offset;
+	Entity* ennemie;
+	while (fichier >> mot) {
+
+		fichier >> activationCooldown;
+		fichier >> nb_ennemie;
+		for (int i = 0; i <= nb_ennemie; i++) {
+			k = rand() % 4;
+			if (k <= 1)
+			{
+				rotation = -90;
+			}
+			else if (k == 2)
+			{
+				rotation = 180;
+			}
+			else
+			{
+				rotation = 0;
+			}
+			if (mot == "E1") {
+				ennemie = new Entity(activationCooldown + i, "Ennemie");
+				ennemie->SetBulletSpeed(500);
+				ennemie->SetScale(1, 1);
+				ennemie->SetDamage(15);
+				ennemie->SetHealthMax(30);
+				ennemie->Heal(30);
+				ennemie->SetSpeed(40);
+				ennemie->SetRotation(rotation);
+				EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
+				ColisionBoxEnnemie* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxEnnemie>();
+				colisionBoxEnemie1->Init({ 102,88 });
+				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
+				SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
+				spriteEnemie->rotation = -90;
+				ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
+				AddGameObject(ennemie, 1);
+
+			}
+			else if (mot == "E2") {
+				ennemie = new Entity(activationCooldown + i, "Ennemie");
+				ennemie->SetBulletSpeed(500);
+				ennemie->SetScale(1, 1);
+				ennemie->SetDamage(14);
+				ennemie->SetHealthMax(45);
+				ennemie->Heal(45);
+				ennemie->SetSpeed(30);
+				ennemie->SetRotation(rotation);
+				EnnemieMouve2* ennemiemouve2 = ennemie->CreateComponent<EnnemieMouve2>(sf::Vector2f({ 400,400 }));
+				ColisionBoxEnnemie* colisionBoxEnemie2 = ennemie->CreateComponent<ColisionBoxEnnemie>();
+				colisionBoxEnemie2->Init({ 218 - 112,89 });
+				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
+				SpriteRender* spriteEnemie2 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
+				spriteEnemie2->rotation = -90;
+				ShootEnemie* shootEnemie2 = ennemie->CreateComponent<ShootEnemie>();
+				AddGameObject(ennemie, 1);
+			}
+			else if (mot == "E3") {
+				ennemie = new Entity(activationCooldown + i, "Ennemie");
+				ennemie->SetBulletSpeed(500);
+				ennemie->SetScale(1, 1);
+				ennemie->SetDamage(16);
+				ennemie->SetHealthMax(15);
+				ennemie->Heal(15);
+				ennemie->SetSpeed(55);
+				ennemie->SetRotation(rotation);
+				EnnemieMouve* ennemiemouve3 = ennemie->CreateComponent<EnnemieMouve>();
+				ColisionBoxEnnemie* colisionBoxEnemie3 = ennemie->CreateComponent<ColisionBoxEnnemie>();
+				colisionBoxEnemie3->Init({ 541 - 456,68 });
+				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
+				SpriteRender* spriteEnemie3 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541 - 456,68 }));
+				spriteEnemie3->rotation = -90;
+				ennemie->CreateComponent<EnnemieTir2>();
+				AddGameObject(ennemie, 1);
+			}
+		}
+		std::cout << std::endl;
+	}
+
+	fichier.close(); // fermeture du fichier
+
+	// boss map pour phase 2
+
+	/* GameObject* Background2 = new GameObject();
+	gameObjects.push_back(Background2);
+	SpriteRender* Texturebackgroud2 = Background2->CreateComponent< SpriteRender>();
+	Texturebackgroud2->LoadTexture("Asset/image/ciel.png");
+	Background2->SetPosition(400, 400);
+	Background2->SetScale(2.3, 2.4);*/
+
+	Entity* player = new Entity("Player");
+	player->SetBulletSpeed(500);
+	player->SetScale(0.25, 0.25);
+	player->SetHealthMax(100);
+	player->Heal(100);
+	player->SetDamage(10);
+	player->SetShootCooldownMax(1);
+	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
+	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
+	colisionBoxPlayer->Init({ 10,70 });
+	colisionBoxPlayer2->Init({ 60,10 });
+	InputPlayer* input = player->CreateComponent<InputPlayer>();
+	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
+	player->CreateComponent<FrameInvincible>();
+	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
+	player->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
+	AddGameObject(player, 1);
+
+	HUD* barreHp = new HUD(player);
+	barreHp->SetPosition(10, 765);
+	barreHp->CreateComponent<BarreHP>(200.f, 20.f);
+	AddGameObject(barreHp, 3);
+
+	
+	GameObject* spawnerCloud = new GameObject("SpawnerNuage");
+	SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(10);
+	AddGameObject(spawnerCloud, 2);
+
+	/*Audio* bruit = player->CreateComponent<Audio>();
+	bruit->load("explosion", "Asset/son/explosion.wav");*/
+}

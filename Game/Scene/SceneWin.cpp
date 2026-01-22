@@ -1,11 +1,11 @@
 #include "SceneWin.h"
-#include "Score.h"
-#include "HUD.h"
+#include "Components/Score.h"
+#include "Components/HUD.h"
 #include "RessourceModule.h"
 #include "Engine.h"
 #include "SpriteRender.h"
-#include "SpawnerGrandeEtoile.h"
-#include "SpawnerPetiteEtoile.h"
+#include "Components/SpawnerGrandeEtoile.h"
+#include "Components/SpawnerPetiteEtoile.h"
 
 SceneWin::SceneWin()
 {

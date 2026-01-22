@@ -4,8 +4,8 @@
 #include "SceneModule.h"
 #include "Bullet.h"
 #include "SpriteRender.h"
-#include "BulletMovement.h"
-#include "ColisionBoxDefaut.h"
+#include "Components/BulletMovement.h"
+#include "Components/ColisionBoxDefaut.h"
 #include "Entity.h"
 
 void EnnemieTir2::Update(TimeModule* timeModule)
