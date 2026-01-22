@@ -181,9 +181,11 @@ LevelEditeur::LevelEditeur()
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
 	player->CreateComponent<FrameInvincible>();
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
-	player->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));	
 	AddGameObject(player, 1);
 
+	GameObject* score = new GameObject("Score",3);
+	score->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
+	AddGameObject(score, 3);
 	HUD* barreHp = new HUD(player);
 	barreHp->SetPosition(10, 765);
 	barreHp->CreateComponent<BarreHP>(200.f, 20.f);

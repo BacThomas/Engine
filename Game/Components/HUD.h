@@ -3,7 +3,7 @@
 class HUD:public GameObject
 {
 private:
-	Entity* entity;
+	Entity* entity = nullptr;
 public:
 	Entity GetEntity();
 	void SetEntity(Entity* _entity);

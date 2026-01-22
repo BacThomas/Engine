@@ -1,12 +1,16 @@
 #include "EnnemieMouve.h"
 #include "Entity.h"
+#include <Engine.h>
+#include <SceneModule.h>
 void EnnemieMouve::Update(TimeModule* timeModule)
 { 
-	Entity* it = static_cast<Entity*>(owner);
-	if (it->IsActivate())
+	Entity* ennemie = static_cast<Entity*>(owner);
+	if (ennemie->IsActivate())
 	{
-		MoveForward(timeModule, it->GetSpeed());
+		MoveForward(timeModule, ennemie->GetSpeed());
 	}
+	if (ennemie->GetActivationCooldown() == ennemie->GetActivationCooldownMax() + 15)
+		Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene()->DestroyObject(owner);
 }
 
 void EnnemieMouve::MoveForward(TimeModule* timeModule, float speed)

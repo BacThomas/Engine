@@ -34,6 +34,7 @@ public:
 	}
 	
 	void SetMain(Scene* scene) {
+		lastScene = mainScene;
 		if (scene == nullptr) {
 			std::cout << "scene == nullptr";
 		}
@@ -51,11 +52,13 @@ public:
 		return scenes;
 	}
 	Scene* GetMainScene() { return mainScene; }
+	Scene* GetLastScene() { return lastScene; }
 private:
 	WindowModule* windowModule = nullptr;
 	TimeModule* timeModule = nullptr;
 
 	Scene* mainScene = nullptr;
+	Scene* lastScene = nullptr;
 	std::vector<Scene*>scenes;
 };
 

@@ -19,10 +19,14 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 		if (other->owner->GetName() == "Player" && !other->owner->GetComponent<FrameInvincible>()->IsInvincible())
 		{
 			mainScene->DestroyObject(it);
-			Score* score = other->owner->GetComponent<Score>();
-			if (score != nullptr)
+			GameObject* scoreObj = mainScene->GetGameObject("Score");
+			if(scoreObj != nullptr)
 			{
-				score->AddScore(50);
+				Score* score = scoreObj->GetComponent<Score>();
+				if (score != nullptr)
+				{
+					score->AddScore(50);
+				}
 			}
 
 		}
@@ -82,10 +86,14 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 					}
 				}
 				mainScene->DestroyObject(it);
-				Score* score = mainScene->GetGameObject(1)->GetComponent<Score>();
-				if (score != nullptr)
+				GameObject* scoreObj = mainScene->GetGameObject("Score");
+				if (scoreObj != nullptr)
 				{
-					score->AddScore(50);
+					Score* score = scoreObj->GetComponent<Score>();
+					if (score != nullptr)
+					{
+						score->AddScore(100);
+					}
 				}
 			}
 			mainScene->DestroyObject(other->owner);

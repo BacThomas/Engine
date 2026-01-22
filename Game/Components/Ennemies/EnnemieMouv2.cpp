@@ -1,5 +1,7 @@
 #include "EnnemieMouve2.h"
 #include "Entity.h"
+#include <Engine.h>
+#include <SceneModule.h>
 
 EnnemieMouve2::EnnemieMouve2(sf::Vector2f _objectif)
 {
@@ -8,8 +10,8 @@ EnnemieMouve2::EnnemieMouve2(sf::Vector2f _objectif)
 
 void EnnemieMouve2::Update(TimeModule* timeModule)
 {
-	Entity* it = static_cast<Entity*>(owner);
-	if(it->IsActivate())
+	Entity* ennemie = static_cast<Entity*>(owner);
+	if(ennemie->IsActivate())
 	{
 		if (!fuite)
 		{
@@ -70,8 +72,10 @@ void EnnemieMouve2::Update(TimeModule* timeModule)
 				owner->SetRotation(desiredAngle);
 			}
 		}
-		MoveForward(timeModule, it->GetSpeed());
+		MoveForward(timeModule, ennemie->GetSpeed());
 	}
+	if (ennemie->GetActivationCooldown() == ennemie->GetActivationCooldownMax() + 15)
+		Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene()->DestroyObject(owner);
 }
 void EnnemieMouve2::MoveForward(TimeModule* timeModule, float speed)
 {

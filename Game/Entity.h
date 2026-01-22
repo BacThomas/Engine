@@ -27,6 +27,7 @@ public:
 	float GetDamage() { return damage; }
 	float GetSpeed() { return speed; }
 	float GetBulletSpeed() { return bulletSpeed; }
+	float GetActivationCooldown() { return activationCooldown; }
 	float GetActivationCooldownMax() { return activationCooldownMax; }
 	float GetShootCooldownMax() { return shootCooldownMax; }
 	void Heal(float heal) { health += heal; if (health > healthMax)health = healthMax; }
