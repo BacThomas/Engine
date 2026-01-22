@@ -20,13 +20,21 @@ void BossTir::Update(TimeModule* timeModule)
 	Entity* it = static_cast<Entity*>(owner);
 	if (it->IsShooting() && it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic) {
 		it->SetShootCooldown(0);
-		Shoot();
-		ShootLaser();
+		if (owner->GetComponent<Phase2>()->changed) {
+			
+			Shoot(owner->GetPosition().x - 50, owner->GetPosition().y);
+			Shoot(owner->GetPosition().x + 50, owner->GetPosition().y);
+		}
+		else
+			Shoot(owner->GetPosition().x, owner->GetPosition().y);
 	}
+	if (owner->GetComponent<Phase2>()->changed && !owner->GetComponent<Phase2>()->cinematic && rand() % 100 == 0)
+		ShootLaser();
+	
 	
 }
 
-void BossTir::Shoot() {
+void BossTir::Shoot(float pos_x,float pos_y) {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
 	Entity* it = static_cast<Entity*>(owner);

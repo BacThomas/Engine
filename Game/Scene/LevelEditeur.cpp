@@ -21,6 +21,10 @@
 #include "Components/BarreHP.h"
 #include "Components/FrameInvincible.h"
 #include <Components/Score.h>
+#include <Components/Boss/BossMouve.h>
+#include <Components/Boss/ColisionBoxBoss.h>
+#include <Components/Boss/BossTir.h>
+#include <Components/Boss/Phase2.h>
 LevelEditeur::LevelEditeur()
 {
 	srand(time(NULL));
@@ -126,6 +130,25 @@ LevelEditeur::LevelEditeur()
 					SpriteRender* spriteEnemie3 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541 - 456,68 }));
 					spriteEnemie3->rotation = -90;
 					ennemie->CreateComponent<EnnemieTir2>();
+					AddGameObject(ennemie, 1);
+				}
+				else if (type == "Boss") {
+					Entity* ennemie = new Entity(5, "Ennemie", 2);
+					ennemie->SetBulletSpeed(1000);
+					ennemie->SetScale(1, 1);
+					ennemie->SetDamage(30);
+					ennemie->SetHealthMax(249.9);
+					ennemie->Heal(249.9);
+					ennemie->SetSpeed(40);
+					ennemie->SetRotation(-90);
+					ennemie->CreateComponent<BossMouve>(sf::Vector2f(400, 100));
+					ColisionBoxBoss* colisionBoxBoss = ennemie->CreateComponent<ColisionBoxBoss>();
+					colisionBoxBoss->Init({ 165 - 18,225 - 77 });
+					ennemie->SetPosition(400, -100);
+					SpriteRender* spriteBoss = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Boss"), sf::IntRect({ 18,77 }, { 165 - 18,225 - 77 }));
+					spriteBoss->rotation = 90;
+					ennemie->CreateComponent<BossTir>();
+					ennemie->CreateComponent<Phase2>();
 					AddGameObject(ennemie, 1);
 				}
 			}

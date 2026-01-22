@@ -7,7 +7,7 @@ private:
 public:
 	void Start()override;
 	void Update(TimeModule* timeModule) override;
-	void Shoot();
+	void Shoot(float pos_x, float pos_y);
 	void ShootLaser();
 };
 
