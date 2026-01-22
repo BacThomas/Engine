@@ -23,7 +23,7 @@ int main()
     windowModule->SetWindowSize({ 800,800 });
     windowModule->SetWindowName("window");
 
-   // SceneModule* sceneModule = moduleManger->GetModule<SceneModule>();
+    SceneModule* sceneModule = moduleManger->GetModule<SceneModule>();
 
     sceneModule->AddScene<SceneMenu>("SceneMenu");
     sceneModule->AddScene<Level1>("Level1");
@@ -37,4 +37,4 @@ int main()
     engine->Start();
     engine->Run();
     return 0;
-}// tu es ou le prof est la 
+}
