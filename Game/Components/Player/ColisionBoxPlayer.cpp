@@ -32,13 +32,20 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
 			}
 		}
-		else if (other->owner->GetName() == "EnnemieBullet") {
+		
+	}
+	if (other->owner->GetName() == "EnnemieBullet") {
+		if(!invincible->IsInvincible())
+		{
+			invincible->SwitchIsInvincible();
+			invincible->Setinvincible(1);
+
 			Bullet* at = static_cast<Bullet*>(other->owner);
 			it->TakeDammage(at->GetOwnerBullet().GetDamage());
-			sceneModule->GetMainScene()->DestroyObject(at);
-			if (it->GetHealth() <= 0) {
-				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
-			}
+		}
+		sceneModule->GetMainScene()->DestroyObject(other->owner);
+		if (it->GetHealth() <= 0) {
+			sceneModule->SetMain(sceneModule->GetScene("GameOver"));
 		}
 	}
 }

@@ -108,7 +108,6 @@ void Entity::CopyAttribute(Entity* other)
 	speed = other->GetSpeed();
 	bulletSpeed = other->GetBulletSpeed();
 	shootCooldownMax = other->GetShootCooldownMax();
-	activationCooldownMax = other->GetActivationCooldownMax();
 	transform = other->transform;
 }
 
