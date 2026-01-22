@@ -19,6 +19,7 @@
 #include "Components/HUD.h"
 #include "Components/BarreHP.h"
 #include "Components/FrameInvincible.h"
+#include <Components/Score.h>
 LevelEditeur::LevelEditeur()
 {
 	srand(time(NULL));
@@ -152,6 +153,7 @@ LevelEditeur::LevelEditeur()
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
 	player->CreateComponent<FrameInvincible>();
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
+	player->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));	
 	AddGameObject(player, 1);
 
 	HUD* barreHp = new HUD(player);

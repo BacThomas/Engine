@@ -144,9 +144,6 @@
     <ClCompile Include="Entity.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="LevelEditeur.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="LaserMove.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>

@@ -166,7 +166,6 @@
     <ClCompile Include="Components\Text.cpp" />
     <ClCompile Include="Components\TimerUpdater.cpp" />
     <ClCompile Include="Entity.cpp" />
-    <ClCompile Include="LevelEditeur.cpp" />
     <ClCompile Include="LaserMove.cpp" />
     <ClCompile Include="Scene\GameOverScene.cpp" />
     <ClCompile Include="Scene\Level1.cpp" />
@@ -217,6 +216,7 @@
     <ClInclude Include="Components\Text.h" />
     <ClInclude Include="Components\TimerUpdater.h" />
     <ClInclude Include="Entity.h" />
+    <ClInclude Include="LaserMove.h" />
     <ClInclude Include="Scene\GameOverScene.h" />
     <ClInclude Include="Scene\Level1.h" />
     <ClInclude Include="Scene\LevelEditeur.h" />

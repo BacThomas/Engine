@@ -1,7 +1,7 @@
 #include "LaserMove.h"
 #include "Bullet.h"
 #include <SpriteRender.h>
-#include "ColisionBoxDefaut.h"
+#include "Components/ColisionBoxDefaut.h"
 #include "Engine.h"
 
 void LaserMove::Update(TimeModule* timeModule)
