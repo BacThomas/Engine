@@ -100,7 +100,7 @@ LevelEditeur::LevelEditeur()
 					ennemie = new Entity(activationCooldown + i, "Ennemie");
 					ennemie->SetBulletSpeed(500);
 					ennemie->SetScale(1, 1);
-					ennemie->SetDamage(14);
+					ennemie->SetDamage(12);
 					ennemie->SetHealthMax(45);
 					ennemie->Heal(45);
 					ennemie->SetSpeed(30);
@@ -118,7 +118,7 @@ LevelEditeur::LevelEditeur()
 					ennemie = new Entity(activationCooldown + i, "Ennemie");
 					ennemie->SetBulletSpeed(500);
 					ennemie->SetScale(1, 1);
-					ennemie->SetDamage(16);
+					ennemie->SetDamage(20);
 					ennemie->SetHealthMax(15);
 					ennemie->Heal(15);
 					ennemie->SetSpeed(55);
@@ -136,10 +136,10 @@ LevelEditeur::LevelEditeur()
 					Entity* ennemie = new Entity(activationCooldown, "Ennemie", 2);
 					ennemie->SetBulletSpeed(1000);
 					ennemie->SetScale(1, 1);
-					ennemie->SetDamage(30);
+					ennemie->SetDamage(25);
 					ennemie->SetHealthMax(999.99999999999);
 					ennemie->Heal(999.99999999999);
-					ennemie->SetSpeed(40);
+					ennemie->SetSpeed(50);
 					ennemie->SetRotation(-90);
 					ennemie->CreateComponent<BossMouve>(sf::Vector2f(400, 100));
 					ColisionBoxBoss* colisionBoxBoss = ennemie->CreateComponent<ColisionBoxBoss>();
