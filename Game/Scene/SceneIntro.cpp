@@ -2,32 +2,32 @@
 
 #include "Entity.h"
 #include "SpriteRender.h"
-#include "InputPlayer.h"
+#include "Components/Player/InputPlayer.h"
 #include "ColisionBox.h"
-#include "ColisionBoxDefaut.h"
-#include "ColisionBoxEnnemie.h"
-#include "PlayerShoot.h"
+#include "Components/ColisionBoxDefaut.h"
+#include "Components/Ennemies/ColisionBoxEnnemie.h"
+#include "Components/Player/PlayerShoot.h"
 #include "Audio.h"
-#include "Scrolling.h"
-#include "SpawnerNuage.h"
+#include "Components/Scrolling.h"
+#include "Components/SpawnerNuage.h"
 #include "RessourceModule.h"
 #include "Engine.h"
-#include "ShootEnemie.h"
-#include "EnnemieMouve.h"
+#include "Components/Ennemies/ShootEnemie.h"
+#include "Components/Ennemies/EnnemieMouve.h"
 #include "ColisionModule.h"
-#include "BarreHP.h"
-#include "Score.h"
-#include "ColisionBoxPlayer.h"
-#include "FrameInvincible.h"
-#include "TimerUpdater.h"
-#include "SpawnerCochon.h"
-#include "HUD.h"
-#include "EnnemieMouve2.h"
-#include "EnnemieTir2.h"
-#include "BossMouve.h"
-#include "BossTir.h"
-#include "Phase2.h"
-#include "ColisionBoxPowerUp.h"
+#include "Components/BarreHP.h"
+#include "Components/Score.h"
+#include "Components/Player/ColisionBoxPlayer.h"
+#include "Components/FrameInvincible.h"
+#include "Components/TimerUpdater.h"
+#include "Components/SpawnerCochon.h"
+#include "Components/HUD.h"
+#include "Components/Ennemies/EnnemieMouve2.h"
+#include "Components/Ennemies/EnnemieTir2.h"
+#include "Components/Boss/BossMouve.h"
+#include "Components/Boss/BossTir.h"
+#include "Components/Boss/Phase2.h"
+#include "Components/ColisionBoxPowerUp.h"
 SceneIntro::SceneIntro() {
 
 		RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -111,38 +111,24 @@ SceneIntro::SceneIntro() {
 		GameObject* heal = new GameObject();
 		heal->SetScale(0.8, 0.8);
 		SpriteRender* spriteHeal = heal->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Heal"), sf::IntRect({ 0,0 }, { 68,68 }));
-		ColisionBoxPowerUp* powerHeal = heal->CreateComponent<ColisionBoxPowerUp>();
-		powerHeal->Init({ 68,68 });
-		powerHeal->health = 10;
 		AddGameObject(heal, 3);
 		heal->SetPosition(200, 400);
 
 		GameObject* healthmax = new GameObject();
 		healthmax->SetScale(0.7, 0.7);
 		SpriteRender* spriteHealthmax = healthmax->CreateComponent<SpriteRender>(ressourceModule->GetTexture("healthmax"), sf::IntRect({ 0,0 }, { 70,70 }));
-		ColisionBoxPowerUp* powerHealthmax = healthmax->CreateComponent<ColisionBoxPowerUp>();
-		powerHealthmax->Init({ 70,70 });
-		powerHealthmax->healthMax = 15;
-		powerHealthmax->health = 15;
 		AddGameObject(healthmax, 3);
 		healthmax->SetPosition(200, 470);
 
 		GameObject* speedbullet = new GameObject();
 		speedbullet->SetScale(0.6, 0.6);
 		SpriteRender* spriteSpeedBullet = speedbullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("speedBullet"), sf::IntRect({ 0,0 }, { 70,68 }));
-		ColisionBoxPowerUp* powerSpeedBullet = speedbullet->CreateComponent<ColisionBoxPowerUp>();
-		powerSpeedBullet->Init({ 70,68 });
-		powerSpeedBullet->bulletSpeed = 150;
-		powerSpeedBullet->shootCooldownMax = 0.2;
 		AddGameObject(speedbullet, 3);
 		speedbullet->SetPosition(200, 540);
 
 		GameObject* damage = new GameObject();
 		damage->SetScale(0.7, 0.7);
 		SpriteRender* spriteDamage = damage->CreateComponent<SpriteRender>(ressourceModule->GetTexture("damage"), sf::IntRect({ 0,0 }, { 70,70 }));
-		ColisionBoxPowerUp* powerDamage = damage->CreateComponent<ColisionBoxPowerUp>();
-		powerDamage->Init({ 70,70 });
-		powerDamage->damage = 50;
 		AddGameObject(damage, 3);
 		damage->SetPosition(200, 630);
 

@@ -1,7 +1,7 @@
 #include "InputBoutonTest.h"
 #include "SceneModule.h"
 #include "Engine.h"
-#include "LevelEditeur.h"
+#include "Scene/LevelEditeur.h"
 #include <iostream>
 void InputBoutonTest::Start()
 {

@@ -1,5 +1,5 @@
 #include "Entity.h"
-#include "TimerUpdater.h"
+#include "Components/TimerUpdater.h"
 
 Entity::Entity() {
 	healthMax = 0;

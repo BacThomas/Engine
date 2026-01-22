@@ -1,14 +1,14 @@
 #include <SFML/Graphics.hpp>
 #include "Engine.h"
 #include "SceneModule.h"
-#include "level1.h"
-#include "SceneMenu.h"
-#include "Pause.h"
-#include "LevelEditeur.h"
-#include"GameOverScene.h"
-#include "SceneCiel.h"
-#include "SceneWin.h"
-#include "SceneIntro.h"
+#include "Scene/level1.h"
+#include "Scene/SceneMenu.h"
+#include "Scene/Pause.h"
+#include "Scene/LevelEditeur.h"
+#include"Scene/GameOverScene.h"
+#include "Scene/SceneCiel.h"
+#include "Scene/SceneWin.h"
+#include "Scene/SceneIntro.h"
 int main()
 {
     /*shoot-em Up 2D

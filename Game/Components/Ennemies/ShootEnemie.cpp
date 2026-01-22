@@ -3,10 +3,10 @@
 #include "SpriteRender.h"
 #include "Engine.h"
 #include "SceneModule.h"
-#include "BulletMovement.h"
+#include "Components/BulletMovement.h"
 #include "RessourceModule.h"
 #include "ColisionModule.h"
-#include "ColisionBoxDefaut.h"
+#include "Components/ColisionBoxDefaut.h"
 
 void ShootEnemie::Update(TimeModule* timeModule)
 {

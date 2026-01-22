@@ -1,7 +1,7 @@
 #include "InputBoutonPlay.h"
 #include "SceneModule.h"
 #include "Engine.h"
-#include "Level1.h"
+#include "Scene/Level1.h"
 #include <iostream>
 
 void InputBoutonPlay::Start()
