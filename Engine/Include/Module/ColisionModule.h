@@ -1,7 +1,7 @@
 #pragma once
-#include "Module.h"
-#include "SceneModule.h"
-#include "ColisionBox.h"
+#include "Include/Module.h"
+#include "Include/Module/SceneModule.h"
+#include "Include/Component/ColisionBox.h"
 
 class ColisionBox;
 class ColisionModule : public Module

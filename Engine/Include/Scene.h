@@ -1,8 +1,6 @@
 #pragma once
 #include "GameObject.h"
 #include <vector>
-#include "TimeModule.h"
-#include "WindowModule.h"
 class Scene
 {
 	/*les secene contient des gameObjects les scenes fonctionnes avec des calques pour pouvoir donner un ordre d'affichage*/

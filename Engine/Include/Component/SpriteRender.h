@@ -1,5 +1,5 @@
 #pragma once
-#include "Component.h"
+#include "Include/Component.h"
 #include "string"
 class SpriteRender : public Component
 {

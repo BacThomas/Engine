@@ -1,6 +1,6 @@
 #pragma once
 #include "Scene.h"
-#include "InputModule.h"
+#include "Include/Module/InputModule.h"
 #include "SFML/Graphics.hpp"
 class Engine {
 	/*moteur de jeu 2D

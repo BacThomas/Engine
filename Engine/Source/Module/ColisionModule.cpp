@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "ColisionModule.h"
-#include "ColisionBox.h"
+#include "Include/Module/ColisionModule.h"
+#include "Include/Component/ColisionBox.h"
 
 void ColisionModule::Awake()
 {

@@ -1,6 +1,7 @@
 #include "pch.h"
-#include "Engine.h"
-#include "InputModule.h"
+#include "Include/Engine.h"
+#include "Include/Module/InputModule.h"
+#include "Include/Module/WindowModule.h"
 void InputModule::Start()
 {
 	WindowModule* windowModule = moduleManager->GetModule<WindowModule>();

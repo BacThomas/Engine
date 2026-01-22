@@ -117,7 +117,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SolutionDir)include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -135,7 +135,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(SolutionDir)include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SolutionDir)include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
@@ -145,46 +145,46 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Audio.h" />
-    <ClInclude Include="ColisionBox.h" />
-    <ClInclude Include="ColisionModule.h" />
-    <ClInclude Include="Component.h" />
-    <ClInclude Include="Engine.h" />
+    <ClInclude Include="Include\Component\Audio.h" />
+    <ClInclude Include="Include\Component\ColisionBox.h" />
+    <ClInclude Include="Include\Module\ColisionModule.h" />
+    <ClInclude Include="Include\Component.h" />
+    <ClInclude Include="Include\Engine.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="GameObject.h" />
-    <ClInclude Include="InputModule.h" />
-    <ClInclude Include="Module.h" />
-    <ClInclude Include="ModuleManager.h" />
+    <ClInclude Include="Include\GameObject.h" />
+    <ClInclude Include="Include\Module\InputModule.h" />
+    <ClInclude Include="Include\Module.h" />
+    <ClInclude Include="Include\ModuleManager.h" />
     <ClInclude Include="pch.h" />
-    <ClInclude Include="RessourceModule.h" />
-    <ClInclude Include="Scene.h" />
-    <ClInclude Include="SceneModule.h" />
-    <ClInclude Include="SpriteRender.h" />
-    <ClInclude Include="TimeModule.h" />
-    <ClInclude Include="WindowModule.h" />
+    <ClInclude Include="Include\Module\RessourceModule.h" />
+    <ClInclude Include="Include\Scene.h" />
+    <ClInclude Include="Include\Module\SceneModule.h" />
+    <ClInclude Include="Include\Component\SpriteRender.h" />
+    <ClInclude Include="Include\Module\TimeModule.h" />
+    <ClInclude Include="Include\Module\WindowModule.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Audio.cpp" />
-    <ClCompile Include="ColisionBox.cpp" />
-    <ClCompile Include="ColisionModule.cpp" />
-    <ClCompile Include="Component.cpp" />
-    <ClCompile Include="Engine.cpp" />
-    <ClCompile Include="GameObject.cpp" />
-    <ClCompile Include="InputModule.cpp" />
-    <ClCompile Include="Module.cpp" />
-    <ClCompile Include="ModuleManager.cpp" />
+    <ClCompile Include="Source\Component\Audio.cpp" />
+    <ClCompile Include="Source\Component\ColisionBox.cpp" />
+    <ClCompile Include="Source\Module\ColisionModule.cpp" />
+    <ClCompile Include="Source\Component.cpp" />
+    <ClCompile Include="Source\Engine.cpp" />
+    <ClCompile Include="Source\GameObject.cpp" />
+    <ClCompile Include="Source\Module\InputModule.cpp" />
+    <ClCompile Include="Source\Module.cpp" />
+    <ClCompile Include="Source\ModuleManager.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="RessourceModule.cpp" />
-    <ClCompile Include="Scene.cpp" />
-    <ClCompile Include="SceneModule.cpp" />
-    <ClCompile Include="SpriteRender.cpp" />
-    <ClCompile Include="TimeModule.cpp" />
-    <ClCompile Include="WindowModule.cpp" />
+    <ClCompile Include="Source\Module\RessourceModule.cpp" />
+    <ClCompile Include="Source\Scene.cpp" />
+    <ClCompile Include="Source\Module\SceneModule.cpp" />
+    <ClCompile Include="Source\Component\SpriteRender.cpp" />
+    <ClCompile Include="Source\Module\TimeModule.cpp" />
+    <ClCompile Include="Source\Module\WindowModule.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

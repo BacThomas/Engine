@@ -1,7 +1,7 @@
 #pragma once
-#include "Module.h"
+#include "Include/Module.h"
 #include "vector"
-#include "Scene.h"
+#include "Include/Scene.h"
 #include "WindowModule.h"
 #include "TimeModule.h"
 #include <iostream>

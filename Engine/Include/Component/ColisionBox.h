@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Component.h"
-#include "ColisionModule.h"
+#include "Include/Component.h"
+#include "Include/Module/ColisionModule.h"
 
 class ColisionModule;
 class ColisionBox : public Component

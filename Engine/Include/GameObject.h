@@ -1,11 +1,10 @@
 #pragma once
 #include <string>
 #include<vector>
-#include "Component.h"
 #include "SFML/System/Vector2.hpp"
-#include "TimeModule.h"
-#include "WindowModule.h"
 class Component;
+class TimeModule;
+class WindowModule;
 class Transform {
 public:
 	float position_x = 0;

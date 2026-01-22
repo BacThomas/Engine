@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Audio.h"
+#include "Include/Component/Audio.h"
 #include <iostream>
 
 bool Audio::load(const std::string& name, const std::string& filename) {

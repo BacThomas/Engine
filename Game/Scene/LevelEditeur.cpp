@@ -12,6 +12,7 @@
 #include "Engine.h"
 #include "Components/Ennemies/EnnemieMouve.h"
 #include <fstream>
+#include <sstream>
 #include "Components/Ennemies/EnnemieMouve2.h"
 #include "Components/Ennemies/ColisionBoxEnnemie.h"
 #include "Components/Ennemies/EnnemieTir2.h"
@@ -43,88 +44,95 @@ LevelEditeur::LevelEditeur()
 		std::cerr << "Erreur : impossible d'ouvrir le fichier." << std::endl;
 	}
 
-	std::string mot;
+	std::string ligne;
+	std::string type;
 	float activationCooldown;
 	int nb_ennemie;
 	int k;
 	float rotation;
 	float rotation_offset;
 	Entity* ennemie;
-	while (fichier >> mot) {
+	while (std::getline(fichier,ligne)) {
+		if (ligne == "")continue;
+		if (ligne[0] == '#')continue;
 
-		fichier >> activationCooldown;
-		fichier >> nb_ennemie;
-		for (int i = 0; i <= nb_ennemie; i++) {
-			k = rand() % 4;
-			if (k <= 1)
-			{
-				rotation = -90;
-			}
-			else if (k == 2)
-			{
-				rotation = 180;
-			}
-			else
-			{
-				rotation = 0;
-			}
-			if (mot == "E1") {
-				ennemie = new Entity(activationCooldown + i, "Ennemie");
-				ennemie->SetBulletSpeed(500);
-				ennemie->SetScale(1, 1);
-				ennemie->SetDamage(15);
-				ennemie->SetHealthMax(30);
-				ennemie->Heal(30);
-				ennemie->SetSpeed(40);
-				ennemie->SetRotation(rotation);
-				EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
-				ColisionBoxEnnemie* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxEnnemie>();
-				colisionBoxEnemie1->Init({ 102,88 });
-				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
-				SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
-				spriteEnemie->rotation = -90;
-				ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
-				AddGameObject(ennemie, 1);
+		std::stringstream sstream(ligne);
+		if(sstream >> type >> activationCooldown >> nb_ennemie)
+		{
+			for (int i = 0; i <= nb_ennemie; i++) {
+				k = rand() % 4;
+				if (k <= 1)
+				{
+					rotation = -90;
+				}
+				else if (k == 2)
+				{
+					rotation = 180;
+				}
+				else
+				{
+					rotation = 0;
+				}
+				if (type == "E1") {
+					ennemie = new Entity(activationCooldown + i, "Ennemie");
+					ennemie->SetBulletSpeed(500);
+					ennemie->SetScale(1, 1);
+					ennemie->SetDamage(15);
+					ennemie->SetHealthMax(30);
+					ennemie->Heal(30);
+					ennemie->SetSpeed(40);
+					ennemie->SetRotation(rotation);
+					EnnemieMouve* ennemiemouve = ennemie->CreateComponent<EnnemieMouve>();
+					ColisionBoxEnnemie* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxEnnemie>();
+					colisionBoxEnemie1->Init({ 102,88 });
+					ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
+					SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
+					spriteEnemie->rotation = -90;
+					ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
+					AddGameObject(ennemie, 1);
 
-			}
-			else if (mot == "E2") {
-				ennemie = new Entity(activationCooldown + i, "Ennemie");
-				ennemie->SetBulletSpeed(500);
-				ennemie->SetScale(1, 1);
-				ennemie->SetDamage(14);
-				ennemie->SetHealthMax(45);
-				ennemie->Heal(45);
-				ennemie->SetSpeed(30);
-				ennemie->SetRotation(rotation);
-				EnnemieMouve2* ennemiemouve2 = ennemie->CreateComponent<EnnemieMouve2>(sf::Vector2f({ 400,400 }));
-				ColisionBoxEnnemie* colisionBoxEnemie2 = ennemie->CreateComponent<ColisionBoxEnnemie>();
-				colisionBoxEnemie2->Init({ 218 - 112,89 });
-				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
-				SpriteRender* spriteEnemie2 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
-				spriteEnemie2->rotation = -90;
-				ShootEnemie* shootEnemie2 = ennemie->CreateComponent<ShootEnemie>();
-				AddGameObject(ennemie, 1);
-			}
-			else if (mot == "E3") {
-				ennemie = new Entity(activationCooldown + i, "Ennemie");
-				ennemie->SetBulletSpeed(500);
-				ennemie->SetScale(1, 1);
-				ennemie->SetDamage(16);
-				ennemie->SetHealthMax(15);
-				ennemie->Heal(15);
-				ennemie->SetSpeed(55);
-				ennemie->SetRotation(rotation);
-				EnnemieMouve* ennemiemouve3 = ennemie->CreateComponent<EnnemieMouve>();
-				ColisionBoxEnnemie* colisionBoxEnemie3 = ennemie->CreateComponent<ColisionBoxEnnemie>();
-				colisionBoxEnemie3->Init({ 541 - 456,68 });
-				ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
-				SpriteRender* spriteEnemie3 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541 - 456,68 }));
-				spriteEnemie3->rotation = -90;
-				ennemie->CreateComponent<EnnemieTir2>();
-				AddGameObject(ennemie, 1);
+				}
+				else if (type == "E2") {
+					ennemie = new Entity(activationCooldown + i, "Ennemie");
+					ennemie->SetBulletSpeed(500);
+					ennemie->SetScale(1, 1);
+					ennemie->SetDamage(14);
+					ennemie->SetHealthMax(45);
+					ennemie->Heal(45);
+					ennemie->SetSpeed(30);
+					ennemie->SetRotation(rotation);
+					EnnemieMouve2* ennemiemouve2 = ennemie->CreateComponent<EnnemieMouve2>(sf::Vector2f({ 400,400 }));
+					ColisionBoxEnnemie* colisionBoxEnemie2 = ennemie->CreateComponent<ColisionBoxEnnemie>();
+					colisionBoxEnemie2->Init({ 218 - 112,89 });
+					ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
+					SpriteRender* spriteEnemie2 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
+					spriteEnemie2->rotation = -90;
+					ShootEnemie* shootEnemie2 = ennemie->CreateComponent<ShootEnemie>();
+					AddGameObject(ennemie, 1);
+				}
+				else if (type == "E3") {
+					ennemie = new Entity(activationCooldown + i, "Ennemie");
+					ennemie->SetBulletSpeed(500);
+					ennemie->SetScale(1, 1);
+					ennemie->SetDamage(16);
+					ennemie->SetHealthMax(15);
+					ennemie->Heal(15);
+					ennemie->SetSpeed(55);
+					ennemie->SetRotation(rotation);
+					EnnemieMouve* ennemiemouve3 = ennemie->CreateComponent<EnnemieMouve>();
+					ColisionBoxEnnemie* colisionBoxEnemie3 = ennemie->CreateComponent<ColisionBoxEnnemie>();
+					colisionBoxEnemie3->Init({ 541 - 456,68 });
+					ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
+					SpriteRender* spriteEnemie3 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541 - 456,68 }));
+					spriteEnemie3->rotation = -90;
+					ennemie->CreateComponent<EnnemieTir2>();
+					AddGameObject(ennemie, 1);
+				}
 			}
 		}
-		std::cout << std::endl;
+		else {
+			std::cout << "erreur mauvais format";
+		}
 	}
 
 	fichier.close(); // fermeture du fichier
@@ -138,7 +146,7 @@ LevelEditeur::LevelEditeur()
 	Background2->SetPosition(400, 400);
 	Background2->SetScale(2.3, 2.4);*/
 
-	Entity* player = new Entity("Player");
+	Entity* player = new Entity("Player",1);
 	player->SetBulletSpeed(500);
 	player->SetScale(0.25, 0.25);
 	player->SetHealthMax(100);

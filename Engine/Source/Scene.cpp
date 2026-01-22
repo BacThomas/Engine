@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Scene.h"
+#include "Include/Scene.h"
 #include <iostream>
 
 void Scene::Start() {

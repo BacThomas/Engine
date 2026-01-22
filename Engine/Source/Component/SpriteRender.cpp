@@ -1,6 +1,6 @@
 #include "pch.h"
 #include <iostream>
-#include "SpriteRender.h"
+#include "Include/Component/SpriteRender.h"
 
 void SpriteRender::LoadTexture(std::string path) {
 	if (!tex.loadFromFile(path)) {

@@ -3,7 +3,7 @@
 #include <map>
 #include <string>
 #include <vector>
-#include "Component.h"
+#include "Include/Component.h"
 
 class Audio : public Component{
     /*Definie pour l'instant comme un component

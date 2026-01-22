@@ -1,11 +1,11 @@
 #include "pch.h"
-#include "ModuleManager.h"
-#include "InputModule.h"
-#include "SceneModule.h"
-#include "WindowModule.h"
-#include "TimeModule.h"
-#include "ColisionModule.h"
-#include "RessourceModule.h"
+#include "Include/ModuleManager.h"
+#include "Include/Module/InputModule.h"
+#include "Include/Module/SceneModule.h"
+#include "Include/Module/WindowModule.h"
+#include "Include/Module/TimeModule.h"
+#include "Include/Module/ColisionModule.h"
+#include "Include/Module/RessourceModule.h"
 
 
 void ModuleManager::CreateDefaultModule()

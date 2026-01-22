@@ -1,5 +1,6 @@
 #include "pch.h"
-#include "GameObject.h"
+#include "Include/GameObject.h"
+#include "Include/Component.h"
 #include <iostream>
 
 

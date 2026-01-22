@@ -5,6 +5,7 @@
 #include <SpriteRender.h>
 #include "Components/ColisionBoxPowerUp.h"
 #include <RessourceModule.h>
+#include <Components/FrameInvincible.h>
 
 void ColisionBoxEnnemie::Collide(ColisionBox* other)
 {
@@ -15,11 +16,10 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 
 	if(it->IsActivate())
 	{
-		if (other->owner->GetName() == "Player")
+		if (other->owner->GetName() == "Player" && other->owner->GetComponent<FrameInvincible>()->IsInvincible())
 		{
-			Entity* at = static_cast<Entity*>(other->owner);
 			mainScene->DestroyObject(it);
-			Score* score = at->GetComponent<Score>();
+			Score* score = other->owner->GetComponent<Score>();
 			if (score != nullptr)
 			{
 				score->AddScore(50);
@@ -82,9 +82,13 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 					}
 				}
 				mainScene->DestroyObject(it);
+				Score* score = mainScene->GetGameObject(1)->GetComponent<Score>();
+				if (score != nullptr)
+				{
+					score->AddScore(50);
+				}
 			}
-			
-			mainScene->DestroyObject(at);
+			mainScene->DestroyObject(other->owner);
 		}
 	}
 }
