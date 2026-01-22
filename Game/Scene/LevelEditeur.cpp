@@ -63,7 +63,7 @@ LevelEditeur::LevelEditeur()
 		std::stringstream sstream(ligne);
 		if(sstream >> type >> activationCooldown >> nb_ennemie)
 		{
-			for (int i = 0; i <= nb_ennemie; i++) {
+			for (int i = 0; i < nb_ennemie; i++) {
 				k = rand() % 4;
 				if (k <= 1)
 				{
@@ -133,7 +133,7 @@ LevelEditeur::LevelEditeur()
 					AddGameObject(ennemie, 1);
 				}
 				else if (type == "Boss") {
-					Entity* ennemie = new Entity(5, "Ennemie", 2);
+					Entity* ennemie = new Entity(activationCooldown, "Ennemie", 2);
 					ennemie->SetBulletSpeed(1000);
 					ennemie->SetScale(1, 1);
 					ennemie->SetDamage(30);

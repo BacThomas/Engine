@@ -3,10 +3,22 @@
 #include "SceneModule.h"
 #include "Engine.h"
 
+BulletMovement::BulletMovement()
+{
+	offset_x = 0;
+	offset_y = 0;
+}
+
+BulletMovement::BulletMovement(float offsetX, float offsetY)
+{
+	offset_x = offsetX;
+	offset_y = offsetY;
+}
+
 void BulletMovement::Start()
 {
 	Bullet* it = static_cast<Bullet*>(owner);
-	owner->SetPosition(it->GetOwnerBullet().GetPosition().x, it->GetOwnerBullet().GetPosition().y);
+	owner->SetPosition(it->GetOwnerBullet().GetPosition().x + offset_x, it->GetOwnerBullet().GetPosition().y + offset_y);
 }
 
 void BulletMovement::Update(TimeModule* timeModule)

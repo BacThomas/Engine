@@ -22,13 +22,15 @@ void BossTir::Update(TimeModule* timeModule)
 		it->SetShootCooldown(0);
 		if (owner->GetComponent<Phase2>()->changed) {
 			
-			Shoot(owner->GetPosition().x - 50, owner->GetPosition().y);
-			Shoot(owner->GetPosition().x + 50, owner->GetPosition().y);
+			Shoot(50, 0);
+			Shoot(-50, 0);
+			if (rand()%5 == 0)
+				ShootLaser();
 		}
 		else
 			Shoot(owner->GetPosition().x, owner->GetPosition().y);
 	}
-	if (owner->GetComponent<Phase2>()->changed && !owner->GetComponent<Phase2>()->cinematic && rand() % 100 == 0)
+	if (owner->GetComponent<Phase2>()->changed && !owner->GetComponent<Phase2>()->cinematic && rand() % 10000 == 0)
 		ShootLaser();
 	
 	
@@ -44,7 +46,7 @@ void BossTir::Shoot(float pos_x,float pos_y) {
 		bullet->SetRotation(-90);
 		SpriteRender* spriteRender = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 22,56 }));
 		spriteRender->rotation = 90;
-		BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
+		BulletMovement* movement = bullet->CreateComponent<BulletMovement>(pos_x,pos_y);
 		ColisionBoxDefaut* colision = bullet->CreateComponent<ColisionBoxDefaut>();
 		colision->Init({ 22,56 });
 		mainScene->AddGameObject(bullet, 1);
@@ -57,7 +59,7 @@ void BossTir::Shoot(float pos_x,float pos_y) {
 			bullet->SetRotation(bullet->GetOwnerBullet().GetRotation() - (30 - 30 * i));
 			SpriteRender* spriteRender1 = bullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 174,54 }, { 22,56 }));
 			spriteRender1->rotation = 90;
-			BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
+			BulletMovement* movement = bullet->CreateComponent<BulletMovement>(pos_x, pos_y);
 			ColisionBoxDefaut* colision = bullet->CreateComponent<ColisionBoxDefaut>();
 			colision->Init({ 22,56 });
 			mainScene->AddGameObject(bullet, 1);
