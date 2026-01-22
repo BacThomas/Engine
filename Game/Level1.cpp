@@ -55,7 +55,7 @@ Level1::Level1() {
 	Scrolling* scrolling = Background->CreateComponent<Scrolling>(1,20);
 
 
-	Entity* player = new Entity("Player");
+	Entity* player = new Entity("Player",1);
 	player->SetBulletSpeed(500);
 	player->SetScale(0.25, 0.25);
 	player->SetHealthMax(100);

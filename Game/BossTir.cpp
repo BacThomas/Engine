@@ -8,6 +8,12 @@
 #include "BulletMovement.h"
 #include "ColisionBoxDefaut.h"
 #include "Phase2.h"
+#include "LaserMove.h"
+
+void BossTir::Start()
+{
+	player = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene()->GetGameObject(1);
+}
 
 void BossTir::Update(TimeModule* timeModule)
 {
@@ -15,7 +21,9 @@ void BossTir::Update(TimeModule* timeModule)
 	if (it->IsShooting() && it->IsActivate() && !owner->GetComponent<Phase2>()->cinematic) {
 		it->SetShootCooldown(0);
 		Shoot();
+		ShootLaser();
 	}
+	
 }
 
 void BossTir::Shoot() {
@@ -47,4 +55,20 @@ void BossTir::Shoot() {
 			mainScene->AddGameObject(bullet, 1);
 		}
 	}
+}
+
+void BossTir::ShootLaser()
+{
+	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
+	Scene* mainScene = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>()->GetMainScene();
+	Entity* it = static_cast<Entity*>(owner);
+	Bullet* laser = new Bullet("EnnemieBullet");
+	laser->SetOwnerBullet(*it);
+	laser->SetPosition(player->GetPosition().x,100);
+	SpriteRender* spriteRender1 = laser->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Balles"), sf::IntRect({ 58,42 }, { 76,0 }));
+	ColisionBoxDefaut* colision = laser->CreateComponent<ColisionBoxDefaut>();
+	colision->Init({ 76,0 });
+	laser->CreateComponent<LaserMove>();
+	mainScene->AddGameObject(laser, 1);
+	std::cout << "fuego" << std::endl;
 }
