@@ -27,14 +27,20 @@ void BarreHP::Start()
 
 void BarreHP::Update(TimeModule* timemodule)
 {
-	HUD* it = static_cast<HUD*>(owner);
-	valeur = it->GetEntity().GetHealth() / it->GetEntity().GetHealthMax();
+	HUD* hud = static_cast<HUD*>(owner);
+	
+	valeur = hud->GetEntity().GetHealth() / hud->GetEntity().GetHealthMax();
 
 	barre.setSize({ longeuremax * valeur, barre.getSize().y });
+	
 }
 
 void BarreHP::Render(WindowModule* windowmodule)
 {
-	windowmodule->GetWindow()->draw(fond);
-	windowmodule->GetWindow()->draw(barre);
+	HUD* hud = static_cast<HUD*>(owner);
+	if (hud->GetEntity().IsActivate())
+	{
+		windowmodule->GetWindow()->draw(fond);
+		windowmodule->GetWindow()->draw(barre);
+	}
 }
