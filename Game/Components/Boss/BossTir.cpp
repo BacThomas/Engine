@@ -28,7 +28,7 @@ void BossTir::Update(TimeModule* timeModule)
 				ShootLaser();
 		}
 		else
-			Shoot(owner->GetPosition().x, owner->GetPosition().y);
+			Shoot(0,0);
 	}
 	if (owner->GetComponent<Phase2>()->changed && !owner->GetComponent<Phase2>()->cinematic && rand() % 10000 == 0)
 		ShootLaser();
