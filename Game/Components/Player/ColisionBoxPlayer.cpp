@@ -4,6 +4,7 @@
 #include "Entity.h"
 #include "Bullet.h"
 #include <Engine.h>
+#include <Audio.h>
 
 
 
@@ -23,7 +24,7 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 				Score* score = scoreObj->GetComponent<Score>();
 				if (score != nullptr)
 				{
-					score->AddScore(100);
+					score->AddScore(-100);
 				}
 			}
 			invincible->SwitchIsInvincible();
@@ -35,9 +36,7 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 			player->TakeDammage(ennemie->GetDamage());
 			invincible->SwitchIsInvincible();
 			invincible->Setinvincible(5);
-			if (player->GetHealth() <= 0) {
-				sceneModule->SetMain(sceneModule->GetScene("GameOver"));
-			}
+			
 		}
 		
 	}
@@ -51,9 +50,15 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 			player->TakeDammage(bullet->GetOwnerBullet().GetDamage());
 		}
 		sceneModule->GetMainScene()->DestroyObject(other->owner);
-		if (player->GetHealth() <= 0) {
-			sceneModule->SetMain(sceneModule->GetScene("GameOver"));
-		}
+		
+	}
+	if (player->GetHealth() <= 0) {
+		sceneModule->GetMainScene()->GetGameObject(1)->GetComponent<Audio>()->stop("music");
+		GameObject* scoreActuel = sceneModule->GetMainScene()->GetGameObject("Score");
+		sceneModule->SetMain(sceneModule->GetScene("GameOver"));
+		sceneModule->GetMainScene()->Update(sceneModule->GetModuleManager()->GetModule<TimeModule>());
+		GameObject* score = sceneModule->GetMainScene()->GetGameObject("Score");
+		score->GetComponent<Score>()->SetScore(scoreActuel->GetComponent<Score>()->GetScore());
 	}
 }
 

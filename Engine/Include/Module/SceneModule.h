@@ -20,6 +20,7 @@ public:
 		NewScene->SetName(name);
 		if (NewScene != nullptr) {
 			scenes.push_back(NewScene);
+			NewScene->Start();
 		}
 	}
 	void DestroyScene(Scene* scene) {

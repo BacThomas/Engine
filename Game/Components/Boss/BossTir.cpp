@@ -9,6 +9,7 @@
 #include "Components/ColisionBoxDefaut.h"
 #include "Phase2.h"
 #include "LaserMove.h"
+#include <Audio.h>
 
 void BossTir::Start()
 {
@@ -64,6 +65,7 @@ void BossTir::Shoot(float pos_x,float pos_y) {
 			colision->Init({ 22,56 });
 			mainScene->AddGameObject(bullet, 1);
 		}
+		owner->GetComponent<Audio>()->play("laser");
 	}
 }
 
@@ -80,4 +82,6 @@ void BossTir::ShootLaser()
 	colision->Init({ 76,0 });
 	laser->CreateComponent<LaserMove>();
 	mainScene->AddGameObject(laser, 1);
+
+	owner->GetComponent<Audio>()->play("Beam");
 }

@@ -4,6 +4,7 @@
 #include "Scene/LevelTest.h"
 #include <iostream>
 #include <Scene/LevelEditeur.h>
+#include <Audio.h>
 
 void InputBouton::Start()
 {
@@ -25,14 +26,14 @@ void InputBouton::Update(TimeModule* timeModule)
 		{
 			sceneModule->DestroyScene(sceneModule->GetScene("LevelEditeur"));
 			sceneModule->AddScene<LevelEditeur>("LevelEditeur");
-			sceneModule->GetScene("LevelEditeur")->Start();
 			sceneModule->SetMain(sceneModule->GetScene("LevelEditeur"));
+			sceneModule->Update();
+			sceneModule->GetMainScene()->GetGameObject(1)->GetComponent<Audio>()->play("music");
 		}
 		else if(owner->GetName() == "Test")
 		{
 			sceneModule->DestroyScene(sceneModule->GetScene("LevelTest"));
 			sceneModule->AddScene<LevelTest>("LevelTest");
-			sceneModule->GetScene("LevelTest")->Start();
 			sceneModule->SetMain(sceneModule->GetScene("LevelTest"));
 		}
 		else if (owner->GetName() == "Quit") {

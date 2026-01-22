@@ -25,12 +25,16 @@
 #include <Components/Boss/ColisionBoxBoss.h>
 #include <Components/Boss/BossTir.h>
 #include <Components/Boss/Phase2.h>
+#include <Components/SpawnerCochon.h>
 LevelEditeur::LevelEditeur()
 {
 	srand(time(NULL));
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
 	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
+	ressourceModule->AddBuffer("Beam", "Asset/son/laserBeam.mp3");
+	ressourceModule->AddBuffer("laser", "Asset/son/laser.mp3");
+	ressourceModule->AddBuffer("music", "Asset/son/Ground.mp3");
 	sf::Vector2f lst_pos[] = { {100,-200},{700,-200},{-200,300},{900,300} };
 	AddCalque();
 	AddCalque();
@@ -149,6 +153,9 @@ LevelEditeur::LevelEditeur()
 					spriteBoss->rotation = 90;
 					ennemie->CreateComponent<BossTir>();
 					ennemie->CreateComponent<Phase2>();
+					Audio* audioEnnemie = ennemie->CreateComponent<Audio>();
+					audioEnnemie->load("Beam");
+					audioEnnemie->load("laser");
 					AddGameObject(ennemie, 1);
 
 					HUD* barreHp = new HUD(ennemie);
@@ -157,14 +164,14 @@ LevelEditeur::LevelEditeur()
 					AddGameObject(barreHp, 3);
 				}
 				else if (type == "S1") {
-					GameObject* spawnerCloud = new GameObject("SpawnerNuage");
-					SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(activationCooldown);
-					AddGameObject(spawnerCloud, 2);
+					GameObject* spawner = new GameObject("SpawnerNuage");
+					SpawnerNuage* spawn = spawner->CreateComponent<SpawnerNuage>(activationCooldown);
+					AddGameObject(spawner, 2);
 				}
 				else if (type == "S2") {
-					GameObject* spawnerCloud = new GameObject("SpawnerNuage");
-					SpawnerNuage* spawn = spawnerCloud->CreateComponent<SpawnerNuage>(activationCooldown);
-					AddGameObject(spawnerCloud, 2);
+					GameObject* spawner = new GameObject("SpawnerNuage");
+					spawner->CreateComponent<SpawnerCochon>(activationCooldown);
+					AddGameObject(spawner, 2);
 				}
 			}
 		}
@@ -189,6 +196,10 @@ LevelEditeur::LevelEditeur()
 	colisionBoxPlayer2->Init({ 60,10 });
 	InputPlayer* input = player->CreateComponent<InputPlayer>();
 	SpriteRender* sprite = player->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Player"), sf::IntRect({ 0,0 }, { 414,370 }));
+	Audio* audioPlayer = player->CreateComponent<Audio>();
+	audioPlayer->load("music");
+	audioPlayer->loop("music");
+	audioPlayer->load("laser");
 	player->CreateComponent<FrameInvincible>();
 	PlayerShoot* shoot = player->CreateComponent<PlayerShoot>();
 	AddGameObject(player, 1);
@@ -200,10 +211,4 @@ LevelEditeur::LevelEditeur()
 	barreHp->SetPosition(10, 765);
 	barreHp->CreateComponent<BarreHP>(200.f, 20.f, ressourceModule->GetFont("Arial"));
 	AddGameObject(barreHp, 3);
-
-	
-	
-
-	/*Audio* bruit = player->CreateComponent<Audio>();
-	bruit->load("explosion", "Asset/son/explosion.wav");*/
 }

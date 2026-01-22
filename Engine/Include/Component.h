@@ -11,7 +11,7 @@ class Component
 	/*Donne une carecteristique logique au GameObject
 	faite herite à une classe pour pouvoir faire des choses override les methodes virtuels*/
 public:
-	GameObject* owner;
+	GameObject* owner = nullptr;
 	void SetOwner(GameObject* _owner);
 	virtual void Start() {};
 	virtual void Update(TimeModule* timeModule) {};

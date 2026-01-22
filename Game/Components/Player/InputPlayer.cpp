@@ -2,6 +2,7 @@
 #include "Engine.h"
 #include "SceneModule.h"
 #include <SpriteRender.h>
+#include <Audio.h>
 void InputPlayer::Start()
 {
     input = Engine::GetInstance()->GetModuleManager()->GetModule<InputModule>();
@@ -28,6 +29,7 @@ void InputPlayer::Update(TimeModule* timeModule) {
     );
     owner->SetPosition(mousePos.x, mousePos.y);
     if (input->GetKeyDown(sf::Keyboard::Scancode::Escape)) {
+        owner->GetComponent<Audio>()->stop("music");
         SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
         sceneModule->SetMain(sceneModule->GetScene("Pause"));
     }

@@ -34,7 +34,7 @@ void SpawnerCochon::Spawn()
 		effet->SetScale(0.5, 0.5);
 		Scrolling* scrollingEffet = effet->CreateComponent<Scrolling>(1.5, 20);
 		ColisionBoxDefaut* colisionBoxObstacle = effet->CreateComponent<ColisionBoxDefaut>();
-		colisionBoxObstacle->Init({ 203,194 });
+		colisionBoxObstacle->Init({ 101,97 });
 		DestructeurCloud* destructeur = effet->CreateComponent<DestructeurCloud>();
 		mainScene->AddGameObject(effet, 1);
 	}

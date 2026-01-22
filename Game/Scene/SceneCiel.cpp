@@ -17,6 +17,7 @@
 #include "Components/Boss/BossTir.h"
 #include "Components/Boss/Phase2.h"
 #include "Components/Boss/ColisionBoxBoss.h"
+#include <Audio.h>
 SceneCiel::SceneCiel()
 {
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
@@ -42,6 +43,10 @@ SceneCiel::SceneCiel()
 	colisionBoxPlayer2->Init({ 60,10 });
 	player->CreateComponent<FrameInvincible>();
 	player->CreateComponent<PlayerShoot>();
+	Audio* audioPlayer = player->CreateComponent<Audio>();
+	audioPlayer->load("music");
+	audioPlayer->loop("music");
+	audioPlayer->load("laser");
 	AddGameObject(player, 1);
 
 	GameObject* score = new GameObject("Score", 3);
@@ -63,6 +68,9 @@ SceneCiel::SceneCiel()
 	spriteBoss->rotation = 90;
 	Boss->CreateComponent<BossTir>();
 	Boss->CreateComponent<Phase2>();
+	Audio* audioBoss = Boss->CreateComponent<Audio>();
+	audioBoss->load("Beam");
+	audioBoss->load("laser");
 
 	HUD* barreHpBoss = new HUD(Boss);
 	barreHpBoss->SetPosition(5, 10);

@@ -21,8 +21,11 @@ void ColisionBoxBoss::Collide(ColisionBox* other)
 			sceneModule->GetMainScene()->DestroyObject(bullet);
 			if (boss->GetHealth() <= 0)
 			{
-				sceneModule->GetMainScene()->DestroyObject(boss);
+				GameObject* scoreActuel = sceneModule->GetMainScene()->GetGameObject("Score");
 				sceneModule->SetMain(sceneModule->GetScene("SceneWin"));
+				sceneModule->GetMainScene()->Update(sceneModule->GetModuleManager()->GetModule<TimeModule>());
+				GameObject* score = sceneModule->GetMainScene()->GetGameObject("Score");
+				score->GetComponent<Score>()->SetScore(scoreActuel->GetComponent<Score>()->GetScore());
 			}
 			if (rand() % 8 == 0) {
 				std::cout << "heal" << std::endl;
@@ -41,49 +44,3 @@ void ColisionBoxBoss::Collide(ColisionBox* other)
 	}
 }
 
-
-/*if (rand() % 4 == 0) {
-	int choice = rand() % 4;
-	if (choice == 0) {
-		std::cout << "heal" << std::endl;
-		GameObject* heal = new GameObject();
-		SpriteRender* spriteHeal = heal->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Heal"), sf::IntRect({ 0,0 }, { 68,68 }));
-		ColisionBoxPowerUp* powerHeal = heal->CreateComponent<ColisionBoxPowerUp>();
-		powerHeal->Init({ 68,68 });
-		powerHeal->health = 10;
-		sceneModule->GetMainScene()->AddGameObject(heal, 1);
-		heal->SetPosition(owner->GetPosition().x, owner->GetPosition().y);
-	}
-	else if (choice == 1) {
-		std::cout << "healthmax" << std::endl;
-		GameObject* healthmax = new GameObject();
-		SpriteRender* spriteHealthmax = healthmax->CreateComponent<SpriteRender>(ressourceModule->GetTexture("healthmax"), sf::IntRect({ 0,0 }, { 70,70 }));
-		ColisionBoxPowerUp* powerHealthmax = healthmax->CreateComponent<ColisionBoxPowerUp>();
-		powerHealthmax->Init({ 70,70 });
-		powerHealthmax->healthMax = 15;
-		powerHealthmax->health = 15;
-		sceneModule->GetMainScene()->AddGameObject(healthmax, 1);
-		healthmax->SetPosition(owner->GetPosition().x, owner->GetPosition().y);
-	}
-	else if (choice == 2) {
-		std::cout << "speedbullet" << std::endl;
-		GameObject* speedbullet = new GameObject();
-		SpriteRender* spriteSpeedBullet = speedbullet->CreateComponent<SpriteRender>(ressourceModule->GetTexture("speedBullet"), sf::IntRect({ 0,0 }, { 70,68 }));
-		ColisionBoxPowerUp* powerSpeedBullet = speedbullet->CreateComponent<ColisionBoxPowerUp>();
-		powerSpeedBullet->Init({ 70,68 });
-		powerSpeedBullet->bulletSpeed = 150;
-		powerSpeedBullet->shootCooldownMax = 0.2;
-		sceneModule->GetMainScene()->AddGameObject(speedbullet, 1);
-		speedbullet->SetPosition(owner->GetPosition().x, owner->GetPosition().y);
-	}
-	else {
-		std::cout << "damage" << std::endl;
-		GameObject* damage = new GameObject();
-		SpriteRender* spriteDamage = damage->CreateComponent<SpriteRender>(ressourceModule->GetTexture("damage"), sf::IntRect({ 0,0 }, { 70,70 }));
-		ColisionBoxPowerUp* powerDamage = damage->CreateComponent<ColisionBoxPowerUp>();
-		powerDamage->Init({ 70,70 });
-		powerDamage->damage = 50;
-		sceneModule->GetMainScene()->AddGameObject(damage, 1);
-		damage->SetPosition(owner->GetPosition().x, owner->GetPosition().y);
-	}
-}*/

@@ -4,17 +4,19 @@
 #include <string>
 #include <vector>
 #include "Include/Component.h"
-
+class RessourceModule;
 class Audio : public Component{
-    /*Definie pour l'instant comme un component
-    peut faire jouer des sons (recuperer du projet guerre_eclaire de Thomas) | Probleme : poeut faire des coups de lag à verifier*/
+    /*Component de base du moteur
+    permet de jouer des sons avec sfml audio*/
 private:
-    std::map<std::string, sf::SoundBuffer> buffers;
-    std::vector<sf::Sound> activeSounds;
-
-
+    RessourceModule* ressourceModule = nullptr;
 public:
-    bool load(const std::string& name, const std::string& filename);
-    void play(const std::string& name);
-    void Update(TimeModule* timeModule) override;
+    std::map<std::string,sf::Sound*> sounds;
+    void load(std::string name);
+    void play(std::string name);
+    void stop(std::string name);
+    void loop(std::string name);
+    void Destroy()override;
+
+    Audio();
 };

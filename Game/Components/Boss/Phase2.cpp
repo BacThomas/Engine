@@ -3,6 +3,7 @@
 #include <Engine.h>
 #include <SceneModule.h>
 #include <SpriteRender.h>
+#include <Components/Score.h>
 void Phase2::Update(TimeModule* timeModule) {
 	Entity* boss = static_cast<Entity*>(owner);
 	if (boss->GetHealth() <= boss->GetHealthMax() / 2 && !changed) {
@@ -45,12 +46,15 @@ void Phase2::Update(TimeModule* timeModule) {
 		SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
 		Entity* playerLevel1 = static_cast<Entity*>(sceneModule->GetMainScene()->GetGameObject("Player"));
 		Entity* BossLevel1 = static_cast<Entity*>(sceneModule->GetMainScene()->GetGameObject(2));
+		GameObject* scoreActuel = sceneModule->GetMainScene()->GetGameObject("Score");
 		sceneModule->SetMain(sceneModule->GetScene("SceneCiel"));
 		sceneModule->GetMainScene()->Update(timeModule);
+		GameObject* score = sceneModule->GetMainScene()->GetGameObject("Score");
 		Entity* playerSceneCiel = static_cast<Entity*>(sceneModule->GetMainScene()->GetGameObject("Player"));
 		Entity* BossSceneCiel = static_cast<Entity*>(sceneModule->GetMainScene()->GetGameObject(2));
 		if (playerSceneCiel != nullptr)
 		{
+			score->GetComponent<Score>()->SetScore(scoreActuel->GetComponent<Score>()->GetScore());
 			playerSceneCiel->CopyAttribute(playerLevel1);
 			BossSceneCiel->SetScale(BossLevel1->GetScale().x, BossLevel1->GetScale().y);
 			BossSceneCiel->CopyAttribute(BossLevel1);

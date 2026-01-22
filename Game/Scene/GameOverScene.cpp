@@ -3,8 +3,12 @@
 #include "Components/Text.h"
 #include "SpriteRender.h"
 #include "Components/InputBouton.h"
+#include <Components/Score.h>
+#include <RessourceModule.h>
+#include <Engine.h>
 
 GameOverScene::GameOverScene() {
+	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	GameObject* Background = new GameObject();
 	SpriteRender* Texturebackgroud = Background->CreateComponent<SpriteRender>("Asset/image/GameOver.jpg");
 	Background->SetPosition(400, 400);
@@ -25,6 +29,10 @@ GameOverScene::GameOverScene() {
 	gameObjects[0].push_back(Background);
 	gameObjects[0].push_back(bouton2);
 	gameObjects[0].push_back(bouton1);
+
+	GameObject* score = new GameObject("Score",3);
+	score->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
+	AddGameObject(score,0);
 
 
 	Text* text2 = bouton2->CreateComponent<Text>();

@@ -7,6 +7,7 @@
 #include "RessourceModule.h"
 #include "ColisionModule.h"
 #include "Components/ColisionBoxDefaut.h"
+#include <Audio.h>
 void PlayerShoot::Update(TimeModule* timeModule)
 {
 
@@ -29,4 +30,6 @@ void PlayerShoot::Shoot() {
 	colision->Init({ 196 - 174,56 });
 	BulletMovement* movement = bullet->CreateComponent<BulletMovement>();
 	mainScene->AddGameObject(bullet,1);
+	owner->GetComponent<Audio>()->play("laser");
 }
+
