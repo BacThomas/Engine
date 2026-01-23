@@ -59,4 +59,8 @@ SceneWin::SceneWin()
 	GameObject* spawnerPetiteEtoile = new GameObject("SpawnerEtoile");
 	spawnerPetiteEtoile->CreateComponent<SpawnerPetiteEtoile>(2);
 	AddGameObject(spawnerPetiteEtoile, 0);
+
+	AddGameObject(score, 0);
+	AddGameObject(bouton2, 0);
+	AddGameObject(bouton1, 0);
 }

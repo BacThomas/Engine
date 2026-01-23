@@ -188,8 +188,8 @@ LevelEditeur::LevelEditeur()
 	player->SetScale(0.25, 0.25);
 	player->SetHealthMax(100);
 	player->Heal(100);
-	player->SetDamage(100);
-	player->SetShootCooldownMax(0.2);
+	player->SetDamage(10);
+	player->SetShootCooldownMax(1);
 	ColisionBoxPlayer* colisionBoxPlayer = player->CreateComponent<ColisionBoxPlayer>();
 	ColisionBoxPlayer* colisionBoxPlayer2 = player->CreateComponent<ColisionBoxPlayer>();
 	colisionBoxPlayer->Init({ 10,70 });
