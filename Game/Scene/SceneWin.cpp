@@ -49,7 +49,7 @@ SceneWin::SceneWin()
 	text1->SetOwner(bouton1);
 	text1->LoadFont("Asset/font/light-arial.ttf");
 	text1->Init("quit", -15, -18);
-	GameObject* score = new GameObject();
+	GameObject* score = new GameObject("Score");
 	Score* scoring = score->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
 
 	GameObject* spawnerGrandeEtoile = new GameObject("SpawnerEtoile");

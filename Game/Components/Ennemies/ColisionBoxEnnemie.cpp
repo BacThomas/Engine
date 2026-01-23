@@ -18,7 +18,8 @@ void ColisionBoxEnnemie::Collide(ColisionBox* other)
 	{
 		if (other->owner->GetName() == "Player" && !other->owner->GetComponent<FrameInvincible>()->IsInvincible())
 		{
-			mainScene->DestroyObject(ennemie);
+			if(mainScene->GetName() != "GameOver")
+				mainScene->DestroyObject(ennemie);
 			GameObject* scoreObj = mainScene->GetGameObject("Score");
 			if(scoreObj != nullptr)
 			{

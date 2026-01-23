@@ -17,6 +17,7 @@ void InputBouton::Update(TimeModule* timeModule)
 		SceneModule* sceneModule = Engine::GetInstance()->GetModuleManager()->GetModule<SceneModule>();
 		if (owner->GetName() == "Continue") {
 			sceneModule->SetMain(sceneModule->GetLastScene());
+			sceneModule->GetMainScene()->GetGameObject(1)->GetComponent<Audio>()->play("music");
 		}
 		else if(owner->GetName() == "Menu")
 		{

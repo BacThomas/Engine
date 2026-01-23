@@ -43,6 +43,9 @@ LevelTest::LevelTest() {
 	ressourceModule->AddTexture("damage", "Asset/Bonus/damage.png");
 	ressourceModule->AddTexture("healthmax", "Asset/Bonus/healthmax.png");
 	ressourceModule->AddFont("Arial", "Asset/font/light-arial.ttf");
+	ressourceModule->AddBuffer("Beam", "Asset/son/laserBeam.mp3");
+	ressourceModule->AddBuffer("laser", "Asset/son/laser.mp3");
+	ressourceModule->AddBuffer("music", "Asset/son/Ground.mp3");
 	AddCalque();
 	AddCalque();
 	AddCalque();
@@ -72,6 +75,10 @@ LevelTest::LevelTest() {
 	player->CreateComponent<FrameInvincible>();
 	player->CreateComponent<PlayerShoot>();
 	player->CreateComponent<Score>(600,700,ressourceModule->GetFont("Arial"));
+	Audio* audioPlayer = player->CreateComponent<Audio>();
+	audioPlayer->load("music");
+	audioPlayer->loop("music");
+	audioPlayer->load("laser");
 	
 	AddGameObject(player, 1);
 
