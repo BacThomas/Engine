@@ -51,6 +51,7 @@ SceneWin::SceneWin()
 	text1->Init("quit", -15, -18);
 	GameObject* score = new GameObject("Score");
 	Score* scoring = score->CreateComponent<Score>(600, 700, ressourceModule->GetFont("Arial"));
+	AddGameObject(score, 0);
 
 	GameObject* spawnerGrandeEtoile = new GameObject("SpawnerEtoile");
 	spawnerGrandeEtoile->CreateComponent<SpawnerGrandeEtoile>(10);

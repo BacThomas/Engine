@@ -52,7 +52,7 @@ void ColisionBoxPlayer::Collide(ColisionBox* other)
 		sceneModule->GetMainScene()->DestroyObject(other->owner);
 		
 	}
-	if (player->GetHealth() <= 0) {
+	if (player->GetHealth() <= 0 && sceneModule->GetMainScene()->GetName() != "GameOver") {
 		sceneModule->GetMainScene()->GetGameObject(1)->GetComponent<Audio>()->stop("music");
 		GameObject* scoreActuel = sceneModule->GetMainScene()->GetGameObject("Score");
 		sceneModule->SetMain(sceneModule->GetScene("GameOver"));
