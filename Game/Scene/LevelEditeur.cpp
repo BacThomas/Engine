@@ -32,6 +32,11 @@ LevelEditeur::LevelEditeur()
 	RessourceModule* ressourceModule = Engine::GetInstance()->GetModuleManager()->GetModule<RessourceModule>();
 	ressourceModule->AddTexture("Player", "Asset/image/Player.png");
 	ressourceModule->AddTexture("Balles", "Asset/image/balle.png");
+	ressourceModule->AddTexture("Boss", "Asset/image/Boss.png");
+	ressourceModule->AddTexture("Ennemies", "Asset/image/Enemies.png");
+	ressourceModule->AddTexture("Nuage", "Asset/image/nuage.png");
+	ressourceModule->AddTexture("Obstacle", "Asset/image/obstacle.png");
+	ressourceModule->AddFont("Arial", "Asset/font/light-arial.ttf");
 	ressourceModule->AddBuffer("Beam", "Asset/son/laserBeam.mp3");
 	ressourceModule->AddBuffer("laser", "Asset/son/laser.mp3");
 	ressourceModule->AddBuffer("music", "Asset/son/Ground.mp3");
@@ -94,7 +99,7 @@ LevelEditeur::LevelEditeur()
 					ColisionBoxEnnemie* colisionBoxEnemie1 = ennemie->CreateComponent<ColisionBoxEnnemie>();
 					colisionBoxEnemie1->Init({ 102,88 });
 					ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
-					SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 0,0 }, { 102,88 }));
+					SpriteRender* spriteEnemie = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Ennemies"), sf::IntRect({ 0,0 }, { 102,88 }));
 					spriteEnemie->rotation = -90;
 					ShootEnemie* shootEnemie = ennemie->CreateComponent<ShootEnemie>();
 					AddGameObject(ennemie, 1);
@@ -113,7 +118,7 @@ LevelEditeur::LevelEditeur()
 					ColisionBoxEnnemie* colisionBoxEnemie2 = ennemie->CreateComponent<ColisionBoxEnnemie>();
 					colisionBoxEnemie2->Init({ 218 - 112,89 });
 					ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
-					SpriteRender* spriteEnemie2 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
+					SpriteRender* spriteEnemie2 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Ennemies"), sf::IntRect({ 112,0 }, { 218 - 112,89 }));
 					spriteEnemie2->rotation = -90;
 					ShootEnemie* shootEnemie2 = ennemie->CreateComponent<ShootEnemie>();
 					AddGameObject(ennemie, 1);
@@ -131,7 +136,7 @@ LevelEditeur::LevelEditeur()
 					ColisionBoxEnnemie* colisionBoxEnemie3 = ennemie->CreateComponent<ColisionBoxEnnemie>();
 					colisionBoxEnemie3->Init({ 541 - 456,68 });
 					ennemie->SetPosition(lst_pos[k].x + rand() % 100 - 50, lst_pos[k].y + rand() % 100 - 50);
-					SpriteRender* spriteEnemie3 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Enemies"), sf::IntRect({ 456,0 }, { 541 - 456,68 }));
+					SpriteRender* spriteEnemie3 = ennemie->CreateComponent<SpriteRender>(ressourceModule->GetTexture("Ennemies"), sf::IntRect({ 456,0 }, { 541 - 456,68 }));
 					spriteEnemie3->rotation = -90;
 					ennemie->CreateComponent<EnnemieTir2>();
 					AddGameObject(ennemie, 1);
@@ -169,7 +174,7 @@ LevelEditeur::LevelEditeur()
 					AddGameObject(spawner, 2);
 				}
 				else if (type == "S2") {
-					GameObject* spawner = new GameObject("SpawnerNuage");
+					GameObject* spawner = new GameObject("SpawnerCochon");
 					spawner->CreateComponent<SpawnerCochon>(activationCooldown);
 					AddGameObject(spawner, 2);
 				}
