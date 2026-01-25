@@ -1,7 +1,6 @@
 #include "InputBouton.h"
 #include "SceneModule.h"
 #include "Engine.h"
-#include "Scene/LevelTest.h"
 #include <iostream>
 #include <Scene/LevelEditeur.h>
 #include <Audio.h>
@@ -30,12 +29,6 @@ void InputBouton::Update(TimeModule* timeModule)
 			sceneModule->SetMain(sceneModule->GetScene("LevelEditeur"));
 			sceneModule->Update();
 			sceneModule->GetMainScene()->GetGameObject(1)->GetComponent<Audio>()->play("music");
-		}
-		else if(owner->GetName() == "Test")
-		{
-			sceneModule->DestroyScene(sceneModule->GetScene("LevelTest"));
-			sceneModule->AddScene<LevelTest>("LevelTest");
-			sceneModule->SetMain(sceneModule->GetScene("LevelTest"));
 		}
 		else if (owner->GetName() == "Quit") {
 			Engine::GetInstance()->Quit();

@@ -18,9 +18,6 @@
     <ClCompile Include="Scene\GameOverScene.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Scene\LevelTest.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Scene\LevelEditeur.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
@@ -28,9 +25,6 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Scene\SceneCiel.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene\SceneIntro.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Scene\SceneMenu.cpp">
@@ -143,9 +137,6 @@
     <ClInclude Include="Scene\GameOverScene.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Scene\LevelTest.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Scene\LevelEditeur.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
@@ -153,9 +144,6 @@
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="Scene\SceneCiel.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene\SceneIntro.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="Scene\SceneMenu.h">

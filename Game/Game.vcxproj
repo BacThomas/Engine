@@ -165,11 +165,9 @@
     <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Components\Boss\LaserMove.cpp" />
     <ClCompile Include="Scene\GameOverScene.cpp" />
-    <ClCompile Include="Scene\LevelTest.cpp" />
     <ClCompile Include="Scene\LevelEditeur.cpp" />
     <ClCompile Include="Scene\Pause.cpp" />
     <ClCompile Include="Scene\SceneCiel.cpp" />
-    <ClCompile Include="Scene\SceneIntro.cpp" />
     <ClCompile Include="Scene\SceneMenu.cpp" />
     <ClCompile Include="Scene\SceneWin.cpp" />
   </ItemGroup>
@@ -212,11 +210,9 @@
     <ClInclude Include="Entity.h" />
     <ClInclude Include="Components\Boss\LaserMove.h" />
     <ClInclude Include="Scene\GameOverScene.h" />
-    <ClInclude Include="Scene\LevelTest.h" />
     <ClInclude Include="Scene\LevelEditeur.h" />
     <ClInclude Include="Scene\Pause.h" />
     <ClInclude Include="Scene\SceneCiel.h" />
-    <ClInclude Include="Scene\SceneIntro.h" />
     <ClInclude Include="Scene\SceneMenu.h" />
     <ClInclude Include="Scene\SceneWin.h" />
   </ItemGroup>
