@@ -186,6 +186,9 @@
     <ClCompile Include="Source\Module\TimeModule.cpp" />
     <ClCompile Include="Source\Module\WindowModule.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Include\Module\SceneModule.inl" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

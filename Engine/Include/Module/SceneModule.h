@@ -7,7 +7,8 @@
 #include <iostream>
 class SceneModule :public Module
 {
-	/*gere les scenes et affiche et update uniqument la mainScene*/
+	/*gere les scenes et affiche et update uniqument la mainScene
+	2 scene ne peut pas avoir le meme nom donc il supprimera celle déjà en place*/
 public:
 	void Awake()override;
 	void Start()override;
@@ -15,43 +16,13 @@ public:
 	void Render()override;
 	void Destroy()override;
 	template<typename T>
-	void AddScene(std::string name) {
-		T* NewScene = new T();
-		NewScene->SetName(name);
-		if (NewScene != nullptr) {
-			scenes.push_back(NewScene);
-			NewScene->Start();
-		}
-	}
-	void DestroyScene(Scene* scene) {
-		scene->Destroy();
-		auto it = std::find(scenes.begin(), scenes.end(), scene);
-		if (it != scenes.end())
-		{
-				
-			scenes.erase(it);
-		}
-		delete scene;
-	}
+	T* AddScene(std::string name);
+	void AddScene(Scene* scene);
+	void DestroyScene(Scene* scene);
 	
-	void SetMain(Scene* scene) {
-		lastScene = mainScene;
-		if (scene == nullptr) {
-			std::cout << "scene == nullptr";
-		}
-			mainScene = scene;
-	}
-	Scene* GetScene(std::string name) {
-		for (Scene* scene : scenes) {
-			if (scene->GetName() == name) {
-				return scene;
-			}
-		}
-		return nullptr;
-	}
-	std::vector<Scene*> GetScenes() {
-		return scenes;
-	}
+	void SetMain(Scene* scene);
+	Scene* GetScene(std::string name);
+	std::vector<Scene*> GetScenes();
 	Scene* GetMainScene() { return mainScene; }
 	Scene* GetLastScene() { return lastScene; }
 private:
@@ -62,4 +33,7 @@ private:
 	Scene* lastScene = nullptr;
 	std::vector<Scene*>scenes;
 };
+
+#include "SceneModule.inl"
+
 
